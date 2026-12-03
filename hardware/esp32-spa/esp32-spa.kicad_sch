@@ -6169,7 +6169,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
 			(at 189.23 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6645,7 +6645,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
 			(at 189.23 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -6801,7 +6801,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
 			(at 189.23 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -6879,7 +6879,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
 			(at 189.23 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -7212,7 +7212,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
 			(at 189.23 123.19 0)
 			(hide yes)
 			(show_name no)
