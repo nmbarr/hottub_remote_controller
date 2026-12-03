@@ -54,3 +54,10 @@ fp-info-cache
 *.drawio.dtmp
 *.drawio.png.bkp
 *.drawio.png.dtmp
+
+# Local Python virtualenv (esphome CLI)
+.venv/
+
+# Fabrication outputs (Gerbers, drill, BOM, CPL), regenerated from the
+# KiCad project with kicad-cli
+hardware/*/fab/

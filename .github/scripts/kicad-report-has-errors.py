@@ -5,6 +5,11 @@ Warning-severity violations (e.g. library-resolution warnings from a CI
 container that doesn't have the same installed libraries as a developer's
 machine) are left out of the pass/fail decision, since they aren't
 schematic/board defects.
+
+The exception is a DRC report's schematic_parity list: any entry there fails,
+whatever its severity. KiCad rates every parity check a warning by default
+(missing or extra footprints, net conflicts, field mismatches), yet each one
+means the board no longer matches the schematic.
 """
 import json
 import sys
@@ -23,4 +28,7 @@ def has_error(obj):
 if __name__ == "__main__":
     with open(sys.argv[1]) as f:
         data = json.load(f)
-    sys.exit(1 if has_error(data) else 0)
+    parity = data.get("schematic_parity", [])
+    for item in parity:
+        print(f"schematic parity: {item.get('description')}", file=sys.stderr)
+    sys.exit(1 if has_error(data) or parity else 0)
