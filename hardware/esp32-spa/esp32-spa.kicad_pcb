@@ -87,6 +87,115 @@
 			(outputdirectory "")
 		)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "1026b6ca-12d9-43b3-9f9b-ffda96f3da84")
+		(at 144.365 143.125)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP5"
+			(at 0 -1.648 0)
+			(layer "F.SilkS")
+			(uuid "c8e3b6ad-c3bb-4ae1-8433-868102c250e7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DATA_RAW"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(uuid "5d52af27-a677-4319-bfa7-4d17ef3f32b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57d8e332-b8c2-4529-bf13-b94e9cede17e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f95f70c9-4acd-46d3-a187-d6ee6c7c7b26")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e64744dc-8f76-42b0-942e-a666277cf73c")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "5aaae7ee-7a11-41c2-bd3c-39e45280734c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "1713fa18-31db-4cd0-85a6-0fe6d30ddd04")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "ed6b9d70-305f-4ff2-ae14-d935df644bde")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "/RJ45_PIN5")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "b44f4cfc-c499-43ff-bba4-158263b6a03a")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "15b84a1a-4c8b-4b30-9d6e-eb9aec3e2c8d")
@@ -550,6 +659,151 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(layer "F.Cu")
+		(uuid "4b58d2e5-b00a-4fd0-895e-88b133c1aada")
+		(at 144.765 154.175)
+		(descr "Keystone THM Miniature Test Point 5000-5004, http://www.keyelco.com/product-pdf.cfm?p=1309")
+		(tags "Through Hole Mount Test Points")
+		(property "Reference" "TP1"
+			(at 0 -2.5 0)
+			(layer "F.SilkS")
+			(uuid "a50b5113-889c-4cf0-b517-703feaa12e9d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 2.5 0)
+			(layer "F.Fab")
+			(uuid "7ddedd3f-4f1d-49e8-83cc-5a586c867330")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b10e5c82-b069-43db-9c6a-34cd6ece8777")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "877e1bee-22c6-446c-84c8-49548494f28e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/a31265a3-cb5d-4d7f-8b40-e4ea5dab6665")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.4 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "573098fa-9f74-4c00-9aa6-372bf9818d63")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "67be13c9-660f-47d2-b99e-74c0a9acb9f9")
+		)
+		(fp_rect
+			(start -0.75 -0.25)
+			(end 0.75 0.25)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "bdae6f61-37b4-49c3-8b07-a3a00555acac")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "423de0da-77ec-408b-8b10-5b1cb7808d41")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -2.5 0)
+			(layer "F.Fab")
+			(uuid "30269dff-81ae-486d-ad6a-dfeca64dad2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 2 2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "4189995b-5630-4e68-83b1-b2aeb6f5c4b7")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5000-5004_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1095,6 +1349,369 @@
 			)
 		)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "61f08526-8bfc-4987-a0f7-282159035306")
+		(at 144.365 139.575)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP4"
+			(at 0 -1.648 0)
+			(layer "F.SilkS")
+			(uuid "ed32b5c3-2ae6-4ed4-b53e-a7df22e4479d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "CLK_RAW"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(uuid "3d7f41bc-4ebd-4be5-8f8f-5ea142ad95ec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2960b40a-8ca3-4b3a-b32b-48b2a8a3978b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af22ccda-383e-437d-b368-99d65530f633")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/f9794195-cd19-4743-bca1-6b5235ee437e")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "9949c2f3-477c-4f67-ba46-9ac37665057e")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a3598ee5-f758-411a-8192-9a732d1bea1b")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "30099076-ae51-4cc8-a496-ad83e72decf9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "/RJ45_PIN6")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "50f0a6c1-549d-4805-a490-0bb7ce54f1d7")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(layer "F.Cu")
+		(uuid "72505ce8-c529-46e9-9fc3-ca87d0eab2d4")
+		(at 144.765 158.525)
+		(descr "Keystone THM Miniature Test Point 5000-5004, http://www.keyelco.com/product-pdf.cfm?p=1309")
+		(tags "Through Hole Mount Test Points")
+		(property "Reference" "TP2"
+			(at 0 -2.5 0)
+			(layer "F.SilkS")
+			(uuid "69060942-9ad8-4682-aaf8-1ce700a2f707")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 2.5 0)
+			(layer "F.Fab")
+			(uuid "3433af84-2a5f-4ebc-b261-765f4f4ee4f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe887606-d24a-4a63-81dd-d5e6d7054b4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3658dcc7-1c7e-40c6-9c1d-8ee6b765f103")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/a45f4270-32cb-46f1-8da3-f1556425a07e")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.4 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "cb64ad8d-e1ca-4daa-817e-120e5ec8f388")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "737303d7-6d35-4c81-adca-359ab9be8d57")
+		)
+		(fp_rect
+			(start -0.75 -0.25)
+			(end 0.75 0.25)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3c31c9a6-953a-4196-a9fb-ad1eedfb8a84")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "852e0efa-0069-4169-be66-d63fa93ae6ef")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -2.5 0)
+			(layer "F.Fab")
+			(uuid "fa1a341d-bd0f-4a33-9c4f-9b41c5392e74")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 2 2)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "09395083-5ef2-4ce3-903d-e1fb39b587ad")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5000-5004_Miniature.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "7a1113cb-9850-4485-a0fb-a433c365568a")
+		(at 144.365 150.225)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP7"
+			(at 0 -1.648 0)
+			(layer "F.SilkS")
+			(uuid "c8a0d38e-a582-42dd-922c-aa2aeedc7e02")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DATA"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(uuid "13f477d6-e543-4063-847b-9194f11e3070")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e38b51d6-5576-42ce-a315-abfa3eb5f34d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8971826-54da-4557-9a0d-a41437efc741")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/e4b33a9c-6503-4333-bf36-defb4d6beeb3")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "bb4e6d2c-d402-4d46-9e96-ba52d2958b49")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "25909d50-3e56-46be-9d34-a3f37a4beea6")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "8e9b9051-05a9-4be9-a65e-019fcad3000e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "/DISP_DATA")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "8b13f080-c7b6-480c-8d73-c568d07921a3")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "7e61c698-0135-419d-b255-dc3bb804cba7")
@@ -1253,14 +1870,123 @@
 			)
 		)
 	)
-	(footprint "PCM_Espressif:ESP32-DevKitC"
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "8065a477-397c-433f-89cb-809a33102e01")
+		(at 144.365 136.025)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP3"
+			(at 0 -1.648 0)
+			(layer "F.SilkS")
+			(uuid "23af08b4-ee20-4398-b329-50e254c31614")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "5V"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(uuid "49a2d9b5-fe1d-4e7a-b26d-25639da28042")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7fbcadd9-f53c-4d68-978c-d80fbec2e864")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc4426ec-c451-45bd-ab12-aeb425c667ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/a3f5dcd1-7e21-4b97-ae64-897d1f805e61")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "294c1ea3-2d5e-44b0-b86d-336620833d75")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a0863791-a611-40a5-b80c-5a6c311e4f23")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "f50f82bc-c65a-4b2b-9fb3-1fb199d0f591")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "+5V")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "d89aa3d2-7f84-49fa-a65f-0bf952b12745")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "esp32-spa:ESP32-DevKitC_Socket"
 		(layer "F.Cu")
 		(uuid "898821a8-f742-4a05-863f-b970f87f011a")
 		(at 163.6 65.89)
-		(descr "ESP32-DevKitC: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html")
-		(tags "ESP32")
+		(descr "ESP32-DevKitC (V4 / -32E) plugged into two 1x19 2.54mm female socket strips, rows 25.4mm apart. Fit 2x PinSocket_1x19_P2.54mm_Vertical; the module is not soldered.")
+		(tags "ESP32 DevKitC socket female header")
 		(property "Reference" "U1"
-			(at 12.7 -2.1 0)
+			(at 12.7 48.92 0)
 			(layer "F.SilkS")
 			(uuid "cd90e60e-b525-49d7-ac75-660baf48cfc6")
 			(effects
@@ -1271,8 +1997,8 @@
 			)
 		)
 		(property "Value" "ESP32-DevKitC-32E"
-			(at 12.7 24.13 90)
-			(layer "F.SilkS")
+			(at 12.7 50.72 0)
+			(layer "F.Fab")
 			(uuid "52f3c0a0-da2e-4578-bd08-9d3ff32bbab0")
 			(effects
 				(font
@@ -1288,7 +2014,8 @@
 			(uuid "b12dfdf1-69bf-4640-84c4-89be472cdf44")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1299,7 +2026,8 @@
 			(uuid "2acc3e8e-4487-4460-85bf-2f85c00081b5")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1318,68 +2046,38 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -1.5 46.82)
-			(end 26.899999 46.82)
+			(start -2.3 -0.6)
+			(end -1.7 0)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2dc71560-9aca-4527-a6a7-9526d114cea0")
+			(uuid "fa829eec-c739-4cf8-b79e-85aadd3ec7a0")
 		)
 		(fp_line
-			(start -1.499999 -1.1)
-			(end -1.5 46.82)
+			(start -2.3 0.6)
+			(end -2.3 -0.6)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e33a3d3c-de1b-4592-9dbd-6f7497ccd2ca")
+			(uuid "9116931e-c31b-424f-987c-7c455825b35b")
 		)
 		(fp_line
-			(start 3.73012 -7.01312)
-			(end 21.71332 -7.01312)
+			(start -1.7 0)
+			(end -2.3 0.6)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1cf7ddf4-72b2-4458-9c48-91985e0526f6")
+			(uuid "b3137d37-ee63-4cf9-b08c-78c39d3be4f3")
 		)
 		(fp_line
-			(start 3.73012 -1.12032)
-			(end 3.73012 -7.01312)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d0765fde-0174-430a-a729-7a76d874a145")
-		)
-		(fp_line
-			(start 21.71332 -7.01312)
-			(end 21.71332 -1.12032)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "614bce22-79e4-458e-939a-e43ea7a1d34d")
-		)
-		(fp_line
-			(start 26.899999 46.82)
-			(end 26.9 -1.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "25fddf73-ba69-447e-bd85-16407266efd7")
-		)
-		(fp_line
-			(start 26.9 -1.1)
-			(end -1.499999 -1.1)
+			(start -1.33 -1.33)
+			(end 1.33 -1.33)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1388,28 +2086,118 @@
 			(uuid "27618d79-5cc2-4653-86c8-b925193d6672")
 		)
 		(fp_line
-			(start -1.25 -0.85)
-			(end 26.65 -0.85)
+			(start -1.33 47.05)
+			(end -1.33 -1.33)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "8f68745b-9fd3-4db7-812f-8dd5e7339c79")
+			(layer "F.SilkS")
+			(uuid "1cf7ddf4-72b2-4458-9c48-91985e0526f6")
 		)
 		(fp_line
-			(start -1.25 46.57)
-			(end -1.25 -0.85)
+			(start 1.33 -1.33)
+			(end 1.33 47.05)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "f1ceb90f-4f3b-4416-a894-0167489e7aa3")
+			(layer "F.SilkS")
+			(uuid "2dc71560-9aca-4527-a6a7-9526d114cea0")
 		)
 		(fp_line
-			(start 26.65 -0.85)
-			(end 26.65 46.57)
+			(start 1.33 47.05)
+			(end -1.33 47.05)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "614bce22-79e4-458e-939a-e43ea7a1d34d")
+		)
+		(fp_line
+			(start 3.73 -7.01)
+			(end 21.71 -7.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0a33e238-7da0-479d-a106-fc553ed1d3fa")
+		)
+		(fp_line
+			(start 3.73 -1.6)
+			(end 3.73 -7.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d744b1b8-4f19-4fe1-8f50-2bbc20b45015")
+		)
+		(fp_line
+			(start 21.71 -7.01)
+			(end 21.71 -1.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "22c67b50-5d6a-40bc-ad0b-652c76558d6c")
+		)
+		(fp_line
+			(start 21.71 -1.6)
+			(end 3.73 -1.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "30f30ac5-4c4a-4875-b2f2-b7042ad18801")
+		)
+		(fp_line
+			(start 24.07 -1.33)
+			(end 26.73 -1.33)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e33a3d3c-de1b-4592-9dbd-6f7497ccd2ca")
+		)
+		(fp_line
+			(start 24.07 47.05)
+			(end 24.07 -1.33)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "185c74a3-abcb-4d4a-b7f7-8d5264975eca")
+		)
+		(fp_line
+			(start 26.73 -1.33)
+			(end 26.73 47.05)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d0765fde-0174-430a-a729-7a76d874a145")
+		)
+		(fp_line
+			(start 26.73 47.05)
+			(end 24.07 47.05)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "25fddf73-ba69-447e-bd85-16407266efd7")
+		)
+		(fp_line
+			(start -2.6 -7.51)
+			(end 27.15 -7.51)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -1418,8 +2206,8 @@
 			(uuid "7b2152e4-1936-4796-b00b-8ca8ceb95975")
 		)
 		(fp_line
-			(start 26.65 46.57)
-			(end -1.25 46.57)
+			(start -2.6 47.52)
+			(end -2.6 -7.51)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -1428,8 +2216,38 @@
 			(uuid "c3ccda42-ce78-4ef5-bcc8-667b1001a70a")
 		)
 		(fp_line
-			(start -1.25 -0.87)
-			(end 26.65 -0.87)
+			(start 27.15 -7.51)
+			(end 27.15 47.52)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "f1ceb90f-4f3b-4416-a894-0167489e7aa3")
+		)
+		(fp_line
+			(start 27.15 47.52)
+			(end -2.6 47.52)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8f68745b-9fd3-4db7-812f-8dd5e7339c79")
+		)
+		(fp_line
+			(start -1.25 -7.01)
+			(end 26.65 -7.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a6008252-4cc6-4389-ba81-6a3407b93eaa")
+		)
+		(fp_line
+			(start -1.25 0.5)
+			(end 0.25 -1)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1438,18 +2256,8 @@
 			(uuid "71deef14-4643-44fb-b5d0-2ac69df1cb06")
 		)
 		(fp_line
-			(start -1.25 46.55)
-			(end -1.25 -0.87)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "bd3ea047-20cc-45ae-b8d0-c0d7af535e2e")
-		)
-		(fp_line
-			(start -0.25 -0.87)
-			(end -1.25 0.13)
+			(start -1.25 46.82)
+			(end -1.25 -7.01)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1458,8 +2266,18 @@
 			(uuid "f0e7e3fb-c440-4d58-9d60-a3ac0b458836")
 		)
 		(fp_line
-			(start 26.65 -0.87)
-			(end 26.65 46.55)
+			(start 26.65 -7.01)
+			(end 26.65 46.82)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bd3ea047-20cc-45ae-b8d0-c0d7af535e2e")
+		)
+		(fp_line
+			(start 26.65 46.82)
+			(end -1.25 46.82)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1467,32 +2285,8 @@
 			(layer "F.Fab")
 			(uuid "cf2fc827-3aec-410b-9f14-4b117645cd16")
 		)
-		(fp_line
-			(start 26.65 46.55)
-			(end -1.25 46.55)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "a6008252-4cc6-4389-ba81-6a3407b93eaa")
-		)
-		(fp_text user "5V"
-			(at 1.26632 45.97128 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "cc3670d1-486e-4a25-ab24-f6fb2739493f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
 		(fp_text user "3V3"
-			(at 1.27 0 0)
-			(unlocked yes)
+			(at 1.9 0 0)
 			(layer "F.SilkS")
 			(uuid "a50ee461-124e-4d77-846f-74d0d9294c24")
 			(effects
@@ -1503,154 +2297,10 @@
 				(justify left)
 			)
 		)
-		(fp_text user "VP/GPIO36"
-			(at 1.27 5.08 0)
-			(unlocked yes)
+		(fp_text user "EN"
+			(at 1.9 2.54 0)
 			(layer "F.SilkS")
-			(uuid "96a89686-6e21-4397-aa20-6d373eba99ea")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "VN/GPIO39"
-			(at 1.27 7.62 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "9e105347-557c-440d-a108-7a2bcb32c294")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO34"
-			(at 1.27 10.16 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "f994219d-b193-49e1-95dd-515e9eff6f79")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO35"
-			(at 1.27 12.7 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "e9a91193-53da-4162-a7e2-78da2a0e6d6c")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO32"
-			(at 1.27 15.24 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "fc7f4974-c13a-49ea-90eb-9283a63a8708")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO33"
-			(at 1.27 17.78 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "042b6e15-f2cf-447c-b590-13762932ab81")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO25"
-			(at 1.27 20.32 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "6b0f123b-c8b9-44aa-835a-3e61ce76a47f")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO26"
-			(at 1.27 22.86 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "0a66bb9e-ca11-4865-b4a6-f7090d1e29e1")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO27"
-			(at 1.27 25.4 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "1b51d72f-26ec-44d0-87d1-c9f5217152d3")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO14/MTMS"
-			(at 1.27 27.94 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "2ed407bc-eaad-4a69-9341-200bf8a2ffaa")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GPIO12/MTDI"
-			(at 1.27 30.48 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "8469ae7d-322e-45ca-9777-9363431f4b17")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify left)
-			)
-		)
-		(fp_text user "GND"
-			(at 1.27 33.02 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "0ae12077-14ed-4404-85e6-08f5259c20df")
+			(uuid "312d067a-99e9-4928-9521-599bae2da2eb")
 			(effects
 				(font
 					(size 1 1)
@@ -1659,61 +2309,212 @@
 				(justify left)
 			)
 		)
-		(fp_text user "GPIO13/MTCK"
-			(at 1.27 35.56 0)
-			(unlocked yes)
+		(fp_text user "VP/GPIO36"
+			(at 1.9 5.08 0)
+			(layer "F.SilkS")
+			(uuid "96a89686-6e21-4397-aa20-6d373eba99ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "VN/GPIO39"
+			(at 1.9 7.62 0)
+			(layer "F.SilkS")
+			(uuid "9e105347-557c-440d-a108-7a2bcb32c294")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO34"
+			(at 1.9 10.16 0)
+			(layer "F.SilkS")
+			(uuid "f994219d-b193-49e1-95dd-515e9eff6f79")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO35"
+			(at 1.9 12.7 0)
+			(layer "F.SilkS")
+			(uuid "e9a91193-53da-4162-a7e2-78da2a0e6d6c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO32"
+			(at 1.9 15.24 0)
+			(layer "F.SilkS")
+			(uuid "fc7f4974-c13a-49ea-90eb-9283a63a8708")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO33"
+			(at 1.9 17.78 0)
+			(layer "F.SilkS")
+			(uuid "042b6e15-f2cf-447c-b590-13762932ab81")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO25"
+			(at 1.9 20.32 0)
+			(layer "F.SilkS")
+			(uuid "6b0f123b-c8b9-44aa-835a-3e61ce76a47f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO26"
+			(at 1.9 22.86 0)
+			(layer "F.SilkS")
+			(uuid "0a66bb9e-ca11-4865-b4a6-f7090d1e29e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO27"
+			(at 1.9 25.4 0)
+			(layer "F.SilkS")
+			(uuid "1b51d72f-26ec-44d0-87d1-c9f5217152d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO14"
+			(at 1.9 27.94 0)
+			(layer "F.SilkS")
+			(uuid "2ed407bc-eaad-4a69-9341-200bf8a2ffaa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO12"
+			(at 1.9 30.48 0)
+			(layer "F.SilkS")
+			(uuid "8469ae7d-322e-45ca-9777-9363431f4b17")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GND"
+			(at 1.9 33.02 0)
+			(layer "F.SilkS")
+			(uuid "68645ea7-8234-412b-a28d-2169d194ebce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "GPIO13"
+			(at 1.9 35.56 0)
 			(layer "F.SilkS")
 			(uuid "773c1b6a-4d1a-410d-b451-9291391b7fb4")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left)
 			)
 		)
 		(fp_text user "D2"
-			(at 1.27 38.1 0)
-			(unlocked yes)
+			(at 1.9 38.1 0)
 			(layer "F.SilkS")
 			(uuid "507ea822-29cc-4482-8c96-d1ce51653e06")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left)
 			)
 		)
 		(fp_text user "D3"
-			(at 1.27 40.64 0)
-			(unlocked yes)
+			(at 1.9 40.64 0)
 			(layer "F.SilkS")
 			(uuid "8b972601-8dce-4dc8-b99e-d789cdf14cc8")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left)
 			)
 		)
 		(fp_text user "CMD"
-			(at 1.27 43.18 0)
-			(unlocked yes)
+			(at 1.9 43.18 0)
 			(layer "F.SilkS")
 			(uuid "23c08a7b-d48a-4eb0-97c2-fd02778f98b3")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify left)
 			)
 		)
-		(fp_text user "EN/RESET"
-			(at 8.88632 2.53728 0)
-			(unlocked yes)
+		(fp_text user "5V"
+			(at 1.9 45.72 0)
+			(layer "F.SilkS")
+			(uuid "cc3670d1-486e-4a25-ab24-f6fb2739493f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify left)
+			)
+		)
+		(fp_text user "ANTENNA"
+			(at 12.7 -5.2 0)
 			(layer "F.SilkS")
 			(uuid "e9b755c1-7713-4e02-9971-0bf5e7a6d072")
 			(effects
@@ -1721,14 +2522,23 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify right)
+			)
+		)
+		(fp_text user "NO COPPER BELOW"
+			(at 12.7 -3.2 0)
+			(layer "F.SilkS")
+			(uuid "d31daed4-6b4d-4ff8-b7b6-e7bfab0a29c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
 			)
 		)
 		(fp_text user "GND"
-			(at 24.13 0 0)
-			(unlocked yes)
+			(at 23.5 0 0)
 			(layer "F.SilkS")
-			(uuid "68645ea7-8234-412b-a28d-2169d194ebce")
+			(uuid "0ae12077-14ed-4404-85e6-08f5259c20df")
 			(effects
 				(font
 					(size 1 1)
@@ -1738,73 +2548,67 @@
 			)
 		)
 		(fp_text user "GPIO23"
-			(at 24.13 2.54 0)
-			(unlocked yes)
+			(at 23.5 2.54 0)
 			(layer "F.SilkS")
 			(uuid "3b4dfc8a-a1fc-47e4-8f6a-1c4ce77147f3")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO22"
-			(at 24.13 5.08 0)
-			(unlocked yes)
+			(at 23.5 5.08 0)
 			(layer "F.SilkS")
 			(uuid "ea639958-1599-4321-99b2-b9c676246027")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
-		(fp_text user "GPIO1/U0TXD"
-			(at 24.13 7.62 0)
-			(unlocked yes)
+		(fp_text user "TXD0"
+			(at 23.5 7.62 0)
 			(layer "F.SilkS")
 			(uuid "40f05f08-0101-4538-87d3-5e151b72e586")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
-		(fp_text user "GPIO3/U0RXD"
-			(at 24.13 10.16 0)
-			(unlocked yes)
+		(fp_text user "RXD0"
+			(at 23.5 10.16 0)
 			(layer "F.SilkS")
 			(uuid "d5e0f526-5074-405a-a8d8-6ec0a3eb0f62")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO21"
-			(at 24.13 12.7 0)
-			(unlocked yes)
+			(at 23.5 12.7 0)
 			(layer "F.SilkS")
 			(uuid "d218f3a3-4cf4-4de1-bfe8-eddb388c3b2d")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GND"
-			(at 24.13 15.24 0)
-			(unlocked yes)
+			(at 23.5 15.24 0)
 			(layer "F.SilkS")
 			(uuid "c974c51d-7a63-46ea-925c-d6d02b03ee47")
 			(effects
@@ -1816,176 +2620,153 @@
 			)
 		)
 		(fp_text user "GPIO19"
-			(at 24.13 17.78 0)
-			(unlocked yes)
+			(at 23.5 17.78 0)
 			(layer "F.SilkS")
 			(uuid "d0e57b08-984b-40cf-aa63-6cedb8a1d8df")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO18"
-			(at 24.13 20.32 0)
-			(unlocked yes)
+			(at 23.5 20.32 0)
 			(layer "F.SilkS")
 			(uuid "0a5a8cc7-2bcb-4760-b76f-3b9a2aef905c")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO5"
-			(at 24.13 22.86 0)
-			(unlocked yes)
+			(at 23.5 22.86 0)
 			(layer "F.SilkS")
 			(uuid "87c0c2df-a051-4983-843b-f521d2203ead")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO17"
-			(at 24.13 25.4 0)
-			(unlocked yes)
+			(at 23.5 25.4 0)
 			(layer "F.SilkS")
 			(uuid "b717de2d-a542-47a9-bc3b-ab2443dd01af")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO16"
-			(at 24.13 27.94 0)
-			(unlocked yes)
+			(at 23.5 27.94 0)
 			(layer "F.SilkS")
 			(uuid "08fde5be-7f24-4e83-9ce5-04f60b677f8b")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO4"
-			(at 24.13 30.48 0)
-			(unlocked yes)
+			(at 23.5 30.48 0)
 			(layer "F.SilkS")
 			(uuid "34244bab-ccce-44c7-9887-51d17b7abcc0")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO0"
-			(at 24.13 33.02 0)
-			(unlocked yes)
+			(at 23.5 33.02 0)
 			(layer "F.SilkS")
 			(uuid "f8eb4e2f-5d9d-4467-b46a-c090a44baef8")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "GPIO2"
-			(at 24.13 35.56 0)
-			(unlocked yes)
+			(at 23.5 35.56 0)
 			(layer "F.SilkS")
 			(uuid "8de3a51c-a0a2-4d55-8462-d30da677ace6")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
-		(fp_text user "GPIO15/MTDO"
-			(at 24.13 38.1 0)
-			(unlocked yes)
+		(fp_text user "GPIO15"
+			(at 23.5 38.1 0)
 			(layer "F.SilkS")
 			(uuid "41da006c-5c5c-4e4a-9aaa-697e4c77bce5")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "D1"
-			(at 24.13 40.64 0)
-			(unlocked yes)
+			(at 23.5 40.64 0)
 			(layer "F.SilkS")
 			(uuid "72abc3b7-14f0-4f6b-b0ed-b99542304f5d")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "D0"
-			(at 24.13 43.18 0)
-			(unlocked yes)
+			(at 23.5 43.18 0)
 			(layer "F.SilkS")
 			(uuid "1820d1f2-02b9-4059-b3f2-3a845e8f478f")
 			(effects
 				(font
-					(size 0.7 0.7)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify right)
 			)
 		)
 		(fp_text user "CLK"
-			(at 24.13 45.72 0)
-			(unlocked yes)
+			(at 23.5 45.72 0)
 			(layer "F.SilkS")
 			(uuid "a2112a02-1a76-46fc-96ee-392c11454b35")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.15)
-				)
-				(justify right)
-			)
-		)
-		(fp_text user "REF**"
-			(at -0.00368 -0.00272 0)
-			(layer "F.Fab")
-			(uuid "312d067a-99e9-4928-9521-599bae2da2eb")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify right)
 			)
 		)
 		(pad "1" thru_hole rect
-			(at 0 0 270)
-			(size 1.2 2)
-			(drill 0.8)
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-3V3-Pad1)")
@@ -1993,10 +2774,10 @@
 			(pintype "power_in+no_connect")
 			(uuid "9cc218ee-d6cc-4207-bfdf-295a1c81758a")
 		)
-		(pad "2" thru_hole oval
-			(at 0 2.54 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "2" thru_hole circle
+			(at 0 2.54)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-CHIP_PU-Pad2)")
@@ -2004,10 +2785,10 @@
 			(pintype "input+no_connect")
 			(uuid "53a48fd8-1743-42b4-b616-0ea83423417f")
 		)
-		(pad "3" thru_hole oval
-			(at 0 5.08 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "3" thru_hole circle
+			(at 0 5.08)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SENSOR_VP{slash}GPIO36{slash}ADC1_CH0-Pad3)")
@@ -2015,10 +2796,10 @@
 			(pintype "input+no_connect")
 			(uuid "14b04c48-6e3f-430f-bf1f-837c740f5757")
 		)
-		(pad "4" thru_hole oval
-			(at 0 7.62 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "4" thru_hole circle
+			(at 0 7.62)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SENSOR_VN{slash}GPIO39{slash}ADC1_CH3-Pad4)")
@@ -2026,10 +2807,10 @@
 			(pintype "input+no_connect")
 			(uuid "cb1bc234-b037-4e6c-a824-132ad2deea31")
 		)
-		(pad "5" thru_hole oval
-			(at 0 10.16 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "5" thru_hole circle
+			(at 0 10.16)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/DISP_DATA")
@@ -2037,10 +2818,10 @@
 			(pintype "input")
 			(uuid "73b5075b-85e9-47e5-82ad-afb0190cbc09")
 		)
-		(pad "6" thru_hole oval
-			(at 0 12.7 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "6" thru_hole circle
+			(at 0 12.7)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/DISP_CLK")
@@ -2048,10 +2829,10 @@
 			(pintype "input")
 			(uuid "7d70ae29-7f2a-4ddf-ad94-6b838ad31559")
 		)
-		(pad "7" thru_hole oval
-			(at 0 15.24 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "7" thru_hole circle
+			(at 0 15.24)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/JET_BUTTON")
@@ -2059,10 +2840,10 @@
 			(pintype "bidirectional")
 			(uuid "433e93d6-1e6a-4368-bb0a-6bced6889f5d")
 		)
-		(pad "8" thru_hole oval
-			(at 0 17.78 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "8" thru_hole circle
+			(at 0 17.78)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-32K_XN{slash}GPIO33{slash}ADC1_CH5-Pad8)")
@@ -2070,10 +2851,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "2f080f50-3990-4b6e-9e81-6f9f8d842625")
 		)
-		(pad "9" thru_hole oval
-			(at 0 20.32 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "9" thru_hole circle
+			(at 0 20.32)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/WARM_BUTTON")
@@ -2081,10 +2862,10 @@
 			(pintype "bidirectional")
 			(uuid "00b34cb4-fdc7-4837-a8a7-9e73c376355e")
 		)
-		(pad "10" thru_hole oval
-			(at 0 22.86 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "10" thru_hole circle
+			(at 0 22.86)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/COOL_BUTTON")
@@ -2092,10 +2873,10 @@
 			(pintype "bidirectional")
 			(uuid "47b55cc0-15f5-417e-8dbc-f3f9bc428fbe")
 		)
-		(pad "11" thru_hole oval
-			(at 0 25.4 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "11" thru_hole circle
+			(at 0 25.4)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LIGHT_BUTTON")
@@ -2103,10 +2884,10 @@
 			(pintype "bidirectional")
 			(uuid "11b71a03-c7f0-4332-9c29-e29d39fcc51d")
 		)
-		(pad "12" thru_hole oval
-			(at 0 27.94 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "12" thru_hole circle
+			(at 0 27.94)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTMS{slash}GPIO14{slash}ADC2_CH6-Pad12)")
@@ -2114,10 +2895,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "1f1bef07-e4a7-4308-88e0-4d5a18b380b7")
 		)
-		(pad "13" thru_hole oval
-			(at 0 30.48 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "13" thru_hole circle
+			(at 0 30.48)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTDI{slash}GPIO12{slash}ADC2_CH5-Pad13)")
@@ -2125,10 +2906,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "160449ac-1a93-48a4-8da8-1aacb2c88fb5")
 		)
-		(pad "14" thru_hole oval
-			(at 0 33.02 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "14" thru_hole circle
+			(at 0 33.02)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -2136,10 +2917,10 @@
 			(pintype "power_in")
 			(uuid "a8f0c25a-03bc-44ca-a6e5-6083596d7b98")
 		)
-		(pad "15" thru_hole oval
-			(at 0 35.56 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "15" thru_hole circle
+			(at 0 35.56)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTCK{slash}GPIO13{slash}ADC2_CH4-Pad15)")
@@ -2147,10 +2928,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "bf97db55-1175-4408-b214-5cab4e4a59aa")
 		)
-		(pad "16" thru_hole oval
-			(at 0 38.1 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "16" thru_hole circle
+			(at 0 38.1)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA2{slash}GPIO9-Pad16)")
@@ -2158,10 +2939,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "cb7c5490-f2cc-4235-822c-4a9c8fb44736")
 		)
-		(pad "17" thru_hole oval
-			(at 0 40.64 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "17" thru_hole circle
+			(at 0 40.64)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA3{slash}GPIO10-Pad17)")
@@ -2169,10 +2950,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "9b975fdc-661f-4340-8994-7c5366f34c8e")
 		)
-		(pad "18" thru_hole oval
-			(at 0 43.18 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "18" thru_hole circle
+			(at 0 43.18)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-CMD-Pad18)")
@@ -2180,10 +2961,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "3e6aabee-93fe-48c9-ac31-d04b897f06d2")
 		)
-		(pad "19" thru_hole oval
-			(at 0 45.72 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "19" thru_hole circle
+			(at 0 45.72)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
@@ -2191,10 +2972,10 @@
 			(pintype "power_in")
 			(uuid "8a97835c-c4a1-45a2-a7a7-481f29df2b55")
 		)
-		(pad "20" thru_hole oval
-			(at 25.39632 45.71728 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "20" thru_hole circle
+			(at 25.4 45.72)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_CLK{slash}GPIO6-Pad20)")
@@ -2202,10 +2983,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "58b3ad1f-8b4f-4fea-b647-e9424f8ca863")
 		)
-		(pad "21" thru_hole oval
-			(at 25.39632 43.17728 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "21" thru_hole circle
+			(at 25.4 43.18)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA0{slash}GPIO7-Pad21)")
@@ -2213,10 +2994,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "c6801076-de04-4800-856d-bf0105e869bb")
 		)
-		(pad "22" thru_hole oval
-			(at 25.4 40.64 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "22" thru_hole circle
+			(at 25.4 40.64)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA1{slash}GPIO8-Pad22)")
@@ -2224,10 +3005,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "863f86e3-9e2b-4ac9-a5f0-b5d09a94ae8e")
 		)
-		(pad "23" thru_hole oval
-			(at 25.4 38.1 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "23" thru_hole circle
+			(at 25.4 38.1)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTDO{slash}GPIO15{slash}ADC2_CH3-Pad23)")
@@ -2235,10 +3016,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "f77b66f0-9968-4853-b438-443424932884")
 		)
-		(pad "24" thru_hole oval
-			(at 25.4 35.56 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "24" thru_hole circle
+			(at 25.4 35.56)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-ADC2_CH2{slash}GPIO2-Pad24)")
@@ -2246,10 +3027,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "1b9d8e0e-2dda-43f4-abf4-465955e9a287")
 		)
-		(pad "25" thru_hole oval
-			(at 25.4 33.02 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "25" thru_hole circle
+			(at 25.4 33.02)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO0{slash}BOOT{slash}ADC2_CH1-Pad25)")
@@ -2257,10 +3038,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "e0f17500-c240-4679-bbd7-4d577050997d")
 		)
-		(pad "26" thru_hole oval
-			(at 25.4 30.48 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "26" thru_hole circle
+			(at 25.4 30.48)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-ADC2_CH0{slash}GPIO4-Pad26)")
@@ -2268,10 +3049,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "3981f2cf-9401-444a-8878-3f30aeacb89e")
 		)
-		(pad "27" thru_hole oval
-			(at 25.4 27.94 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "27" thru_hole circle
+			(at 25.4 27.94)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO16-Pad27)")
@@ -2279,10 +3060,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "28569162-3f54-4d6e-b919-c440e533397d")
 		)
-		(pad "28" thru_hole oval
-			(at 25.4 25.4 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "28" thru_hole circle
+			(at 25.4 25.4)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO17-Pad28)")
@@ -2290,10 +3071,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "dd75c1ae-8664-4a04-b0cf-347c00189a54")
 		)
-		(pad "29" thru_hole oval
-			(at 25.4 22.86 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "29" thru_hole circle
+			(at 25.4 22.86)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO5-Pad29)")
@@ -2301,10 +3082,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "4200d3ae-00fe-4b0e-b731-af2d7dc222a6")
 		)
-		(pad "30" thru_hole oval
-			(at 25.4 20.32 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "30" thru_hole circle
+			(at 25.4 20.32)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO18-Pad30)")
@@ -2312,10 +3093,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "582edfd3-b67b-4ce3-a319-6f8dac608c7b")
 		)
-		(pad "31" thru_hole oval
-			(at 25.4 17.78 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "31" thru_hole circle
+			(at 25.4 17.78)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO19-Pad31)")
@@ -2323,10 +3104,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "3c877672-94f9-48c4-9761-1ff5be4ec358")
 		)
-		(pad "32" thru_hole oval
-			(at 25.4 15.24 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "32" thru_hole circle
+			(at 25.4 15.24)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -2334,10 +3115,10 @@
 			(pintype "passive")
 			(uuid "90ab7cb0-aa08-4b6d-a82e-9eb27c25a39f")
 		)
-		(pad "33" thru_hole oval
-			(at 25.4 12.7 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "33" thru_hole circle
+			(at 25.4 12.7)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO21-Pad33)")
@@ -2345,10 +3126,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "d53aca7c-b905-4dd5-aed2-dea4e48fc8c9")
 		)
-		(pad "34" thru_hole oval
-			(at 25.4 10.16 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "34" thru_hole circle
+			(at 25.4 10.16)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-U0RXD{slash}GPIO3-Pad34)")
@@ -2356,10 +3137,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "37695a74-d190-463f-a6b7-cc4023bd49d4")
 		)
-		(pad "35" thru_hole oval
-			(at 25.4 7.62 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "35" thru_hole circle
+			(at 25.4 7.62)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-U0TXD{slash}GPIO1-Pad35)")
@@ -2367,10 +3148,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "b663f63b-6cac-40cf-a011-0ff9a4654e32")
 		)
-		(pad "36" thru_hole oval
-			(at 25.4 5.08 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "36" thru_hole circle
+			(at 25.4 5.08)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO22-Pad36)")
@@ -2378,10 +3159,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "b1e6c7ba-563d-4726-9b41-89874ef6ee32")
 		)
-		(pad "37" thru_hole oval
-			(at 25.4 2.54 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "37" thru_hole circle
+			(at 25.4 2.54)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO23-Pad37)")
@@ -2389,10 +3170,10 @@
 			(pintype "bidirectional+no_connect")
 			(uuid "3a0cb1b9-1e9f-432d-bd2a-bd5794fc5f71")
 		)
-		(pad "38" thru_hole oval
-			(at 25.4 0 270)
-			(size 1.2 2)
-			(drill 0.8)
+		(pad "38" thru_hole circle
+			(at 25.4 0)
+			(size 1.7 1.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -2401,6 +3182,28 @@
 			(uuid "aec120e9-a278-4fdd-9b91-867431bad24f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.step"
+			(offset
+				(xyz 25.4 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_DIP:DIP-4_W7.62mm"
 		(layer "F.Cu")
@@ -3348,6 +4151,444 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "babc9668-c1d6-44b1-97e9-f90605895e68")
+		(at 140.295 136.545)
+		(descr "Through hole straight pin header, 1x10, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x10 2.54mm single row")
+		(property "Reference" "J3"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(uuid "2e71da26-a15e-41f0-929a-aea7c08633fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DEBUG"
+			(at 0 25.24 0)
+			(layer "F.Fab")
+			(uuid "bee2cce8-4c27-4906-a0a5-b138fa414699")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8a17892-1eb5-4ed6-b4d6-5fed23260527")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Debug header (DNP): pins 1-8 mirror RJ45 pins 1-8, 9 DISP_CLK, 10 DISP_DATA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2de4e697-aa64-4d8b-ab30-2a83e51b0ba3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c87b5a7f-3d6b-4525-bd31-d8093a862630")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/403c311b-633d-4fbf-8e4c-f87590856fa2")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10")
+			)
+		)
+		(attr through_hole dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "30114d8b-d500-4ae4-9d86-997f8a49ccbd")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e749034a-1875-4b63-bf2d-6ca893a2bc71")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 24.24)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a5710066-eeba-40eb-86d3-650e7bf2812f")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d46ca237-522b-4425-acf0-d459debe344f")
+		)
+		(fp_line
+			(start -1.38 24.24)
+			(end 1.38 24.24)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a2d98d31-2e2d-427d-825c-e844d3071f5e")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 24.24)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f49afaf2-98f0-4096-b91a-2caa9546b018")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 24.63)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ae6bffc5-e025-4989-bee9-65ed870d7b39")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "59ef265e-9ee7-4053-b4b6-d73c8943de13")
+		)
+		(fp_line
+			(start -1.27 24.13)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8ca19097-bf32-4380-83e1-236e4edbcf15")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b5786e66-bfe1-4257-849b-7afd680cecac")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 24.13)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5496c12c-b90a-4c7d-8aef-f59ae9dbfa76")
+		)
+		(fp_line
+			(start 1.27 24.13)
+			(end -1.27 24.13)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6c9b6a4c-fff7-4d08-a1d8-01ad9763a3e3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 11.43 90)
+			(layer "F.Fab")
+			(uuid "5bd81012-05b7-4ed4-85de-e00a6f195593")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "+5V")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
+			(uuid "ec3c3a5d-e12f-429e-a9d6-ca9746350fac")
+		)
+		(pad "2" thru_hole circle
+			(at 0 2.54)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN2")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
+			(uuid "c901cf2a-6eca-4d00-9601-c053ea93f38d")
+		)
+		(pad "3" thru_hole circle
+			(at 0 5.08)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN3")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
+			(uuid "c9850042-b196-420d-acc3-f1c777daa6f1")
+		)
+		(pad "4" thru_hole circle
+			(at 0 7.62)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
+			(uuid "8c26581d-5466-4ef2-a67e-1a449361f49f")
+		)
+		(pad "5" thru_hole circle
+			(at 0 10.16)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN5")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
+			(uuid "74a2af52-c7a3-47ac-9755-dd1edcc6b459")
+		)
+		(pad "6" thru_hole circle
+			(at 0 12.7)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN6")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
+			(uuid "5ed87cdb-4023-4307-a890-6276f72c8fab")
+		)
+		(pad "7" thru_hole circle
+			(at 0 15.24)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN7")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
+			(uuid "29fbeeff-0ef1-4689-83fc-f3961845fc9d")
+		)
+		(pad "8" thru_hole circle
+			(at 0 17.78)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN8")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
+			(uuid "df012418-f751-438b-b65c-4891c226531f")
+		)
+		(pad "9" thru_hole circle
+			(at 0 20.32)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DISP_CLK")
+			(pinfunction "Pin_9_9")
+			(pintype "passive")
+			(uuid "59ee1066-389b-4d2a-b4e2-eccbe8878516")
+		)
+		(pad "10" thru_hole circle
+			(at 0 22.86)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DISP_DATA")
+			(pinfunction "Pin_10_10")
+			(pintype "passive")
+			(uuid "ebab3799-f218-4dab-9c7d-9f5b868217ac")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x10_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "c25a72b3-6230-4643-b6cb-807a9fe481b6")
+		(at 144.365 146.675)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP6"
+			(at 0 -1.648 0)
+			(layer "F.SilkS")
+			(uuid "27842baa-5453-4845-b8e1-89c5959bc1fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "CLK"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(uuid "37cb3ae1-5a0c-40b0-a7cc-b6e2946c7713")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3899648-b1eb-4725-afcb-dfb91a8b22c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c84819b8-ab80-495a-a056-178303ca2fc5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Pin* Test*")
+		(path "/d6126dae-7aec-4ca1-ab3c-30b9e21234d1")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "1f1e08de-1deb-4425-b060-2ddb1a970d2c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "6392f547-2065-4c71-839a-54e84fe844cc")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "f10bffe0-cd88-44ef-9e49-24536914d097")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "/DISP_CLK")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "9fc872ef-4157-40ca-8e65-3b894ce55524")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical"
 		(layer "F.Cu")
