@@ -48,8 +48,9 @@ def run(*args):
 
 def board_name(pcb):
     text = open(os.path.join(HERE, pcb), encoding="utf-8").read()
-    title = re.search(r'\(title_block\s*\(title "([^"]+)"\)', text).group(1)
-    rev = re.search(r'\(title_block[^)]*\)\s*\(rev "([^"]+)"\)', text).group(1)
+    block = re.search(r'\(title_block(.*?)\n\t\)', text, re.S).group(1)
+    title = re.search(r'\(title "([^"]+)"\)', block).group(1)
+    rev = re.search(r'\(rev "([^"]+)"\)', block).group(1)
     return f"{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}-rev{rev}"
 
 

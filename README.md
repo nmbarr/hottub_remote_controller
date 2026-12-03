@@ -133,8 +133,16 @@ A second push to a branch supersedes its in-flight run. `main` is exempt,
 so each landed commit keeps a result of its own.
 
 `hardware` runs KiCad's headless checks: ERC on each project's schematic,
-and DRC on its board once one exists (v1 and v1.5 are schematic/wiring-only,
-no custom PCB — that starts with v2).
+and DRC on its board once one exists. Once both pass it runs each
+project's `make-fab.py` and uploads the result as the `fab` artifact
+(Gerber zip, JLC BOM and placement file), so every run has a fab package
+to download.
+
+Pushing a version tag (`vMAJOR.MINOR[.PATCH]`) runs `release`, which
+waits for `hardware`, compiles the firmware with the tag as its version,
+and publishes a GitHub release with the firmware binaries and the fab
+package. The fab files are named for the board revision in the title
+block (e.g. `spa-bridge-revA-gerbers.zip`), not for the tag.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
 ESPHome fresh each run (its ESP-IDF download is cached across runs) and
