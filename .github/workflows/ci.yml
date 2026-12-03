@@ -247,13 +247,20 @@ jobs:
           cp "$build_dir/firmware.factory.bin" "release/esp32-spa-${GITHUB_REF_NAME}.factory.bin"
           cp "$build_dir/firmware.ota.bin" "release/esp32-spa-${GITHUB_REF_NAME}.ota.bin"
 
-      - name: Collect the fab package built by `hardware`
-        # Named for the board revision (e.g. spa-bridge-revA-gerbers.zip), not
-        # the tag: the board rev only changes when the PCB does.
+      - name: Download the fab package built by `hardware`
         uses: actions/download-artifact@v4
         with:
           name: fab
-          path: release
+          path: fab-download
+
+      - name: Collect the fab package
+        # The artifact keeps each board's <project>/fab/ folders, but the
+        # release takes release/* only, so flatten them in. The files are named
+        # for the board revision (e.g. spa-bridge-revA-gerbers.zip), not the
+        # tag: the board rev only changes when the PCB does.
+        run: |
+          find fab-download -type f -exec cp -v {} release/ \;
+          test -n "$(find fab-download -type f -name '*.zip')"
 
       - name: Publish release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
