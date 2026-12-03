@@ -5,9 +5,10 @@
 	(uuid "ef020825-7448-4382-ac7c-ba8571f4d9dd")
 	(paper "A4")
 	(title_block
-		(title "Hot Tub Remote Controller")
+		(title "Spa Bridge")
 		(date "2026-09-05")
-		(rev "1")
+		(rev "A")
+		(company "Brick")
 	)
 	(lib_symbols
 		(symbol "Connector:RJ45"
@@ -2520,7 +2521,7 @@
 		)
 		(uuid "22d1b430-3492-4c50-bd0f-b080f6fcbd47")
 	)
-	(text "J3 debug header (DNP): pins 1-8 = RJ45 pins 1-8,\n9 = DISP_CLK, 10 = DISP_DATA (ESP32 side of dividers)"
+	(text "J3 debug header: pins 1-8 = RJ45 pins 1-8,\n9 = DISP_CLK, 10 = DISP_DATA (ESP32 side of dividers)"
 		(exclude_from_sim no)
 		(at 219.71 109.22 0)
 		(effects
@@ -4825,7 +4826,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "403c311b-633d-4fbf-8e4c-f87590856fa2")
 		(property "Reference" "J3"
 			(at 257.81 115.57 0)
