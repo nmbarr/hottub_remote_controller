@@ -133,7 +133,9 @@ A second push to a branch supersedes its in-flight run. `main` is exempt,
 so each landed commit keeps a result of its own.
 
 `hardware` runs KiCad's headless checks: ERC on each project's schematic,
-and DRC on its board once one exists. Once both pass it runs each
+and DRC on its board once one exists, including the schematic parity check
+(the board must have the schematic's footprints, nets and fields; any
+mismatch fails, though KiCad rates them warnings). Once both pass it runs each
 project's `make-fab.py` and uploads the result as the `fab` artifact
 (Gerber zip, JLC BOM and placement file), so every run has a fab package
 to download.

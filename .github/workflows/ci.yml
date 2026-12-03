@@ -93,6 +93,9 @@ jobs:
           done
           exit $status
 
+      # --schematic-parity also checks the board against its schematic (same
+      # footprints, nets and fields), so a schematic edit that never reached the
+      # board fails here. The report script fails on any parity entry.
       - name: Run DRC on each hardware project's board (if any)
         run: |
           status=0
@@ -108,6 +111,7 @@ jobs:
                 --format json \
                 --severity-error \
                 --severity-warning \
+                --schematic-parity \
                 "$pcb" || status=1
               cat "$report"
               python3 .github/scripts/kicad-report-has-errors.py "$report" || status=1
