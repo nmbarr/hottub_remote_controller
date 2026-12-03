@@ -276,6 +276,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C20011"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "940e5184-2e0e-466c-bb64-e81ead5edafb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL32A476MPJNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f7d82ec-17dd-4fa3-86bd-0dd92e286b28")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/24eaea43-c9da-4f13-a339-66e3691d2e6b")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
@@ -414,6 +436,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C8678"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74853c02-ea66-44bb-bf39-22d3c9870e72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MDD SS34"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36853fb0-cd63-46ac-a352-a08af76b55ba")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -856,6 +900,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74c5049e-74a7-4739-ad4b-920902dc7d2c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7a24a4b-6b7b-4883-b38c-9d1436042b05")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/9d680f51-a4cc-4545-9d1c-15c6629168d4")
 		(sheetname "/")
@@ -1023,6 +1089,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23212"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f58e2b33-2143-4c61-b61a-d00243cd9e53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF6801T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e150caf3-c15f-4fa0-bfe2-383c174c3a7a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1194,6 +1282,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2fd6afb-aacd-47aa-907f-59fc32a1c85f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c203b22b-d7f1-41b4-b8a7-d759cc1559f4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1478,6 +1588,28 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9dbc3113-7210-4fda-b6bb-bcde06e1c173")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Keystone 5001"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94319303-e977-48b0-b236-d19e6f72920d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "Pin* Test*")
 		(path "/a31265a3-cb5d-4d7f-8b40-e4ea5dab6665")
 		(sheetname "/")
@@ -1640,6 +1772,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C115499"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "858a98da-824c-466a-822f-d34fe8e1d7ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Huajing PC817B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0bd2b8f-a7f7-4464-899c-6c42bd02d9ae")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1923,6 +2077,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C115499"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8d07f99-6412-4e79-a388-f6a2ed8a66fc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Huajing PC817B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba77b0cb-a779-4809-9849-56bcde4bf971")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "DIP*W7.62mm*")
 		(path "/81c5f9e3-366c-4c11-bdec-e32b146d5120")
 		(sheetname "/")
@@ -2192,6 +2368,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2847314"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ccf5bfda-43ba-4a6d-ad46-b25a24c53efb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Amphenol 54602-908LF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "167492b5-b520-440c-9689-998ea3007a31")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2939,6 +3137,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C2932678"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3feb7b9c-bc41-493b-ab79-b5a50867d23a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "kinghelm KH-2.54FH-1X19P-H8.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71cd8e9d-a89a-4d59-b4b3-71950fb85a57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/023b8b7f-0867-4327-9060-49507b5d1f16")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
@@ -3393,6 +3613,28 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1bff5ee3-9659-4384-9da6-e8b82854155b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Keystone 5001"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45e0c086-74ec-4f4f-a2f4-337e43c85ba0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "Pin* Test*")
 		(path "/a45f4270-32cb-46f1-8da3-f1556425a07e")
 		(sheetname "/")
@@ -3555,6 +3797,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ab7356c-ee4a-43b8-9852-8c2bb77eea5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e96d881-3393-458e-b78a-c42e13b107ba")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3850,6 +4114,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C115499"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "373dffa4-2115-4a85-93d4-325167e7997c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Huajing PC817B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c090846-0b0d-4e75-9ec2-cbfb06e7d3ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "DIP*W7.62mm*")
 		(path "/b0e799fa-bf65-41dc-8713-4fb202e3e3f4")
 		(sheetname "/")
@@ -4130,6 +4416,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C23212"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ebabfe5-60e3-400c-b02e-96866f31fb67")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF6801T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14614743-9bb7-41c6-9a37-a1d204daa2a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/90661ef3-7bad-4b30-983b-1e1316b5aee0")
 		(sheetname "/")
@@ -4297,6 +4605,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "620e3111-eeb2-431d-9ba8-459d7d992612")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64455e8c-c84a-46c1-b510-7cd19e130cf7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4578,6 +4908,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56c4883a-f340-48bf-8a8f-b8afd4cd7d32")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "YAGEO CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a2f0d87-8094-4130-9e3b-35def6431aa8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00eb23da-2391-4231-a08c-9d1f032baca3")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
@@ -4736,6 +5088,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C57369"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "afd17411-4560-4404-9a7c-26f0dc90d833")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BOOMELE 2.54-1*10P"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3264a75c-76a7-49e3-a281-374cb0cf50f2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5444,6 +5818,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f3e8b38b-1b47-416f-afab-11f8625a08c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "51da3425-69a6-420a-bd59-348e509bd390")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/2f09a936-1b8f-48a7-8143-0553e8e013b0")
 		(sheetname "/")
@@ -5615,6 +6011,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6d70580-cd4f-47a2-a4f7-5bcc75bd51b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b14724e-67ec-4fd7-9cd6-bfa619bd82da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/82c458d8-fadc-4731-b0e0-fe112196ca9d")
 		(sheetname "/")
@@ -5782,6 +6200,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C115499"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b805459-12d0-4806-854a-f6ba625dd8ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Huajing PC817B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2df67565-7257-47d2-8a15-c0c2eb17bc4c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6054,6 +6494,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2847314"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5667ede7-9cc6-4ed8-b814-40ee9cd3e07d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Amphenol 54602-908LF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "898d001f-9eb3-4caf-a2d7-73ab7d6f8ca9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6398,6 +6860,28 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2932678"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f01ed9d7-729d-445b-ac1a-4ac9be39983f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "kinghelm KH-2.54FH-1X19P-H8.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3a5e3bc-a0e0-4c44-aa98-d76cf6c373ca")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6925,6 +7409,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "152b9299-75d9-497b-bc2f-d1ee4058475e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF1002T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3f650c1-7221-4b17-acec-f6d85a372bdd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/547ed722-128a-45d3-9b65-f085fb18b038")
 		(sheetname "/")
@@ -7093,6 +7599,28 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22962"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "447e963f-9918-4c96-984d-ab8c24797b12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0603WAF2200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d904c06-0daf-4827-92aa-77d086585010")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

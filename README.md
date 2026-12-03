@@ -29,6 +29,11 @@ sensors.
 
 `hardware/esp32-spa` contains the KiCad project.
 
+`hardware/esp32-spa/make-fab.py` builds the JLCPCB package into the
+gitignored `fab/` folder: Gerber zip, BOM and placement file. The BOM is
+generated from each symbol's `LCSC` and `MPN` fields, so part numbers are
+changed in the schematic, never in the CSV.
+
 - **ESP32-DevKitC** as the main controller.
 
 ### Hardware diagram
