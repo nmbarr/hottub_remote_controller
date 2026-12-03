@@ -149,12 +149,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/e4b33a9c-6503-4333-bf36-defb4d6beeb3")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -194,6 +202,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/DISP_DATA")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "696625aa-5b6a-4585-88bb-be8726f08302")
 		)
 		(embedded_fonts no)
@@ -268,6 +278,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -437,6 +448,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -606,6 +618,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -776,6 +789,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -885,6 +899,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1050,6 +1065,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1329,6 +1345,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1537,6 +1554,362 @@
 			)
 		)
 	)
+	(footprint "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+		(layer "F.Cu")
+		(uuid "5ccf4886-4ce0-4cfe-aa6c-b1ae9348d15b")
+		(at 114.25 79.39 -90)
+		(descr "8 Pol Shallow Latch Connector, Modjack, RJ45 (https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/c-bmj-0102.pdf)")
+		(tags "RJ45")
+		(property "Reference" "J2"
+			(at 4.45 10.5 90)
+			(layer "F.SilkS")
+			(uuid "46763519-7720-4ee5-b396-bc4ebab1ea0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "RJ45"
+			(at 4.445 4 270)
+			(layer "F.Fab")
+			(uuid "892b3b78-1176-49fb-8094-259f2ac6dd48")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d606cc5-1545-47e6-8edc-61453b38b356")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected)"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8440245b-bb3c-4226-9f60-b43d048eac67")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Field0" ""
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9fce8c35-07be-453c-975c-e3e16a39d664")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*")
+		(path "/eee954fe-f64b-4e56-ade5-8136411f68b8")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "8" "7" "6" "5" "4" "3" "2" "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.315 14.08)
+			(end 12.205 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8f181c93-50a2-4ecd-8159-2adc9ee38123")
+		)
+		(fp_line
+			(start -4 0.5)
+			(end -3.5 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "36791a92-331e-4868-96c7-d1c21d8ae1ff")
+		)
+		(fp_line
+			(start -3.5 0)
+			(end -4 -0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d79885ac-4971-43a9-9329-f0dc37e0c04a")
+		)
+		(fp_line
+			(start -4 -0.5)
+			(end -4 0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cd0d891e-48eb-454a-858e-f39febdab7e4")
+		)
+		(fp_line
+			(start -3.315 -3.88)
+			(end -3.315 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b941ce34-bd3c-4cac-a29e-02aaf5016ef4")
+		)
+		(fp_line
+			(start 12.205 -3.88)
+			(end 12.205 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a0823339-3d52-460c-841e-b963eea792b4")
+		)
+		(fp_line
+			(start 12.205 -3.88)
+			(end -3.315 -3.88)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0e021c77-07d6-4041-a9bb-21e923766590")
+		)
+		(fp_line
+			(start 12.6 14.47)
+			(end -3.71 14.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8487ad18-8c82-4574-8d9b-add224614758")
+		)
+		(fp_line
+			(start 12.6 14.47)
+			(end 12.6 -4.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "0432a737-e86d-4255-9ffe-40d8d0ec6db2")
+		)
+		(fp_line
+			(start -3.71 -4.27)
+			(end -3.71 14.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5b167a6c-ebea-4e42-b864-211efc1f7068")
+		)
+		(fp_line
+			(start -3.71 -4.27)
+			(end 12.6 -4.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ff36e082-4462-4418-a022-a46d849e1b1d")
+		)
+		(fp_line
+			(start -3.205 13.97)
+			(end -3.205 -2.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6f7592c6-4431-4c5c-9b32-14a6fd4e291b")
+		)
+		(fp_line
+			(start 12.095 13.97)
+			(end -3.205 13.97)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "32d8f03d-bbe5-48c8-9cbf-cac7e541a74c")
+		)
+		(fp_line
+			(start -3.205 -2.77)
+			(end -2.205 -3.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4503cc97-a7fc-4a20-9355-c24a5c5c90ef")
+		)
+		(fp_line
+			(start -2.205 -3.77)
+			(end 12.095 -3.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "623a72c6-212f-4b40-9a07-5330cca68b83")
+		)
+		(fp_line
+			(start 12.095 -3.77)
+			(end 12.095 13.97)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "00143588-bd41-4e61-9630-de5ef3b811fa")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 4.445 2 270)
+			(layer "F.Fab")
+			(uuid "478e7c5b-0f7a-40e3-86d2-4a2abbf3b07b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at -1.27 6.35 270)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "2a95a5ae-90dd-4ad5-a138-208da6a1462a")
+		)
+		(pad "" np_thru_hole circle
+			(at 10.16 6.35 270)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "452dc1d6-2f67-4803-81f5-aff3b420decd")
+		)
+		(pad "1" thru_hole rect
+			(at 0 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "+5V")
+			(pintype "passive")
+			(uuid "103149c1-2346-4625-905a-25a3e3371d89")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN2")
+			(pintype "passive")
+			(uuid "3d85235f-2f8c-4dea-9788-b27a49a461d1")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN3")
+			(pintype "passive")
+			(uuid "38b6b3af-7493-42ee-941a-292b5191035f")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "53313022-4668-485e-ada0-1d22d403acd8")
+		)
+		(pad "5" thru_hole circle
+			(at 5.08 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN5")
+			(pintype "passive")
+			(uuid "5303576b-50c5-43f0-85a1-4bbb39dc28bc")
+		)
+		(pad "6" thru_hole circle
+			(at 6.35 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN6")
+			(pintype "passive")
+			(uuid "6456b25d-5e91-4ba3-9f5a-f4664c83bc99")
+		)
+		(pad "7" thru_hole circle
+			(at 7.62 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN7")
+			(pintype "passive")
+			(uuid "bbef2178-3023-455c-b720-c8a4c238a982")
+		)
+		(pad "8" thru_hole circle
+			(at 8.89 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN8")
+			(pintype "passive")
+			(uuid "398b4cef-52b2-42f0-8104-304f124605dd")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/esp32-spa.3dshapes/RJ45_Amphenol_54602-908LF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "esp32-spa:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
 		(uuid "636dcbaf-4990-428a-b576-d60b34350d4d")
@@ -1599,12 +1972,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/f9794195-cd19-4743-bca1-6b5235ee437e")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -1644,6 +2025,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/RJ45_PIN6")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "62d60616-485d-4ef3-b1f8-d11462646cd7")
 		)
 		(embedded_fonts no)
@@ -1719,6 +2102,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1828,6 +2212,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1992,6 +2377,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2151,12 +2537,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/0bde2992-abb6-44d6-8c53-78f26aac7771")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "7" "8" "13" "15" "12" "23" "5" "6" "3" "4" "19" "14" "38"
+					"32" "1" "35" "34" "25" "24" "26" "29" "30" "31" "33" "36" "37" "9"
+					"10" "11" "20" "21" "22" "16" "17" "18" "27" "28"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2479,6 +2875,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-3V3-Pad1)")
+			(pinfunction "3V3_1")
+			(pintype "power_in+no_connect")
 			(uuid "c7611b7b-63aa-455d-925d-ea52f627061f")
 		)
 		(pad "2" thru_hole circle
@@ -2488,6 +2886,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-CHIP_PU-Pad2)")
+			(pinfunction "CHIP_PU_2")
+			(pintype "input+no_connect")
 			(uuid "eb6f91a6-345a-4b13-9a9b-1ecf07eb2205")
 		)
 		(pad "3" thru_hole circle
@@ -2497,6 +2897,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SENSOR_VP{slash}GPIO36{slash}ADC1_CH0-Pad3)")
+			(pinfunction "SENSOR_VP/GPIO36/ADC1_CH0_3")
+			(pintype "input+no_connect")
 			(uuid "e61ecff6-d622-4089-b5f0-3c03e69c6309")
 		)
 		(pad "4" thru_hole circle
@@ -2506,6 +2908,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SENSOR_VN{slash}GPIO39{slash}ADC1_CH3-Pad4)")
+			(pinfunction "SENSOR_VN/GPIO39/ADC1_CH3_4")
+			(pintype "input+no_connect")
 			(uuid "e6c1c2bf-8346-4cfe-82c6-0818c35f539b")
 		)
 		(pad "5" thru_hole circle
@@ -2515,6 +2919,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/DISP_DATA")
+			(pinfunction "VDET_1/GPIO34/ADC1_CH6_5")
+			(pintype "input")
 			(uuid "af7ba36f-b2dd-44f1-8ce1-93985e36444e")
 		)
 		(pad "6" thru_hole circle
@@ -2524,6 +2930,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/DISP_CLK")
+			(pinfunction "VDET_2/GPIO35/ADC1_CH7_6")
+			(pintype "input")
 			(uuid "a79d1bb4-cc06-4c6a-9c7f-9d0a3560c0d4")
 		)
 		(pad "7" thru_hole circle
@@ -2533,6 +2941,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/JET_BUTTON")
+			(pinfunction "32K_XP/GPIO32/ADC1_CH4_7")
+			(pintype "bidirectional")
 			(uuid "84a1e7b7-4706-4e1b-abe3-f77032f71983")
 		)
 		(pad "8" thru_hole circle
@@ -2542,6 +2952,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-32K_XN{slash}GPIO33{slash}ADC1_CH5-Pad8)")
+			(pinfunction "32K_XN/GPIO33/ADC1_CH5_8")
+			(pintype "bidirectional+no_connect")
 			(uuid "18d42ed7-37bc-4a02-9257-a48e512f1bb5")
 		)
 		(pad "9" thru_hole circle
@@ -2551,6 +2963,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/WARM_BUTTON")
+			(pinfunction "DAC_1/ADC2_CH8/GPIO25_9")
+			(pintype "bidirectional")
 			(uuid "eacae182-c98b-4a47-8855-ace5001c9c91")
 		)
 		(pad "10" thru_hole circle
@@ -2560,6 +2974,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/COOL_BUTTON")
+			(pinfunction "DAC_2/ADC2_CH9/GPIO26_10")
+			(pintype "bidirectional")
 			(uuid "607a1e43-eb25-444e-9681-f50b4b6bcdad")
 		)
 		(pad "11" thru_hole circle
@@ -2569,6 +2985,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LIGHT_BUTTON")
+			(pinfunction "ADC2_CH7/GPIO27_11")
+			(pintype "bidirectional")
 			(uuid "dbf6041b-61e7-4407-859c-22804f77d060")
 		)
 		(pad "12" thru_hole circle
@@ -2578,6 +2996,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTMS{slash}GPIO14{slash}ADC2_CH6-Pad12)")
+			(pinfunction "MTMS/GPIO14/ADC2_CH6_12")
+			(pintype "bidirectional+no_connect")
 			(uuid "015aec2f-4761-42f8-b985-0bb4469c41c3")
 		)
 		(pad "13" thru_hole circle
@@ -2587,6 +3007,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTDI{slash}GPIO12{slash}ADC2_CH5-Pad13)")
+			(pinfunction "MTDI/GPIO12/ADC2_CH5_13")
+			(pintype "bidirectional+no_connect")
 			(uuid "2ffea4c5-6b4b-4225-a332-3cc5b9463032")
 		)
 		(pad "14" thru_hole circle
@@ -2596,6 +3018,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_14")
+			(pintype "power_in")
 			(uuid "61ba1f12-e509-40f1-a714-9d9e54039b26")
 		)
 		(pad "15" thru_hole circle
@@ -2605,6 +3029,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTCK{slash}GPIO13{slash}ADC2_CH4-Pad15)")
+			(pinfunction "MTCK/GPIO13/ADC2_CH4_15")
+			(pintype "bidirectional+no_connect")
 			(uuid "76abfe99-aedb-442a-9333-e5c2037227a2")
 		)
 		(pad "16" thru_hole circle
@@ -2614,6 +3040,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA2{slash}GPIO9-Pad16)")
+			(pinfunction "SD_DATA2/GPIO9_16")
+			(pintype "bidirectional+no_connect")
 			(uuid "5569b95b-9884-4eb9-94ec-42bc8bc5e459")
 		)
 		(pad "17" thru_hole circle
@@ -2623,6 +3051,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA3{slash}GPIO10-Pad17)")
+			(pinfunction "SD_DATA3/GPIO10_17")
+			(pintype "bidirectional+no_connect")
 			(uuid "67b35c0c-327e-4302-af51-edf4ec4a2e9c")
 		)
 		(pad "18" thru_hole circle
@@ -2632,6 +3062,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-CMD-Pad18)")
+			(pinfunction "CMD_18")
+			(pintype "bidirectional+no_connect")
 			(uuid "0fa794e3-ed15-4bd1-b1a0-0c7911ea9e54")
 		)
 		(pad "19" thru_hole circle
@@ -2641,6 +3073,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
+			(pinfunction "5V_19")
+			(pintype "power_in")
 			(uuid "834f1079-8aed-4527-86d6-62ae6ba7e639")
 		)
 		(pad "20" thru_hole circle
@@ -2650,6 +3084,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_CLK{slash}GPIO6-Pad20)")
+			(pinfunction "SD_CLK/GPIO6_20")
+			(pintype "bidirectional+no_connect")
 			(uuid "3352a6d4-7c70-472c-9305-1ba76d1ab4ee")
 		)
 		(pad "21" thru_hole circle
@@ -2659,6 +3095,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA0{slash}GPIO7-Pad21)")
+			(pinfunction "SD_DATA0/GPIO7_21")
+			(pintype "bidirectional+no_connect")
 			(uuid "d78c3a3b-35fd-4726-9360-503f2415759a")
 		)
 		(pad "22" thru_hole circle
@@ -2668,6 +3106,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-SD_DATA1{slash}GPIO8-Pad22)")
+			(pinfunction "SD_DATA1/GPIO8_22")
+			(pintype "bidirectional+no_connect")
 			(uuid "0d342a80-873a-4bca-9478-83d1b8876477")
 		)
 		(pad "23" thru_hole circle
@@ -2677,6 +3117,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-MTDO{slash}GPIO15{slash}ADC2_CH3-Pad23)")
+			(pinfunction "MTDO/GPIO15/ADC2_CH3_23")
+			(pintype "bidirectional+no_connect")
 			(uuid "5d75c1f6-9631-43fd-8610-8f6f10217413")
 		)
 		(pad "24" thru_hole circle
@@ -2686,6 +3128,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-ADC2_CH2{slash}GPIO2-Pad24)")
+			(pinfunction "ADC2_CH2/GPIO2_24")
+			(pintype "bidirectional+no_connect")
 			(uuid "43887752-4861-42ed-b15d-630bcb711fd2")
 		)
 		(pad "25" thru_hole circle
@@ -2695,6 +3139,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO0{slash}BOOT{slash}ADC2_CH1-Pad25)")
+			(pinfunction "GPIO0/BOOT/ADC2_CH1_25")
+			(pintype "bidirectional+no_connect")
 			(uuid "f9803ef2-1ef8-4b6e-bed6-28e2c9b8efb4")
 		)
 		(pad "26" thru_hole circle
@@ -2704,6 +3150,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-ADC2_CH0{slash}GPIO4-Pad26)")
+			(pinfunction "ADC2_CH0/GPIO4_26")
+			(pintype "bidirectional+no_connect")
 			(uuid "83f10423-ac1c-4944-bb27-84ce352e5a51")
 		)
 		(pad "27" thru_hole circle
@@ -2713,6 +3161,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO16-Pad27)")
+			(pinfunction "GPIO16_27")
+			(pintype "bidirectional+no_connect")
 			(uuid "f10fc2f9-1160-4eca-9af9-a7b7f55993b9")
 		)
 		(pad "28" thru_hole circle
@@ -2722,6 +3172,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO17-Pad28)")
+			(pinfunction "GPIO17_28")
+			(pintype "bidirectional+no_connect")
 			(uuid "c85535dc-c683-422b-b573-5cb9cb29aca8")
 		)
 		(pad "29" thru_hole circle
@@ -2731,6 +3183,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO5-Pad29)")
+			(pinfunction "GPIO5_29")
+			(pintype "bidirectional+no_connect")
 			(uuid "7006f194-88ef-4afb-a3f4-a86e0a77e861")
 		)
 		(pad "30" thru_hole circle
@@ -2740,6 +3194,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO18-Pad30)")
+			(pinfunction "GPIO18_30")
+			(pintype "bidirectional+no_connect")
 			(uuid "a6dc30fa-2331-4ef2-90ca-93581be3b8c2")
 		)
 		(pad "31" thru_hole circle
@@ -2749,6 +3205,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO19-Pad31)")
+			(pinfunction "GPIO19_31")
+			(pintype "bidirectional+no_connect")
 			(uuid "525a332a-607a-48c3-8c08-e261f145a91a")
 		)
 		(pad "32" thru_hole circle
@@ -2758,6 +3216,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_32")
+			(pintype "passive")
 			(uuid "a7d44f79-ffdf-403a-95a1-5b49bd215b73")
 		)
 		(pad "33" thru_hole circle
@@ -2767,6 +3227,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO21-Pad33)")
+			(pinfunction "GPIO21_33")
+			(pintype "bidirectional+no_connect")
 			(uuid "d371eeca-e3ca-419e-bd47-aca472c668f6")
 		)
 		(pad "34" thru_hole circle
@@ -2776,6 +3238,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-U0RXD{slash}GPIO3-Pad34)")
+			(pinfunction "U0RXD/GPIO3_34")
+			(pintype "bidirectional+no_connect")
 			(uuid "48219636-f5cd-4a1e-9581-3a86af401026")
 		)
 		(pad "35" thru_hole circle
@@ -2785,6 +3249,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-U0TXD{slash}GPIO1-Pad35)")
+			(pinfunction "U0TXD/GPIO1_35")
+			(pintype "bidirectional+no_connect")
 			(uuid "ff623719-327f-4bdf-a6e4-753f88ce6d1a")
 		)
 		(pad "36" thru_hole circle
@@ -2794,6 +3260,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO22-Pad36)")
+			(pinfunction "GPIO22_36")
+			(pintype "bidirectional+no_connect")
 			(uuid "f0cd9e6c-f1fa-4051-8c50-bd64540af8e5")
 		)
 		(pad "37" thru_hole circle
@@ -2803,6 +3271,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(U1-GPIO23-Pad37)")
+			(pinfunction "GPIO23_37")
+			(pintype "bidirectional+no_connect")
 			(uuid "3f2054bd-bd63-4e5f-af07-de8f7a061c92")
 		)
 		(pad "38" thru_hole circle
@@ -2812,6 +3282,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_38")
+			(pintype "passive")
 			(uuid "e73d3dd4-1c9e-4488-92d4-b232dfe8e7d9")
 		)
 		(embedded_fonts no)
@@ -2900,12 +3372,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/d6126dae-7aec-4ca1-ab3c-30b9e21234d1")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -2945,6 +3425,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/DISP_CLK")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "ea540e5b-71e0-4bfb-810c-2be00b71ccf7")
 		)
 		(embedded_fonts no)
@@ -3020,6 +3502,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3298,6 +3781,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3467,6 +3951,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3637,6 +4122,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3683,381 +4169,6 @@
 			(uuid "916442e3-bfa8-4cc5-ba11-28217abc8032")
 		)
 		(embedded_fonts no)
-	)
-	(footprint "Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical"
-		(layer "F.Cu")
-		(uuid "aac00ac7-08fc-4354-99a8-cd315e61efe0")
-		(at 113.63 61.61 -90)
-		(descr "RJ45 vertical connector https://www.on-shore.com/wp-content/uploads/PJ012-8P8CX.pdf")
-		(tags "RJ45 PJ012")
-		(property "Reference" "J1"
-			(at 4.45 10.48 90)
-			(layer "F.SilkS")
-			(uuid "79cf349f-3f4b-486c-992c-35edc3d74b1a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "RJ45"
-			(at 4.59 2.54 90)
-			(layer "F.Fab")
-			(uuid "88324d66-a212-4eb1-a848-df38e9a21ab0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5caddcf7-1706-432e-bd8c-267baa937708")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected)"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f37868b3-bcf8-419c-a93b-63e083b932d3")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field0" ""
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "10b6db9d-033d-42e5-8ea4-262693af4a12")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property ki_fp_filters "8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*")
-		(path "/a0150549-b81f-4ebe-a06d-0969a62dd290")
-		(sheetname "/")
-		(sheetfile "esp32-spa.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "8" "7" "6" "5" "4" "3" "2" "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 12.31 12.95)
-			(end -3.42 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "014e04de-066e-4501-a798-a328fa4f30bc")
-		)
-		(fp_line
-			(start -4 0.5)
-			(end -3.5 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "458145c3-1533-4f70-aaff-61e121f1dd9f")
-		)
-		(fp_line
-			(start -3.5 0)
-			(end -4 -0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "60f4445e-3ada-444e-b3fc-bab2e71ee6b2")
-		)
-		(fp_line
-			(start -4 -0.5)
-			(end -4 0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bd04cdbf-fe9b-43ba-b147-fd47d0943c65")
-		)
-		(fp_line
-			(start -3.42 -3.79)
-			(end -3.42 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e954748b-099d-4d74-9a00-8d27e5552591")
-		)
-		(fp_line
-			(start 12.3 -3.79)
-			(end -3.42 -3.79)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "845f30e6-e5c7-4057-aa7f-83f20fce4de0")
-		)
-		(fp_line
-			(start 12.31 -3.79)
-			(end 12.31 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c6d95992-e5f7-4254-a191-a8bdb8a70538")
-		)
-		(fp_line
-			(start -3.8 13.33)
-			(end 12.69 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "eb2f6199-cc67-4e5e-9d22-59159d51f11c")
-		)
-		(fp_line
-			(start -3.8 -4.17)
-			(end -3.8 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "a8afee83-fad8-42ba-b20b-f5614244013b")
-		)
-		(fp_line
-			(start -3.8 -4.17)
-			(end 12.69 -4.17)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "1a3add7e-a7e7-45b4-ac3d-d061ac673304")
-		)
-		(fp_line
-			(start 12.69 -4.17)
-			(end 12.69 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "6e50e45e-e81f-4ec7-b98b-7cd1c13560e3")
-		)
-		(fp_line
-			(start 12.195 12.83)
-			(end -3.305 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "bbfc71c6-8f66-465a-92c2-94217cb1b660")
-		)
-		(fp_line
-			(start -4 0.5)
-			(end -3.5 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "9fc403cb-769f-4576-a374-d2434744c8a7")
-		)
-		(fp_line
-			(start -3.5 0)
-			(end -4 -0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "26a84aa6-89ec-4b80-97ee-fa4d1f2f2556")
-		)
-		(fp_line
-			(start -4 -0.5)
-			(end -4 0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "0095e562-ad07-4b63-b972-cbbc0518296b")
-		)
-		(fp_line
-			(start -3.305 -3.67)
-			(end -3.305 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e0b84805-986e-43cf-8611-d224b649d75d")
-		)
-		(fp_line
-			(start 12.195 -3.67)
-			(end 12.195 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "83745c1a-921a-4ff7-8311-a10756ec1cf8")
-		)
-		(fp_line
-			(start 12.195 -3.67)
-			(end -3.305 -3.67)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "05d5affa-9f80-4a22-b1c4-1a764a66aaf2")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 4.7 6.35 90)
-			(layer "F.Fab")
-			(uuid "428ea96a-5216-4aa7-a798-343663b15af5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" np_thru_hole circle
-			(at -1.27 6.35 270)
-			(size 3.65 3.65)
-			(drill 3.45)
-			(layers "*.Cu" "*.SilkS" "*.Mask")
-			(uuid "970807a0-a336-4043-9d75-aab5bd11351f")
-		)
-		(pad "" np_thru_hole circle
-			(at 10.16 6.35 270)
-			(size 3.65 3.65)
-			(drill 3.45)
-			(layers "*.Cu" "*.SilkS" "*.Mask")
-			(uuid "e7021aa6-7165-4d1c-ab24-499054e988f7")
-		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "+5V")
-			(pintype "passive")
-			(uuid "3b8954c0-6caf-4f27-a3c0-7bc501d129c4")
-		)
-		(pad "2" thru_hole circle
-			(at 1.27 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN2")
-			(pintype "passive")
-			(uuid "080be300-dde3-41e2-92f6-bc2ac8084e2b")
-		)
-		(pad "3" thru_hole circle
-			(at 2.54 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN3")
-			(pintype "passive")
-			(uuid "52480ff4-a0c0-4edd-9743-fda9aeff9a2e")
-		)
-		(pad "4" thru_hole circle
-			(at 3.81 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "GND")
-			(pintype "passive")
-			(uuid "d25f938d-0961-4aa3-bc92-4789a1d5e8c7")
-		)
-		(pad "5" thru_hole circle
-			(at 5.08 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN5")
-			(pintype "passive")
-			(uuid "edce256d-9e03-46c2-8149-87d0eb8fb7cd")
-		)
-		(pad "6" thru_hole circle
-			(at 6.35 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN6")
-			(pintype "passive")
-			(uuid "44732c01-ffcc-451d-a231-47d4b66176e4")
-		)
-		(pad "7" thru_hole circle
-			(at 7.62 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN7")
-			(pintype "passive")
-			(uuid "07d297f5-2e60-4516-bf75-b8eb36b2dd4a")
-		)
-		(pad "8" thru_hole circle
-			(at 8.89 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN8")
-			(pintype "passive")
-			(uuid "3cd47e8e-b3a9-4b13-9a9a-fc0861b3fb57")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_RJ.3dshapes/RJ45_OST_PJ012-8P8CX_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
 		(layer "F.Cu")
@@ -4129,6 +4240,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4461,12 +4573,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/e64744dc-8f76-42b0-942e-a666277cf73c")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4506,384 +4626,11 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "/RJ45_PIN5")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "b57e9bf7-a328-4cb6-ad5b-72833fe31648")
 		)
 		(embedded_fonts no)
-	)
-	(footprint "Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical"
-		(layer "F.Cu")
-		(uuid "c2aadbad-5573-46f5-b732-b0e42c28a696")
-		(at 113.63 79.39 -90)
-		(descr "RJ45 vertical connector https://www.on-shore.com/wp-content/uploads/PJ012-8P8CX.pdf")
-		(tags "RJ45 PJ012")
-		(property "Reference" "J2"
-			(at 4.45 10.48 90)
-			(layer "F.SilkS")
-			(uuid "5e336377-9d01-412f-80ff-7e76b0c78e7b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "RJ45"
-			(at 4.59 2.54 90)
-			(layer "F.Fab")
-			(uuid "c312f5bc-c502-4245-be95-c498dd73ff9e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4931870e-41b3-40c4-9e62-39009ad03774")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected)"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0865f5ce-4400-4170-91de-6efa1ab86cba")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Field0" ""
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "67904da5-e4a0-4d64-b2ff-3529e881a1c1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property ki_fp_filters "8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*")
-		(path "/eee954fe-f64b-4e56-ade5-8136411f68b8")
-		(sheetname "/")
-		(sheetfile "esp32-spa.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "8" "7" "6" "5" "4" "3" "2" "1")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 12.31 12.95)
-			(end -3.42 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "13a1c4ee-ffba-444a-a868-155458a95c52")
-		)
-		(fp_line
-			(start -4 0.5)
-			(end -3.5 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f9aa4af0-ce03-4cf7-bf6e-dec7cb35b2ce")
-		)
-		(fp_line
-			(start -3.5 0)
-			(end -4 -0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3736d301-bee0-4e09-8898-dde7197f2132")
-		)
-		(fp_line
-			(start -4 -0.5)
-			(end -4 0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "612e6241-179c-4a96-a2af-da913f213c9c")
-		)
-		(fp_line
-			(start -3.42 -3.79)
-			(end -3.42 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1de271dc-8002-457d-8f1c-bf159151588a")
-		)
-		(fp_line
-			(start 12.3 -3.79)
-			(end -3.42 -3.79)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e1fa7912-a981-4323-97d4-f2b7fbb6ec64")
-		)
-		(fp_line
-			(start 12.31 -3.79)
-			(end 12.31 12.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8d7c04c7-8166-4c96-bbbe-23dc8ed62bbe")
-		)
-		(fp_line
-			(start -3.8 13.33)
-			(end 12.69 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "ef15245e-7ec4-49b1-95c1-faa4579f13ee")
-		)
-		(fp_line
-			(start -3.8 -4.17)
-			(end -3.8 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "7e1157f9-728e-4a00-b7ca-e87b4a1cc663")
-		)
-		(fp_line
-			(start -3.8 -4.17)
-			(end 12.69 -4.17)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "99c426a1-9d95-4121-b036-af9f2078fb6d")
-		)
-		(fp_line
-			(start 12.69 -4.17)
-			(end 12.69 13.33)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "aafb0223-32fc-4d26-a854-e83502f020a1")
-		)
-		(fp_line
-			(start 12.195 12.83)
-			(end -3.305 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "4a6ac52c-2952-4ed9-803d-baeb44c5d80a")
-		)
-		(fp_line
-			(start -4 0.5)
-			(end -3.5 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "65586cc5-3bd9-4db7-8007-bf5c5e56f0fd")
-		)
-		(fp_line
-			(start -3.5 0)
-			(end -4 -0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "f9ccad8c-77ad-4d0f-a5cf-9fc62aa4bfa4")
-		)
-		(fp_line
-			(start -4 -0.5)
-			(end -4 0.5)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "0d181f40-03da-411c-a935-dfee4ef25832")
-		)
-		(fp_line
-			(start -3.305 -3.67)
-			(end -3.305 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "9399f02f-cf27-4c3d-86ec-1afa658c0000")
-		)
-		(fp_line
-			(start 12.195 -3.67)
-			(end 12.195 12.83)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "e1850d90-dcd2-40e2-9689-25f7d22e34d7")
-		)
-		(fp_line
-			(start 12.195 -3.67)
-			(end -3.305 -3.67)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "c11bd48c-2d1a-4db9-a39f-e574fdb3dc1f")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 4.7 6.35 90)
-			(layer "F.Fab")
-			(uuid "aa4d2a53-a751-4f5c-98ad-dd0ead29ee90")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" np_thru_hole circle
-			(at -1.27 6.35 270)
-			(size 3.65 3.65)
-			(drill 3.45)
-			(layers "*.Cu" "*.SilkS" "*.Mask")
-			(uuid "2b3d2343-59cf-40c2-9f4c-9bb4ac3c084c")
-		)
-		(pad "" np_thru_hole circle
-			(at 10.16 6.35 270)
-			(size 3.65 3.65)
-			(drill 3.45)
-			(layers "*.Cu" "*.SilkS" "*.Mask")
-			(uuid "acff2be1-bb9c-412a-900d-8e9315ce790f")
-		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "+5V")
-			(pintype "passive")
-			(uuid "5959e33b-b42c-4d0e-961b-7fdb441c8a0d")
-		)
-		(pad "2" thru_hole circle
-			(at 1.27 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN2")
-			(pintype "passive")
-			(uuid "53fd6726-908f-44b5-8366-bc3652ec031d")
-		)
-		(pad "3" thru_hole circle
-			(at 2.54 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN3")
-			(pintype "passive")
-			(uuid "604c260a-6296-4e0a-9235-d2bb83bc0c1e")
-		)
-		(pad "4" thru_hole circle
-			(at 3.81 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "GND")
-			(pintype "passive")
-			(uuid "b38390d6-e106-412e-b37b-1f781f88e5ae")
-		)
-		(pad "5" thru_hole circle
-			(at 5.08 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN5")
-			(pintype "passive")
-			(uuid "6f45bad4-9f67-4d24-a063-3a3fdbfbf06b")
-		)
-		(pad "6" thru_hole circle
-			(at 6.35 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN6")
-			(pintype "passive")
-			(uuid "f9b23f98-899c-4de3-a7bc-eb6f5bb0bf15")
-		)
-		(pad "7" thru_hole circle
-			(at 7.62 0 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN7")
-			(pintype "passive")
-			(uuid "fdae60b6-cd91-4c1f-827a-09753d63d485")
-		)
-		(pad "8" thru_hole circle
-			(at 8.89 -2.54 270)
-			(size 1.5 1.5)
-			(drill 0.9)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/RJ45_PIN8")
-			(pintype "passive")
-			(uuid "ed9ef329-442d-4c1c-a87e-39f3c710a910")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_RJ.3dshapes/RJ45_OST_PJ012-8P8CX_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "esp32-spa:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -4947,12 +4694,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "Pin* Test*")
 		(path "/a3f5dcd1-7e21-4b97-ae64-897d1f805e61")
 		(sheetname "/")
 		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4992,6 +4747,8 @@
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
 			(net "+5V")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "cb858e21-e72a-4940-b970-8e91fa540413")
 		)
 		(embedded_fonts no)
@@ -5067,6 +4824,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5184,6 +4942,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5353,6 +5112,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5523,6 +5283,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5731,6 +5492,362 @@
 			)
 		)
 	)
+	(footprint "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+		(layer "F.Cu")
+		(uuid "ec3159ff-53e6-4797-8fd2-15c78c0be3f1")
+		(at 114.25 61.61 -90)
+		(descr "8 Pol Shallow Latch Connector, Modjack, RJ45 (https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/c-bmj-0102.pdf)")
+		(tags "RJ45")
+		(property "Reference" "J1"
+			(at 4.45 10.5 90)
+			(layer "F.SilkS")
+			(uuid "fac3e4d6-3452-4b79-9e79-7ed5e7b33efe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "RJ45"
+			(at 4.445 4 270)
+			(layer "F.Fab")
+			(uuid "21982743-bbeb-4d06-912d-f745c5d914f6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e6f5b54e-0bf7-4ab4-ad6d-80e5e27ca11d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected)"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f2d87a6-f3d5-45a6-94d1-49ff9cab37c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Field0" ""
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ca3f86a8-c212-4c05-a927-2e9902f66d57")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*")
+		(path "/a0150549-b81f-4ebe-a06d-0969a62dd290")
+		(sheetname "/")
+		(sheetfile "esp32-spa.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "8" "7" "6" "5" "4" "3" "2" "1")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.315 14.08)
+			(end 12.205 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c4611c57-4d15-4d13-88fa-83edefd512b3")
+		)
+		(fp_line
+			(start -4 0.5)
+			(end -3.5 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f2e33264-c81f-491f-af08-46ad4a8fc7dd")
+		)
+		(fp_line
+			(start -3.5 0)
+			(end -4 -0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a43d7def-064a-4a8e-a9bb-2c18c7d39146")
+		)
+		(fp_line
+			(start -4 -0.5)
+			(end -4 0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ae303d3f-df02-417d-801a-fe04edf812cf")
+		)
+		(fp_line
+			(start -3.315 -3.88)
+			(end -3.315 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "30566f53-29c4-486f-94af-4a61e212ae95")
+		)
+		(fp_line
+			(start 12.205 -3.88)
+			(end 12.205 14.08)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "96a71577-fc8d-4746-a0c1-8853836fb67d")
+		)
+		(fp_line
+			(start 12.205 -3.88)
+			(end -3.315 -3.88)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "41aa759d-1378-466f-997f-a2b898fa675f")
+		)
+		(fp_line
+			(start 12.6 14.47)
+			(end -3.71 14.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d9bead2c-f9f4-4dc5-9586-474d4858b66c")
+		)
+		(fp_line
+			(start 12.6 14.47)
+			(end 12.6 -4.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "1e5c7afa-e3b1-41ce-8ef4-1b37b6c50c94")
+		)
+		(fp_line
+			(start -3.71 -4.27)
+			(end -3.71 14.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "cbf3be3f-ff25-432b-a9c4-bfb59c37320b")
+		)
+		(fp_line
+			(start -3.71 -4.27)
+			(end 12.6 -4.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "e1fe1967-29a6-4a0d-8beb-5f04aacd1766")
+		)
+		(fp_line
+			(start -3.205 13.97)
+			(end -3.205 -2.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "48408dae-964b-46bd-a1b0-ee05728bc4a1")
+		)
+		(fp_line
+			(start 12.095 13.97)
+			(end -3.205 13.97)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "94f30aca-9975-45a7-a617-fc906d3f1e71")
+		)
+		(fp_line
+			(start -3.205 -2.77)
+			(end -2.205 -3.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2e52c81b-5f11-4618-a39a-53bef47b6325")
+		)
+		(fp_line
+			(start -2.205 -3.77)
+			(end 12.095 -3.77)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0fbf69f6-8405-4824-900e-12a8720dca4c")
+		)
+		(fp_line
+			(start 12.095 -3.77)
+			(end 12.095 13.97)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5c6a6cc6-b737-4b4b-a19e-a2db552ebc65")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 4.445 2 270)
+			(layer "F.Fab")
+			(uuid "5c73769c-c971-4f4d-9c80-8d763668b200")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at -1.27 6.35 270)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "4d357bc7-d67c-496b-8221-997cae3bb600")
+		)
+		(pad "" np_thru_hole circle
+			(at 10.16 6.35 270)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "96085c66-ecfa-4c69-96c9-ff61621b836a")
+		)
+		(pad "1" thru_hole rect
+			(at 0 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "+5V")
+			(pintype "passive")
+			(uuid "543284d6-5f2c-45a5-9d33-f268aae1cb58")
+		)
+		(pad "2" thru_hole circle
+			(at 1.27 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN2")
+			(pintype "passive")
+			(uuid "11445310-7fcb-4e23-9d3c-ecf119bef15b")
+		)
+		(pad "3" thru_hole circle
+			(at 2.54 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN3")
+			(pintype "passive")
+			(uuid "2b736926-2713-4cb8-a2dc-4c0b56c4b318")
+		)
+		(pad "4" thru_hole circle
+			(at 3.81 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "80f7c04c-0d80-4e19-b534-4680702b6ca2")
+		)
+		(pad "5" thru_hole circle
+			(at 5.08 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN5")
+			(pintype "passive")
+			(uuid "252d2182-0575-426a-ae9f-024ebb084696")
+		)
+		(pad "6" thru_hole circle
+			(at 6.35 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN6")
+			(pintype "passive")
+			(uuid "969d672f-3b3a-444b-9fda-a097b90adc19")
+		)
+		(pad "7" thru_hole circle
+			(at 7.62 0 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN7")
+			(pintype "passive")
+			(uuid "0d067376-277d-4f9b-9af1-a47dde29b7bc")
+		)
+		(pad "8" thru_hole circle
+			(at 8.89 -2.54 270)
+			(size 1.5 1.5)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/RJ45_PIN8")
+			(pintype "passive")
+			(uuid "02dd44e7-9be1-48b2-86a3-d84c06bd4982")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/esp32-spa.3dshapes/RJ45_Amphenol_54602-908LF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "f3bbbf08-c924-4dbe-802b-9d29640fb763")
@@ -5801,6 +5918,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5970,6 +6088,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)

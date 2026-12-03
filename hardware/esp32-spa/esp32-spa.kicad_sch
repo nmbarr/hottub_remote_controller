@@ -5994,7 +5994,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical"
+		(property "Footprint" "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
 			(at 251.46 47.625 90)
 			(hide yes)
 			(show_name no)
@@ -7035,7 +7035,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_RJ:RJ45_OST_PJ012-8P8CX_Vertical"
+		(property "Footprint" "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
 			(at 251.46 79.375 90)
 			(hide yes)
 			(show_name no)
