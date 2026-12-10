@@ -1607,7 +1607,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1911,7 +1911,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3777,7 +3777,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5880,7 +5880,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

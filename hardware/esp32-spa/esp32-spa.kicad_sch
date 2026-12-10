@@ -7400,7 +7400,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7946,7 +7946,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -8357,7 +8357,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -9552,7 +9552,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 175.26 0)
 			(hide yes)
 			(show_name no)
