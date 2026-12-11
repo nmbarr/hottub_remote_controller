@@ -7400,7 +7400,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7411,7 +7411,7 @@
 				)
 			)
 		)
-		(property "MPN" "Huajing PC817B"
+		(property "MPN" "PC817B"
 			(at 86.36 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7617,83 +7617,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 139.7 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8e647671-29dc-4f71-a0a2-e9662abc11e7")
-		(property "Reference" "#PWR13"
-			(at 139.7 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6c525fb8-8a60-4f26-b8fb-70b8915f46d5")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "#PWR13")
 					(unit 1)
 				)
 			)
@@ -8023,7 +7946,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -8034,7 +7957,7 @@
 				)
 			)
 		)
-		(property "MPN" "Huajing PC817B"
+		(property "MPN" "PC817B"
 			(at 86.36 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -8291,104 +8214,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 139.7 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a31265a3-cb5d-4d7f-8b40-e4ea5dab6665")
-		(property "Reference" "TP1"
-			(at 139.7 120.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Keystone 5001"
-			(at 139.7 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "feae03b9-fbc0-43eb-adc4-6f9aa4c478b2")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 189.23 118.11 270)
 		(unit 1)
 		(body_style 1)
@@ -8466,104 +8291,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 149.86 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a45f4270-32cb-46f1-8da3-f1556425a07e")
-		(property "Reference" "TP2"
-			(at 149.86 120.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 149.86 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Keystone 5001"
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "63570669-72aa-484e-b02d-207ac939c580")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Isolator:PC817")
 		(at 86.36 137.16 0)
 		(unit 1)
@@ -8630,7 +8357,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8641,7 +8368,7 @@
 				)
 			)
 		)
-		(property "MPN" "Huajing PC817B"
+		(property "MPN" "PC817B"
 			(at 86.36 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -9400,83 +9127,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 149.86 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ebd5cfec-e748-4a8a-96a6-a5b7729914a6")
-		(property "Reference" "#PWR14"
-			(at 149.86 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 149.86 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "87593c1f-092d-4a5e-97e6-09d52e2a87d3")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "#PWR14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:RJ45")
 		(at 251.46 78.74 180)
 		(unit 1)
@@ -9902,7 +9552,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C115499"
+		(property "LCSC" "C3025067"
 			(at 86.36 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9913,7 +9563,7 @@
 				)
 			)
 		)
-		(property "MPN" "Huajing PC817B"
+		(property "MPN" "PC817B"
 			(at 86.36 175.26 0)
 			(hide yes)
 			(show_name no)
