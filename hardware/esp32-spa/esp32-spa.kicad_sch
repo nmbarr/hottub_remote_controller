@@ -368,129 +368,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector_Generic:Conn_01x10"
 			(pin_names
 				(offset 1.016)
@@ -3739,17 +3616,6 @@
 		)
 		(uuid "22d1b430-3492-4c50-bd0f-b080f6fcbd47")
 	)
-	(text "C3/C4 (DNP): optional RC filter for noisy\nclock/data edges. Source is 220R + 6.8k||10k\n= 4.3k, so 100p gives tau = 0.43 us."
-		(exclude_from_sim no)
-		(at 180.34 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cc7e1987-5890-45e7-827f-db94c0df52ac")
-	)
 	(text "J3 debug header: pins 1-8 = RJ45 pins 1-8,\n9 = DISP_CLK, 10 = DISP_DATA (ESP32 side of dividers)"
 		(exclude_from_sim no)
 		(at 219.71 109.22 0)
@@ -4005,16 +3871,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 128.27) (xy 179.07 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "018bf3c4-e398-40c4-b230-1378a3054c1d")
-	)
-	(wire
-		(pts
 			(xy 55.88 20.32) (xy 63.5 20.32)
 		)
 		(stroke
@@ -4245,16 +4101,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 77.47) (xy 201.93 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "440215df-e3ac-4410-b274-b457f29ef2f9")
-	)
-	(wire
-		(pts
 			(xy 215.9 31.75) (xy 218.44 31.75)
 		)
 		(stroke
@@ -4335,16 +4181,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 116.84) (xy 179.07 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5906fcf2-cd9c-4e73-a70e-77a567017cc9")
-	)
-	(wire
-		(pts
 			(xy 238.76 46.99) (xy 238.76 78.74)
 		)
 		(stroke
@@ -4405,16 +4241,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 138.43) (xy 179.07 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64dc1f42-c51b-4547-b8ae-5e58de3000aa")
-	)
-	(wire
-		(pts
 			(xy 218.44 31.75) (xy 218.44 49.53)
 		)
 		(stroke
@@ -4432,16 +4258,6 @@
 			(type default)
 		)
 		(uuid "6e5498ac-edb5-4f13-92d1-2c34b76b7140")
-	)
-	(wire
-		(pts
-			(xy 179.07 118.11) (xy 189.23 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f337e8f-7902-4e0a-a0ef-4422fa911fc3")
 	)
 	(wire
 		(pts
@@ -4715,16 +4531,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 133.35) (xy 179.07 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad592c1c-41a5-43f7-b361-c0525e2b2c5f")
-	)
-	(wire
-		(pts
 			(xy 71.12 113.03) (xy 80.01 113.03)
 		)
 		(stroke
@@ -4855,16 +4661,6 @@
 	)
 	(wire
 		(pts
-			(xy 186.69 77.47) (xy 186.69 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dde7ec59-3314-4ad7-859a-292aa3147d9a")
-	)
-	(wire
-		(pts
 			(xy 237.49 36.83) (xy 237.49 39.37)
 		)
 		(stroke
@@ -4955,16 +4751,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 123.19) (xy 179.07 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd6ecbdb-46a6-4bc0-9de3-dd56363cdda9")
-	)
-	(wire
-		(pts
 			(xy 223.52 86.36) (xy 241.3 86.36)
 		)
 		(stroke
@@ -4972,16 +4758,6 @@
 			(type default)
 		)
 		(uuid "ffe81184-2160-4366-902e-d8707c35f386")
-	)
-	(label "DISP_CLK"
-		(at 179.07 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1864f537-4c05-4ff5-a12e-99b6adcf7d7e")
 	)
 	(label "DISP_CLK"
 		(at 22.86 66.04 0)
@@ -5013,16 +4789,6 @@
 		)
 		(uuid "3b22c498-6002-4498-a21f-964f84734e23")
 	)
-	(label "DISP_CLK"
-		(at 201.93 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3b61a92b-ecef-40a7-9310-5140913789e7")
-	)
 	(label "DISP_DATA"
 		(at 184.15 31.75 0)
 		(effects
@@ -5042,16 +4808,6 @@
 			(justify left bottom)
 		)
 		(uuid "3e8e0731-4df3-424e-b71d-63933dc43bd1")
-	)
-	(label "RJ45_PIN6"
-		(at 179.07 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4095568e-c2c8-4cad-99ac-a3967f5382d4")
 	)
 	(label "RJ45_PIN5"
 		(at 223.52 49.53 0)
@@ -5092,16 +4848,6 @@
 			(justify left bottom)
 		)
 		(uuid "5617dd18-1af7-4c4f-ba80-0d6ba4b03dd1")
-	)
-	(label "DISP_DATA"
-		(at 179.07 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "567f79ce-3ef9-4c23-9b49-6c5348f07db8")
 	)
 	(label "RJ45_PIN7"
 		(at 223.52 86.36 0)
@@ -5323,16 +5069,6 @@
 		)
 		(uuid "bbf8de3a-04a2-4c76-9995-c84130861120")
 	)
-	(label "DISP_DATA"
-		(at 186.69 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c31405fd-dda7-4e21-bcae-7f424bced985")
-	)
 	(label "JET_BUTTON"
 		(at 22.86 43.18 0)
 		(effects
@@ -5352,16 +5088,6 @@
 			(justify left bottom)
 		)
 		(uuid "d0159816-a3f0-43f0-93d1-07af15c9bfff")
-	)
-	(label "RJ45_PIN5"
-		(at 179.07 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d31ed245-24c8-4602-9db1-9357277e901e")
 	)
 	(label "RJ45_PIN5"
 		(at 223.52 81.28 0)
@@ -5791,83 +5517,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0fb558ff-731f-4655-9a3b-8404dcce439e")
-		(property "Reference" "#PWR18"
-			(at 201.93 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 201.93 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0dd17e4c-8b9c-4ef1-b513-2b67a86416de")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -6797,83 +6446,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 179.07 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5117d51d-ad04-4637-a10b-f94a2e8415bf")
-		(property "Reference" "#PWR12"
-			(at 179.07 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 179.07 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 179.07 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 179.07 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 179.07 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65e37cd5-1c99-43f9-af6c-15932a194d4e")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "#PWR12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 207.01 38.1 0)
 		(unit 1)
@@ -7251,83 +6823,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "#PWR16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 186.69 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "80b562ff-e714-4720-95b5-928dec05d786")
-		(property "Reference" "#PWR17"
-			(at 186.69 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 186.69 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 186.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 186.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 186.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "654d6a04-fefb-45e0-9213-a75054f0f013")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -8213,84 +7708,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 189.23 118.11 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "a3f5dcd1-7e21-4b97-ae64-897d1f805e61")
-		(property "Reference" "TP3"
-			(at 194.31 117.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "5V"
-			(at 194.31 120.02 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
-			(at 189.23 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 189.23 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da600986-4468-4b31-8a4b-5ee17f8bedc5")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Isolator:PC817")
 		(at 86.36 137.16 0)
 		(unit 1)
@@ -8395,87 +7812,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 186.69 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "b51c8046-369a-46aa-8444-729a9691bbd5")
-		(property "Reference" "C3"
-			(at 189.23 80.645 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100p"
-			(at 189.23 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 186.69 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 186.69 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Optional RC filter on DISP_DATA (DNP)"
-			(at 186.69 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5599e2f6-43bc-45e7-b7fb-6c34baf67c49")
-		)
-		(pin "2"
-			(uuid "86748364-4998-4446-a133-a30e370fbad6")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -8815,84 +8151,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 189.23 133.35 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "d6126dae-7aec-4ca1-ab3c-30b9e21234d1")
-		(property "Reference" "TP6"
-			(at 194.31 132.72 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CLK"
-			(at 194.31 135.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
-			(at 189.23 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 189.23 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4592813e-e9d1-4179-bdec-81ea6451ec5b")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 207.01 63.5 0)
 		(unit 1)
@@ -8965,162 +8223,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 189.23 138.43 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "e4b33a9c-6503-4333-bf36-defb4d6beeb3")
-		(property "Reference" "TP7"
-			(at 194.31 137.8 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DATA"
-			(at 194.31 140.34 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
-			(at 189.23 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 189.23 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d97daaa2-2f8c-44ad-84f5-9ebe9aa765c0")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 189.23 128.27 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "e64744dc-8f76-42b0-942e-a666277cf73c")
-		(property "Reference" "TP5"
-			(at 194.31 127.64 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DATA_RAW"
-			(at 194.31 130.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
-			(at 189.23 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 189.23 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "50969a71-32cc-49a6-9c60-f2124d0530f3")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -9249,87 +8351,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 201.93 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "f4179f87-85ef-4982-85e7-10c5285279a8")
-		(property "Reference" "C4"
-			(at 204.47 80.645 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100p"
-			(at 204.47 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 201.93 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Optional RC filter on DISP_CLK (DNP)"
-			(at 201.93 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dc75472c-143d-4266-97e6-534e8cd7568e")
-		)
-		(pin "2"
-			(uuid "13a840df-bc4c-495a-932d-66c6615b5e23")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 207.01 43.18 0)
 		(unit 1)
@@ -9402,84 +8423,6 @@
 			(project "esp32-spa"
 				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 189.23 123.19 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f9794195-cd19-4743-bca1-6b5235ee437e")
-		(property "Reference" "TP4"
-			(at 194.31 122.56 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CLK_RAW"
-			(at 194.31 125.09 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "esp32-spa:TestPoint_Pad_D1.5mm"
-			(at 189.23 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 189.23 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8ab8ac69-b9ab-47d3-aad6-d7baafde86f0")
-		)
-		(instances
-			(project "esp32-spa"
-				(path "/ef020825-7448-4382-ac7c-ba8571f4d9dd"
-					(reference "TP4")
 					(unit 1)
 				)
 			)
