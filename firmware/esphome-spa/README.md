@@ -103,8 +103,14 @@ preview one, set `season: autumn` or `time_of_day: dusk`.
    ```
 
 With `compact: true` and the [browser_mod](https://github.com/thomasloven/hass-browser_mod)
-integration installed, tapping the scene opens a large version of the card with
-every button in a pop-up.
+integration installed, tapping the scene opens a large version of the card in a
+pop-up, with every button and a graph of the last 24 hours.
+
+`low_setting: 102` and `high_setting: 104` add "Set to 102°" and "Set to 104°"
+buttons, in your display's unit. They press Warmer or Cooler until the tub's
+display matches, so they're off while there is no reading.
+
+If the tub's display shows an error code, the card's message line says so.
 
 If the card doesn't show up, hard-refresh the dashboard
 (Ctrl/Cmd+Shift+R) — HA aggressively caches Lovelace resources. After

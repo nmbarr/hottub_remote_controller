@@ -15,12 +15,13 @@ Install:
 type: 'custom:spa-control-card'
 device_name: 'esp32-spa'
 title: 'Hot tub'          # optional
-high_setting: 103         # optional, adds a Set High button
-low_setting: 98           # optional, adds a Set Low button
+high_setting: 104         # optional, adds a preset button (not on the compact card)
+low_setting: 102          # optional, adds a second one
 show_mode_buttons: true   # optional
 compact: true             # optional, just the scene and the four buttons
                           # (with browser_mod, tapping the scene opens a full view)
-large: true               # optional, a taller scene and bigger text and buttons
+large: true               # optional, a taller scene, bigger text and buttons, and a
+                          # graph of the last 24 hours
 season: 'winter'          # optional, fixes the season (spring, summer, autumn, winter)
 time_of_day: 'night'      # optional, fixes the sky (dawn, day, dusk, night)
 
@@ -214,6 +215,23 @@ const SPA_ICONS = {
 };
 const spaIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SPA_ICONS[name]}"/></svg>`;
 
+// Steps for one line: a reading holds until the next one, and gaps stay empty.
+function spaSteps(points, x, y, end) {
+  let d = '', open = false, last = 0;
+  points.forEach(([t, v]) => {
+    if (v === null) { if (open) d += `H${x(t)}`; open = false; return; }
+    d += open ? `H${x(t)}V${y(v)}` : `M${x(t)} ${y(v)}`;
+    open = true;
+    last = t;
+  });
+  return open && last < end ? d + `H${x(end)}` : d;
+}
+const spaAt = (points, t) => {
+  let v = null;
+  for (const p of points) { if (p[0] > t) break; v = p[1]; }
+  return v;
+};
+
 class SpaControlCard extends HTMLElement {
   setConfig(config) {
     // Copy the config into a mutable object — Home Assistant may pass an immutable/frozen object
@@ -253,11 +271,18 @@ class SpaControlCard extends HTMLElement {
       pump_button_entity: `button.${d}_spa_pumps`,
       lights_button_entity: `button.${d}_spa_lights`,
       mode_entity: `sensor.${d}_spa_mode`,
+      error_entity: `sensor.${d}_spa_error_code`,
     };
     for (const key in defaults) if (!this.config[key]) this.config[key] = defaults[key];
 
-    this.querySelector('#set_high_btn').hidden = typeof this.config.high_setting === 'undefined';
-    this.querySelector('#set_low_btn').hidden = typeof this.config.low_setting === 'undefined';
+    [['#set_high_btn', this.config.high_setting, 'Set High'], ['#set_low_btn', this.config.low_setting, 'Set Low']].forEach(([id, value, name]) => {
+      const b = this.querySelector(id);
+      b.hidden = typeof value === 'undefined';
+      b.textContent = Number.isFinite(Number(value)) ? `Set to ${Number(value)}°` : name;
+    });
+    this.querySelector('.graph').hidden = !this.config.large;
+    this._history = null;
+    this._historyAt = 0;
     this._update();
   }
 
@@ -291,12 +316,29 @@ class SpaControlCard extends HTMLElement {
           .spa-sky .scene .open { position:absolute; inset:0; z-index:1; border-radius:0; background:none; }
           .spa-sky .scene .open:focus-visible { outline-offset:-3px; border-radius:20px 20px 0 0; }
           .spa-sky .scene .open:active { background:rgba(255,255,255,.08); }
-          .spa-sky.large .scene { aspect-ratio:2.6; max-height:48vh; }
+          .spa-sky.large .scene { aspect-ratio:2.6; max-height:40vh; }
+          .spa-sky .msg.alert { color:#ffc46b; font-weight:700; }
+          .spa-sky .graph { padding:2px 12px 12px; font-size:13px; color:var(--secondary-text-color,#bac0c6); }
+          .spa-sky .graph .head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 14px; margin-bottom:4px; }
+          .spa-sky .graph b { color:var(--primary-text-color,#fff); }
+          .spa-sky .graph .key { display:inline-block; width:16px; height:0; margin:0 5px 0 12px; vertical-align:middle; border-top:2px solid #1fae9e; }
+          .spa-sky .graph .key.to { border-top:2px dashed currentColor; }
+          .spa-sky .graph .plot { height:120px; touch-action:pan-y; }
+          .spa-sky .graph svg { display:block; width:100%; height:100%; overflow:visible; }
+          .spa-sky .graph text { fill:currentColor; font-size:12px; }
+          .spa-sky .graph .grid { stroke:currentColor; stroke-opacity:.18; }
+          .spa-sky .graph path { fill:none; stroke-width:2; stroke-linejoin:round; }
+          .spa-sky .graph .empty { padding:4px 4px 2px; }
           @container spa-sky (min-width: 560px) {
             .spa-sky.large .text { padding:24px 54% 20px 28px; }
             .spa-sky.large .meas { font-size:68px; }
             .spa-sky.large .set-row, .spa-sky.large .msg { font-size:22px; }
-            .spa-sky.large .keys { gap:12px; padding:14px; }
+            .spa-sky.large .keys { display:flex; flex-wrap:wrap; gap:12px; padding:14px; }
+            .spa-sky.large .main { flex:1 0 100%; }
+            .spa-sky.large #set-strip { flex:2; }
+            .spa-sky.large #mode-strip { flex:3; }
+            .spa-sky.large .graph { padding:4px 18px 14px; }
+            .spa-sky.large .graph .plot { height:150px; }
             .spa-sky.large .row { gap:12px; }
             .spa-sky.large button:not(.open) { min-height:68px; gap:9px; font-size:19px; }
             .spa-sky.large button svg { width:26px; height:26px; }
@@ -338,6 +380,11 @@ class SpaControlCard extends HTMLElement {
               <button id="sleep_btn" data-mode="sleep">Sleep</button>
             </div>
           </div>
+          <div class="graph" hidden>
+            <div class="head"><span><b>Last 24 hours</b><span class="keys-text"><i class="key"></i>Water<i class="key to"></i>Set to</span></span><span class="read"></span></div>
+            <div class="plot" role="img"></div>
+            <div class="empty"></div>
+          </div>
         </div>
       </ha-card>
     `;
@@ -353,6 +400,12 @@ class SpaControlCard extends HTMLElement {
       });
     };
     this.querySelector('.open').addEventListener('click', () => this._openFull());
+    const plot = this.querySelector('.plot');
+    const point = e => { this._pointer = e.clientX - plot.getBoundingClientRect().left; this._drawGraph(); };
+    plot.addEventListener('pointerdown', point);
+    plot.addEventListener('pointermove', point);
+    plot.addEventListener('pointerleave', () => { this._pointer = null; this._drawGraph(); });
+    if (window.ResizeObserver) new ResizeObserver(() => this._drawGraph()).observe(plot);
     setupBtn('#temp_up_btn', this._onTempUp);
     setupBtn('#temp_down_btn', this._onTempDown);
     setupBtn('#set_high_btn', this._onSetHigh);
@@ -440,7 +493,12 @@ class SpaControlCard extends HTMLElement {
       b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
     });
     const noSet = offline || this._getNumericState(raw(this.config.set_entity)) === null;
-    this.querySelectorAll('#set-strip button').forEach(b => { b.disabled = noSet; });
+    const setNow = this._getNumericState(raw(this.config.set_entity));
+    [['#set_high_btn', this.config.high_setting], ['#set_low_btn', this.config.low_setting]].forEach(([id, value]) => {
+      const b = this.querySelector(id);
+      b.disabled = noSet;
+      b.setAttribute('aria-pressed', String(setNow !== null && Math.round(setNow) === Number(value)));
+    });
     this.querySelector('#set-strip').hidden = !this.querySelector('#set-strip button:not([hidden])');
     this.querySelectorAll('.main button').forEach(b => { b.disabled = offline; });
     this.querySelector('.spa-sky').classList.toggle('busy', !!this._working);
@@ -472,16 +530,101 @@ class SpaControlCard extends HTMLElement {
       turned('jets', 'Jets');
     }
 
-    let text = this._message;
+    // Codes the firmware knows come with an explanation; others may be a misread
+    const error = known(this.config.error_entity);
+    let text = this._message, alert = false;
     if (!button) text = 'Can\'t find the spa controller. Check the device name.';
     else if (offline) text = 'The spa controller is offline.';
-    else if (!text) {
+    else if (!text && error) {
+      const [code, ...why] = error.state.split(' - ');
+      text = why.length ? `${why.join(' - ').replace(/^./, c => c.toUpperCase())} (${code})` : `The display shows "${code}"`;
+      alert = why.length > 0;
+    } else if (!text) {
       const w = this._getNumericState(raw(this.config.measured_entity)), t = this._getNumericState(raw(this.config.set_entity));
       if (w === null) text = 'No temperature yet. Buttons still work.';
       else if (now.heater) text = 'Heating';
       else if (now.heater === false) text = t !== null && w < t ? 'Heater off' : 'Up to temperature';
     }
     this._setText(text);
+    this.querySelector('#config_msg').classList.toggle('alert', alert);
+    if (this.config.large) this._loadHistory();
+  }
+
+  // Reads the last day from Home Assistant's history, at most every 5 minutes
+  async _loadHistory() {
+    const water = this.config.measured_entity, set = this.config.set_entity, now = Date.now();
+    if (!this._hass.callWS || now - this._historyAt < 300000) { this._drawGraph(); return; }
+    this._historyAt = now;
+    try {
+      const got = await this._hass.callWS({
+        type: 'history/history_during_period',
+        start_time: new Date(now - 86400000).toISOString(), end_time: new Date(now).toISOString(),
+        entity_ids: [water, set], minimal_response: true, no_attributes: true, significant_changes_only: false,
+      });
+      const points = id => ((got && got[id]) || []).map(p => {
+        const n = p.s === '' ? NaN : Number(p.s);
+        return [Math.max((p.lc || p.lu) * 1000, now - 86400000), Number.isFinite(n) ? n : null];
+      });
+      this._history = { water: points(water), set: points(set) };
+      this._historyFailed = false;
+    } catch (e) {
+      console.warn('spa-control-card: history failed', e);
+      this._historyFailed = true;
+    }
+    this._drawGraph();
+  }
+
+  _drawGraph() {
+    if (!this.config || !this.config.large || !this._hass) return;
+    const plot = this.querySelector('.plot'), empty = this.querySelector('.empty'), read = this.querySelector('.read');
+    const end = Date.now(), start = end - 86400000;
+    // End each line with what the card is showing now
+    const line = (points, id) => {
+      const now = this._getNumericState(this._hass.states[id]);
+      const all = (points || []).slice();
+      const last = all.length ? all[all.length - 1][1] : null;
+      return last === now ? all : all.concat([[end, now]]);
+    };
+    const h = this._history || {};
+    const water = line(h.water, this.config.measured_entity), set = line(h.set, this.config.set_entity);
+    const values = water.concat(set).map(p => p[1]).filter(v => v !== null);
+    const has = water.some(p => p[1] !== null) && !!this._history;
+    plot.hidden = this.querySelector('.graph .keys-text').hidden = !has;
+    empty.hidden = has;
+    if (!has) {
+      read.textContent = '';
+      empty.textContent = this._historyFailed ? 'The temperature history couldn\'t be loaded.' : 'The temperature graph starts once there are readings.';
+      return;
+    }
+    const W = plot.clientWidth, H = plot.clientHeight;
+    if (!W || !H) return;
+
+    const step = [2, 5, 10, 20, 50].find(n => (Math.max(...values) - Math.min(...values)) / n <= 3) || 100;
+    const lo = Math.floor((Math.min(...values) - 0.5) / step) * step, hi = Math.max(lo + step * 2, Math.ceil((Math.max(...values) + 0.5) / step) * step);
+    const left = 34, bottom = H - 20;
+    const x = t => Math.round((left + (t - start) / 86400000 * (W - left - 4)) * 10) / 10;
+    const y = v => Math.round((6 + (hi - v) / (hi - lo) * (bottom - 6)) * 10) / 10;
+    let svg = '';
+    for (let v = lo; v <= hi; v += step) svg += `<line class="grid" x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${left - 6}" y="${y(v) + 4}" text-anchor="end">${v}°</text>`;
+    const tick = new Date(start);
+    tick.setMinutes(0, 0, 0);
+    for (let i = 0; i < 26; i++) {
+      const t = tick.getTime();
+      if (tick.getHours() % 6 === 0 && x(t) > left + 14 && x(t) < W - 20) svg += `<text x="${x(t)}" y="${H - 3}" text-anchor="middle">${tick.toLocaleTimeString([], { hour: 'numeric' })}</text>`;
+      tick.setHours(tick.getHours() + 1);
+    }
+    svg += `<path d="${spaSteps(set, x, y, end)}" stroke="currentColor" stroke-dasharray="5 4"/><path d="${spaSteps(water, x, y, end)}" stroke="#1fae9e"/>`;
+
+    const seen = water.map(p => p[1]).filter(v => v !== null), deg = v => (v === null ? '--' : `${Math.round(v * 10) / 10}°`);
+    const range = `Low ${deg(Math.min(...seen))}, high ${deg(Math.max(...seen))}`;
+    if (typeof this._pointer === 'number') {
+      const t = Math.min(end, Math.max(start, start + (this._pointer - left) / (W - left - 4) * 86400000)), v = spaAt(water, t);
+      svg += `<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="${bottom}" stroke="currentColor"/>`;
+      if (v !== null) svg += `<circle cx="${x(t)}" cy="${y(v)}" r="4.5" fill="#1fae9e" stroke="#fff" stroke-width="2"/>`;
+      read.innerHTML = `${new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} <b>${deg(v)}</b>, set to ${deg(spaAt(set, t))}`;
+    } else read.textContent = range;
+    plot.setAttribute('aria-label', `Water temperature over the last 24 hours. ${range}. Now ${deg(spaAt(water, end))}.`);
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;
   }
 
   // The same card, large and with every button, in a browser_mod pop-up
