@@ -36,7 +36,7 @@ base.
 
 - **`api:` left as-is.** Entities are controlled through Home Assistant and
   the `spa-control-card.js` Lovelace card (see Frontend, below) — not
-  MQTT. Home Assistant runs on the Pi alongside Mosquitto.
+  MQTT.
 - **Removed the `update:`/second `ota:` platform** that polled kgstorm's
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
@@ -49,9 +49,10 @@ base.
   a command from HA; mode, filter cycle and set temperature stay unknown or
   go stale there until the panel shows them.
 - **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's
-  own colours, with a message line. It turns off the mode and Set High/Low buttons while there is no
-  reading, because they press until the display matches; upstream's mode
-  buttons pressed blindly. Config options and entity names are unchanged.
+  own colours, with a message line. It turns off the mode and Set High/Low
+  buttons while there is no reading, because they press until the display
+  matches; upstream's mode buttons pressed blindly. Upstream's config options
+  and entity names still work.
 - **GPIO pins left as upstream's** (CLK=35, DATA=34, WARM=25, COOL=26,
   LIGHT=27, PUMP=32) — and these turn out to already match
   `hardware/esp32-spa`'s wiring table (see the root README's Firmware
@@ -67,11 +68,12 @@ esphome compile esp32-spa.yaml
 
 ## Home Assistant setup
 
-Home Assistant runs on the Pi, separate from this build step:
+Home Assistant is separate from this build step. This project's runs in
+Docker on a home server, but any install that can reach the ESP32 works:
 
-1. Run Home Assistant on the Pi — [HA Container](https://www.home-assistant.io/installation/raspberrypi#docker-compose)
-   is the lightest fit alongside the existing Mosquitto install; HA OS is
-   the alternative if you'd rather give it the whole disk.
+1. Install Home Assistant — [HA Container](https://www.home-assistant.io/installation/linux#docker-compose)
+   suits a machine that already runs other services; HA OS is the
+   alternative if you'd rather give it the whole disk.
 2. First flash is over USB (`esphome run esp32-spa.yaml`); after that, HA's
    **ESPHome** integration (Settings → Devices & Services → Add Integration
    → ESPHome) discovers the device on the network via `api:` and handles
