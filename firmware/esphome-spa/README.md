@@ -35,8 +35,8 @@ base.
 ## What was changed vs. upstream
 
 - **`api:` left as-is.** Entities are controlled through Home Assistant and
-  the vendored `spa-control-card.js` Lovelace card (see Frontend, below) —
-  not MQTT. Home Assistant runs on the Pi alongside Mosquitto.
+  the `spa-control-card.js` Lovelace card (see Frontend, below) — not
+  MQTT. Home Assistant runs on the Pi alongside Mosquitto.
 - **Removed the `update:`/second `ota:` platform** that polled kgstorm's
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
@@ -48,6 +48,10 @@ base.
   display decode their effect can't be seen. Buttons are now pressed only on
   a command from HA; mode, filter cycle and set temperature stay unknown or
   go stale there until the panel shows them.
+- **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's
+  own colours, with a message line. It turns off the mode and Set High/Low buttons while there is no
+  reading, because they press until the display matches; upstream's mode
+  buttons pressed blindly. Config options and entity names are unchanged.
 - **GPIO pins left as upstream's** (CLK=35, DATA=34, WARM=25, COOL=26,
   LIGHT=27, PUMP=32) — and these turn out to already match
   `hardware/esp32-spa`'s wiring table (see the root README's Firmware
@@ -78,9 +82,11 @@ Home Assistant runs on the Pi, separate from this build step:
 
 ### Frontend
 
-`spa-control-card.js` (vendored from upstream, same commit as everything
-else here) is a custom Lovelace card purpose-built for this firmware's
-entities:
+`spa-control-card.js` (based on upstream's) is a custom Lovelace card
+purpose-built for this firmware's entities. The scene shows the tub's state:
+flames while heating, bubbles with the jets on, pink water with the light on.
+Its sky follows HA's `sun.sun` entity and its scenery follows the season. To
+preview one, set `season: autumn` or `time_of_day: dusk`.
 
 1. Copy `spa-control-card.js` into HA's `config/www/` folder.
 2. In the dashboard you want it on: **⋮ menu → Manage resources → Add
@@ -91,9 +97,12 @@ entities:
    type: 'custom:spa-control-card'
    device_name: 'esp32-spa'   # matches esphome: name: in esp32-spa.yaml
    title: 'Hot Tub Control'
+   # compact: true   # about 175px tall: just the scene and the four buttons
    ```
 
 If the card doesn't show up, hard-refresh the dashboard
-(Ctrl/Cmd+Shift+R) — HA aggressively caches Lovelace resources.
+(Ctrl/Cmd+Shift+R) — HA aggressively caches Lovelace resources. After
+updating the file, change the resource URL to `/local/spa-control-card.js?v=2`
+(then `?v=3`, and so on) so phones pick it up too.
 
 [kg]: https://github.com/kgstorm/Balboa-GS100-with-VL260-topside

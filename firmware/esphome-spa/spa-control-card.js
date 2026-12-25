@@ -1,223 +1,338 @@
 /*
-Spa Control Card — a polished Lovelace custom card with in-editor schema and built-in actions.
+Spa Control Card — a Lovelace card for the esp32-spa firmware, with a pixel-art
+scene that follows the season and the time of day.
+
+Based on the card from kgstorm/Balboa-GS100-with-VL260-topside (MIT, see
+LICENSE.upstream), with its look and status handling rewritten.
 
 Install:
 1. Copy this file to your config/www/ directory (e.g., /config/www/spa-control-card.js)
-2. Add the resource (Configuration → Lovelace Dashboards → Resources):
+2. Add the resource (Settings → Dashboards → ⋮ → Resources):
    - URL: /local/spa-control-card.js
-   - Type: module
-3. Add the card using the UI "Add Card" and search for "Spa Control Card" (the editor will prompt for values), or use raw YAML:
+   - Type: JavaScript module
+3. Add the card using the UI "Add Card" and search for "Spa Control Card", or use raw YAML:
 
 type: 'custom:spa-control-card'
-esp_device: 'esp32-spa'  # recommended
-hot_temp: 103
-cold_temp: 98
+device_name: 'esp32-spa'
+title: 'Hot tub'          # optional
+high_setting: 103         # optional, adds a Set High button
+low_setting: 98           # optional, adds a Set Low button
+show_mode_buttons: true   # optional
+compact: true             # optional, just the scene and the four buttons
+season: 'winter'          # optional, fixes the season (spring, summer, autumn, winter)
+time_of_day: 'night'      # optional, fixes the sky (dawn, day, dusk, night)
 
 Notes:
-- The editor supports explicit entity names for each entity (if automatic detection fails for your installation).
-- If scripts exist (e.g., script.spa_set_hot), the card will attempt to call them for Set Hot/Cold. Otherwise it will press the warm/cool button repeatedly until the set temp matches or a safety limit is reached.
-- This card attempts to infer entity IDs from the `esp_device` config by trying a few common patterns. If you see warnings in the UI, fill in the explicit entity id fields in the editor.
-
+- The scene shows the tub's state: flames while heating, bubbles with the jets
+  on, pink water with the light on.
+- The sky follows Home Assistant's sun.sun entity, so dawn and dusk match your
+  home. Seasons go by month, flipped in the southern hemisphere.
+- Colours and type come from the dashboard theme.
+- Set High, Set Low and the mode buttons press tub buttons until the display
+  shows the right value, so they are off while there is no reading to check.
+- Entity IDs are built from device_name. Override any of them with the
+  *_entity options assigned in setConfig().
 */
+
+const SPA_COLORS = {
+  wood: '#c9793a', wood2: '#a65c2a', rim: '#eba75c', hoop: '#5b3a52', water: '#2f8fd6', lit: '#ff6ad5', foam: '#ffffff',
+  fire: '#ff5a36', fire2: '#ffe45c', k: '#1c1038', y: '#ffe45c', h: '#e0a92c', o: '#ff7a2f',
+};
+// Land colours in plain daylight
+const SPA_LAND = {
+  spring: { hill: '#7fbf7a', pine: '#2f7a4f', leaf: '#ff9ec7', leaf2: '#ffd0e4', grass: '#6fd65a', blade: '#36a34a', soil: '#6b3d1e', dot: '#ffe45c' },
+  summer: { hill: '#5fa866', pine: '#1f6b45', leaf: '#3fae4e', leaf2: '#7ed957', grass: '#58c94b', blade: '#2f9a45', soil: '#6b3d1e', dot: '#a8703f' },
+  autumn: { hill: '#c08a4e', pine: '#3d6b45', leaf: '#e8662c', leaf2: '#ffb03a', grass: '#b9ab45', blade: '#8a7a2c', soil: '#5c3219', dot: '#e8662c' },
+  winter: { hill: '#b9cdea', pine: '#3a6672', leaf: '', leaf2: '#ffffff', grass: '#ffffff', blade: '#c6d6f5', soil: '#6a4a3c', dot: '#c6d6f5' },
+};
+// Four sky bands from the top, then the tint the light puts on the land and how strongly
+const SPA_SKY = {
+  dawn: { bands: ['#5a78c8', '#a98fd0', '#ffab9a', '#ffd9a0'], tint: '#ff9d86', amount: 0.22 },
+  day: { bands: ['#2b78d0', '#3f93e0', '#63b1ee', '#9ad4f7'], tint: '#ffffff', amount: 0 },
+  dusk: { bands: ['#3d3a9a', '#8a4aa8', '#e8637e', '#ffa95c'], tint: '#5a2a80', amount: 0.38 },
+  night: { bands: ['#0b1240', '#141d59', '#1f2c74', '#2f3f8c'], tint: '#0b1240', amount: 0.62 },
+};
+const spaMix = (a, b, t) => '#' + [1, 3, 5].map(i =>
+  Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const spaWorlds = {};
+function spaWorld(season, time) {
+  const key = season + time;
+  if (!spaWorlds[key]) {
+    const sky = SPA_SKY[time], w = { sky: sky.bands };
+    for (const k in SPA_LAND[season]) {
+      const color = SPA_LAND[season][k];
+      // Snow stays bright in low light
+      const amount = season === 'winter' && k !== 'soil' ? sky.amount * 0.5 : sky.amount;
+      w[k] = color && spaMix(color, sky.tint, amount);
+    }
+    w.trunk = spaMix(w.soil, '#140b34', 0.2);
+    spaWorlds[key] = w;
+  }
+  return spaWorlds[key];
+}
+
+function spaSeason(date, latitude) {
+  const i = Math.floor(((date.getMonth() + 1) % 12) / 3); // Dec-Feb = 0
+  const north = ['winter', 'spring', 'summer', 'autumn'];
+  return north[latitude < 0 ? (i + 2) % 4 : i];
+}
+function spaTimeOfDay(sun, date) {
+  const a = (sun && sun.attributes) || {};
+  if (typeof a.elevation === 'number') {
+    if (a.elevation > 8) return 'day';
+    if (a.elevation < -6) return 'night';
+    return a.rising ? 'dawn' : 'dusk';
+  }
+  const h = date.getHours();
+  return h < 6 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 18 ? 'day' : 'dusk';
+}
+
+// k outline, y body, h wing shade, o beak
+const SPA_DUCK = [
+  '....kkkkk...',
+  '...kyyyyyk..',
+  '...kyyykyoo.',
+  '...kyyyyyoo.',
+  'kk..kyyyk...',
+  'kykkyyyyyk..',
+  'kyyyyyyyyyk.',
+  'kyyhhyyyyyk.',
+  '.kyyhyyyyk..',
+  '..kkkkkkk...',
+];
+
+// Draws one frame, with the tub on the right so text can sit over the sky.
+// state: { heater, jets, light } booleans, season and time.
+function drawSpaScene(canvas, state, f) {
+  const c = canvas.getContext('2d');
+  if (!c) return;
+  const p = SPA_COLORS, w = spaWorld(state.season, state.time);
+  const W = canvas.width, H = canvas.height, cx = W - 80, cy = H - 41, skyX = W - 150;
+  const night = state.time === 'night', snow = state.season === 'winter';
+  const rect = (color, x, y, rw = 1, rh = 1) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), rw, rh); };
+  const ellipse = (rx, ry, color) => {
+    for (let y = -ry; y <= ry; y++) {
+      const half = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.5)) ** 2));
+      rect(color, cx - half, cy + y, half * 2);
+    }
+  };
+
+  // Sky
+  w.sky.forEach((color, i) => rect(color, 0, i * H / 4, W, H / 4 + 1));
+  if (night) for (let i = 0; i < 40; i++) if ((i * 5 + f) % 23 > 2) rect(i % 4 ? '#c9d2ff' : '#ffffff', (i * 47 + 11) % W, (i * 29 + 3) % 48);
+  const [ox, oy, orb] = { dawn: [cx - 46, 30, '#ffe9a0'], day: [skyX, 6, '#fff07a'], dusk: [cx - 46, 34, '#ffd25c'], night: [skyX, 6, '#fff3d0'] }[state.time];
+  [[4, 6], [2, 10], [1, 12], [0, 14], [0, 14], [0, 14], [1, 12], [2, 10], [4, 6]].forEach(([x, n], i) => rect(orb, ox - 7 + x, oy + i * 1.6, n, 2));
+  if (night) { rect('#d9cfae', ox - 3, oy + 4, 3, 2); rect('#d9cfae', ox + 2, oy + 9, 2, 2); }
+  if (state.time === 'day') [[16, 27, 20], [118, 23, 26], [230, 12, 22]].forEach(([x, y, n]) => {
+    const at = (x + f / 6) % (W + 30) - 15;
+    rect('#ffffff', at, y, n, 3);
+    rect('#ffffff', at + 4, y - 2, n - 10, 2);
+  });
+
+  // Land
+  for (let x = 0; x < W; x++) {
+    const h = Math.round(16 + 9 * Math.sin(x / 15) + 5 * Math.sin(x / 6));
+    rect(w.hill, x, H - 8 - h, 1, h);
+  }
+  [cx - 72, cx + 70].forEach(x => {
+    for (let i = 0; i < 26; i++) {
+      const half = (i % 7 >> 1) + (i >> 3) * 2;
+      rect(snow && i % 7 < 2 ? w.leaf2 : w.pine, x - half, H - 34 + i, half * 2 + 1);
+    }
+  });
+  [cx - 54, cx + 53].forEach((x, i) => {
+    const y = H - 27 + i * 2;
+    rect(w.trunk, x - 1, y + 6, 2, 14);
+    if (w.leaf) {
+      [[4, 6], [2, 10], [0, 14], [0, 14], [0, 14], [2, 10]].forEach(([o, n], k) => rect(w.leaf, x - 7 + o, y - 4 + k * 2, n, 2));
+      [[-4, -2], [1, 0], [-2, 3], [4, 4], [-6, 4]].forEach(([dx, dy]) => rect(w.leaf2, x + dx, y + dy, 2, 2));
+    } else {
+      for (let k = 0; k < 6; k++) { rect(w.trunk, x - 2 - k, y + 7 - k); rect(w.trunk, x + 1 + k, y + 6 - k); }
+      rect(w.trunk, x - 1, y - 2, 1, 8);
+      rect(w.leaf2, x - 7, y + 1, 3, 1);
+      rect(w.leaf2, x + 4, y, 3, 1);
+    }
+  });
+  rect(w.grass, 0, H - 8, W, 4);
+  rect(w.soil, 0, H - 4, W, 4);
+  for (let x = 0; x < W; x++) {
+    const n = (x * 7 + (x >> 2) * 5) % 11;
+    if (n < 4) rect(w.grass, x, H - 4, 1, 1 + (n & 1));
+    if (snow && Math.sin(x / 9) + Math.sin(x / 4) > 0.4) rect(w.grass, x, H - 9);
+  }
+  if (!snow) for (let x = 3; x < W; x += 9 + x % 5) { rect(w.blade, x, H - 10, 1, 4); rect(w.blade, x + 2, H - 11, 1, 5); rect(w.blade, x + 4, H - 9, 1, 3); }
+  if (state.season === 'spring') for (let x = 6; x < W; x += 15) { rect(w.leaf2, x, H - 11, 3, 1); rect(w.leaf2, x + 1, H - 12, 1, 3); rect(w.dot, x + 1, H - 11); }
+  if (state.season === 'autumn') for (let x = 5; x < W; x += 11) rect(x % 2 ? w.leaf : w.leaf2, x, H - 7 + x % 3, 2, 1);
+
+  // Tub
+  if (state.heater) {
+    for (let i = -3; i <= 3; i++) {
+      const h = 5 + ((f + i * 3 + 30) % 3) * 2, x = cx + i * 9, y = cy + 40;
+      rect(p.fire, x - 3, y - h + 3, 6, h - 3);
+      rect(p.fire, x - 2, y - h + 1, 4, 2);
+      rect(p.fire, x - 1 + (f + i & 1), y - h - 1, 1, 2);
+      rect(p.fire2, x - 1, y - (h >> 1), 2, h >> 1);
+    }
+  }
+  for (let x = -40; x < 40; x++) {
+    const top = cy + Math.round(8 * Math.sqrt(1 - (x / 40) ** 2));
+    rect((x + 40 >> 3) % 2 ? p.wood2 : p.wood, cx + x, top, 1, 24);
+    rect(p.hoop, cx + x, top + 6, 1, 2);
+    rect(p.hoop, cx + x, top + 17, 1, 2);
+  }
+  ellipse(40, 8, p.rim);
+  ellipse(36, 6, state.light ? p.lit : p.water);
+  if (state.jets) {
+    for (let i = 0; i < 16; i++) {
+      const a = i * 2.4 + f * 0.7, dist = 8 + (i * 7 + f * 3) % 25;
+      rect(p.foam, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist / 6.5, 2, 1);
+    }
+  }
+  const duckY = cy - 9 + (f >> 1) % 2;
+  SPA_DUCK.forEach((row, y) => [...row].forEach((k, x) => { if (k !== '.') rect(p[k], cx - 6 + x, duckY + y); }));
+
+  // Snow, petals, leaves and fireflies, then steam
+  if (snow) for (let i = 0; i < 44; i++) rect('#ffffff', (i * 37 + Math.sin((f + i * 9) / 5) * 4 + W) % W, (i * 23 + f * (1 + i % 2)) % (H - 8));
+  if (w.leaf && state.season !== 'summer') for (let i = 0; i < 15; i++) rect(i % 2 ? w.leaf : w.leaf2, (i * 41 + f * 1.2 + Math.sin((f + i * 7) / 3) * 4 + W) % W, (i * 27 + f * 1.4) % (H - 8), 2, 1);
+  if (state.season === 'summer' && (night || state.time === 'dusk')) {
+    for (let i = 0; i < 15; i++) if ((f + i * 5) % 9 < 5) rect('#f4ff7a', (i * 43 + 9 + Math.sin((f + i * 6) / 6) * 5) % W, H - 14 - (i * 13) % 24 + Math.sin((f + i) / 5) * 2);
+  }
+  [-24, 16, 26].forEach((x, i) => {
+    for (let y = 0; y < 9; y++) {
+      if ((y + f + i * 2) % 7 < 5) rect(p.foam, cx + x + Math.round(Math.sin((y + f) / 1.6 + i) * 2), cy - 11 - y * 2, 2, 2);
+    }
+  });
+}
+
+const SPA_ICONS = {
+  up: 'M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z',
+  down: 'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z',
+  light: 'M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z',
+  jets: 'M8 9a5 5 0 1 0 .01 0ZM17 3a3.5 3.5 0 1 0 .01 0ZM18 14a2.5 2.5 0 1 0 .01 0Z',
+};
+const spaIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SPA_ICONS[name]}"/></svg>`;
 
 class SpaControlCard extends HTMLElement {
   setConfig(config) {
     // Copy the config into a mutable object — Home Assistant may pass an immutable/frozen object
     this.config = Object.assign({}, config || {});
+    if (!this._container) this._render();
+
+    const titleEl = this.querySelector('#card_title');
+    titleEl.textContent = this.config.title || '';
+    titleEl.hidden = !this.config.title;
+    this.querySelector('.spa-sky').classList.toggle('compact', !!this.config.compact);
+    this.querySelector('.set-label').textContent = this.config.set_label || 'Set to';
 
     // Device name (required); if missing, show inline message rather than throwing so UI remains stable
     const device = this.config.device_name || this.config.esp_device || this.config.device;
+    this._device_norm = device ? this._normalizeDeviceName(device) : '';
+    clearTimeout(this._sayTimer);
+    this._message = '';
+    this._seen = null;
     if (!device) {
-      this._showConfigMessage('Missing `device_name` in card config');
+      this._showConfigMessage('Add a device name in the card settings.');
       return;
     }
-    this._device_norm = this._normalizeDeviceName(device);
 
-    if (!this._container) {
-      this._container = document.createElement('div');
-      this._container.style.padding = '0';
-      this._container.style.fontFamily = 'var(--paper-font-body1_-_font-family)';
-      this._container.innerHTML = `
-        <ha-card>
-          <style>
-            /* Outer wrapper enables CSS container queries scoped to actual card width */
-            #spa-card-outer { container-type: inline-size; container-name: spa-card; }
+    // Deterministic entity IDs based on device name, unless given explicitly
+    const d = this._device_norm;
+    const defaults = {
+      set_entity: `sensor.${d}_spa_set_temp`,
+      measured_entity: `sensor.${d}_spa_measured_temp`,
+      heater_entity: `binary_sensor.${d}_spa_heater_status`,
+      pump_entity: `binary_sensor.${d}_spa_pump_status`,
+      light_entity: `binary_sensor.${d}_spa_light_status`,
+      temp_up_entity: `button.${d}_spa_warm`,
+      temp_down_entity: `button.${d}_spa_cool`,
+      pump_button_entity: `button.${d}_spa_pumps`,
+      lights_button_entity: `button.${d}_spa_lights`,
+      mode_entity: `sensor.${d}_spa_mode`,
+    };
+    for (const key in defaults) if (!this.config[key]) this.config[key] = defaults[key];
 
-            /* Flex row: [spa-left] [circle] [spa-right] — no overflow required */
-            #spa-row { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:10px; width:100%; }
+    this.querySelector('#set_high_btn').hidden = typeof this.config.high_setting === 'undefined';
+    this.querySelector('#set_low_btn').hidden = typeof this.config.low_setting === 'undefined';
+    this._update();
+  }
 
-            /* Side panels as normal flex column items */
-            .spa-left, .spa-right { display:flex; flex-direction:column; gap:6px; box-sizing:border-box; width:84px; flex-shrink:0; align-items:stretch; justify-content:center; }
-
-            /* Side buttons */
-            .side-button { width:100%; box-sizing:border-box; height:44px; border-radius:6px; border:2px solid rgba(0,0,0,0.15); background:var(--card-background-color,#fff); color:var(--primary-text-color,#000); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,0.10); transition: transform .12s ease, box-shadow .12s ease; font-weight:700; font-size:13px; padding:4px; cursor:pointer; }
-            @media (hover: hover) and (pointer: fine) {
-              .spa-left .side-button:hover { transform: translateX(3px); box-shadow:0 8px 20px rgba(0,0,0,0.14); }
-              .spa-right .side-button:hover { transform: translateX(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.14); }
-            }
-            .side-button.tap { transform: scale(0.95) !important; box-shadow:0 2px 6px rgba(0,0,0,0.10) !important; transition: transform .08s ease !important; }
-            .side-button ha-icon { color: inherit; pointer-events:none; }
-
-            /* Circle */
-            .circle { --circle-size: 220px; position:relative; width:var(--circle-size); height:var(--circle-size); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--ha-card-background,var(--paper-card-background-color,var(--card-background-color,#121212))); box-shadow: inset 0 0 0 6px var(--primary-color, #03A9F4); flex-shrink:0; }
-
-            /* Mode label inside circle */
-            #mode-label { font-size:13px; font-weight:600; letter-spacing:0.06em; color:var(--primary-color,#03A9F4); text-transform:uppercase; height:16px; line-height:16px; margin-bottom:2px; opacity:1; transition:opacity .2s; transform:translateY(9px); }
-            #mode-label:empty { opacity:0; }
-            .circle .meas { transform:translateY(9px); }
-            #temp-group { display:flex; flex-direction:column; align-items:center; transform:translateY(-11px); }
-
-            /* Mode strip below the main row */
-            #mode-strip { display:flex; flex-direction:row; gap:8px; width:100%; margin-top:12px; box-sizing:border-box; }
-            .mode-button { flex:1; height:40px; border-radius:8px; border:2px solid rgba(0,0,0,0.15); background:var(--card-background-color,#fff); color:var(--primary-text-color,#000); font-weight:600; font-size:14px; cursor:pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-            .mode-button.tap { transform: scale(0.96) !important; transition: transform .08s ease !important; }
-
-            /* Container queries — respond to actual card width, not viewport width */
-            @container spa-card (max-width: 420px) {
-              .spa-left, .spa-right { width:70px; gap:5px; }
-              #spa-row { gap:6px; }
-              .circle { --circle-size: 196px; }
-              .circle .meas { font-size:46px !important; transform:translateY(0); }
-              .set-row { font-size:14px !important; margin-top:-8px !important; }
-              #temp-group { transform:translateY(-6px); }
-              #mode-label { transform:translateY(0); }
-              .side-button { height:38px; font-size:12px; }
-              .mode-button { height:36px; font-size:13px; }
-            }
-            @container spa-card (max-width: 340px) {
-              .spa-left, .spa-right { width:58px; gap:4px; }
-              #spa-row { gap:5px; }
-              .circle { --circle-size: 166px; }
-              .circle .meas { font-size:34px !important; transform:translateY(0); }
-              .set-row { font-size:12px !important; margin-top:-2px !important; }
-              #temp-group { transform:translateY(-7px); }
-              #mode-label { transform:translateY(0); }
-              .side-button { height:32px; font-size:11px; }
-              .inner-sensors ha-icon { width:22px !important; height:22px !important; }
-              .inner-sensors { bottom:25px !important; width:58% !important; }
-              .mode-button { height:30px; font-size:12px; }
-            }
-
-            /* Dark mode */
-            @media (prefers-color-scheme: dark) {
-              .side-button { border-color:rgba(255,255,255,0.10); background:linear-gradient(#2a2a2a,#1d1d1d); box-shadow:0 4px 10px rgba(0,0,0,0.5); color:var(--primary-text-color,#fff); }
-              .mode-button { border-color:rgba(255,255,255,0.10); background:linear-gradient(#2a2a2a,#1d1d1d); color:var(--primary-text-color,#fff); }
-            }
-
-            /* Optional card title */
-            .card-title { font-size:18px; font-weight:600; margin-bottom:10px; text-align:center; color:var(--primary-text-color); }
-          </style>
-          <div id="spa-card-outer" style="padding:14px 10px;box-sizing:border-box">
-            <div id="big" style="display:flex;flex-direction:column;align-items:center">
-              <div id="card_title" class="card-title" style="display:none"></div>
-              <div id="spa-row">
-                <!-- Left: Set Low, Temp Down, Lights -->
-                <div class="spa-left">
-                  <button id="set_low_btn" class="side-button" title="Set Low" style="display:none">Set Low</button>
-                  <button id="temp_down_btn" class="side-button" title="Temp Down"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
-                  <button id="lights_btn" class="side-button" title="Lights"><ha-icon icon="mdi:lightbulb"></ha-icon></button>
-                </div>
-
-                <!-- Circle -->
-                <div class="circle">
-                  <div id="temp-group">
-                    <div id="mode-label"></div>
-                    <div class="meas" style="font-size:60px;font-weight:700">—</div>
-                    <div class="set-row" style="margin-top:0;font-size:18px;color:var(--secondary-text-color)"><span class="set-label">Set</span>: <span class="set">—</span></div>
-                    <div id="config_msg" style="margin-top:6px;font-size:12px;color:var(--error-color)"></div>
-                  </div>
-                  <div class="inner-sensors" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:48%;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto">
-                    <div class="sensor heater" role="img" aria-label="Heater" style="display:flex;align-items:center;justify-content:center;">
-                      <ha-icon id="heater_icon" icon="mdi:fire" style="width:32px;height:32px;color:var(--disabled-text-color,#bdbdbd);transform:translateY(-8px);transition:transform .18s ease,filter .18s ease,color .18s ease"></ha-icon>
-                    </div>
-                    <div class="sensor pump" role="img" aria-label="Pump" style="display:flex;align-items:center;justify-content:center;">
-                      <ha-icon id="pump_icon" icon="mdi:fan" style="width:34px;height:34px;color:var(--disabled-text-color,#bdbdbd);transform:translateY(12px);transition:transform .18s ease,filter .18s ease,color .18s ease"></ha-icon>
-                    </div>
-                    <div class="sensor lights" role="img" aria-label="Lights" style="display:flex;align-items:center;justify-content:center;">
-                      <ha-icon id="lights_icon" icon="mdi:string-lights" style="width:32px;height:32px;color:var(--disabled-text-color,#bdbdbd);transform:translateY(-8px);transition:transform .18s ease,filter .18s ease,color .18s ease"></ha-icon>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right: Set High, Temp Up, Pump -->
-                <div class="spa-right">
-                  <button id="set_high_btn" class="side-button" title="Set High" style="display:none">Set High</button>
-                  <button id="temp_up_btn" class="side-button" title="Temp Up"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-                  <button id="pump_btn" class="side-button" title="Pump"><ha-icon icon="mdi:fan"></ha-icon></button>
-                </div>
-              </div>
-
-              <!-- Mode strip: Eco / Standard / Sleep -->
-              <div id="mode-strip">
-                <button id="eco_btn" class="mode-button" title="Economy">Economy</button>
-                <button id="standard_btn" class="mode-button" title="Standard">Standard</button>
-                <button id="sleep_btn" class="mode-button" title="Sleep">Sleep</button>
-              </div>
+  _render() {
+    this._container = document.createElement('div');
+    this._container.innerHTML = `
+      <ha-card class="spa-sky-card">
+        <style>
+          /* 20px matches the larger Home Hub cards; themes like Noctis set 5px */
+          .spa-sky-card { display:block; border:none; border-radius:20px; overflow:hidden; background:color-mix(in srgb, var(--primary-text-color,#fff) 3%, transparent); box-shadow:0 2px 8px rgba(0,0,0,.2); }
+          .spa-sky { container-type:inline-size; container-name:spa-sky; color:var(--primary-text-color,#fff); font-size:14px; line-height:1.3; --key:color-mix(in srgb, currentColor 7%, transparent); }
+          .spa-sky [hidden] { display:none !important; }
+          .spa-sky .scene { position:relative; display:flex; width:100%; aspect-ratio:3.7; min-height:112px; background:#141d59; }
+          .spa-sky canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right bottom; image-rendering:pixelated; }
+          .spa-sky .text { position:relative; box-sizing:border-box; width:100%; padding:12px 54% 12px 16px; color:#fff; text-shadow:0 1px 4px #0b1240, 0 0 2px #0b1240; background:linear-gradient(90deg, #1a212ed9, #1a212e99 35%, #1a212e00 62%); overflow-wrap:anywhere; }
+          .spa-sky #card_title { font-weight:700; margin-bottom:4px; }
+          .spa-sky .meas { font-size:27px; font-weight:700; line-height:1.05; white-space:nowrap; }
+          .spa-sky .set-row, .spa-sky .msg { font-size:13px; }
+          .spa-sky .set-row { margin-top:2px; }
+          .spa-sky .msg { margin-top:5px; }
+          .spa-sky .keys { display:grid; gap:8px; padding:9px 10px 10px; }
+          .spa-sky .row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
+          .spa-sky button { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:44px; margin:0; padding:0 4px; border:0; border-radius:14px; background:var(--key); color:inherit; font:inherit; cursor:pointer; touch-action:manipulation; transition:background .15s; }
+          .spa-sky button svg { width:18px; height:18px; flex:none; fill:currentColor; }
+          .spa-sky button.tap { background:color-mix(in srgb, currentColor 20%, transparent); }
+          .spa-sky button[aria-pressed=true] { background:color-mix(in srgb, #26a69a 32%, transparent); }
+          .spa-sky button[aria-pressed=true] svg { fill:#26c6b5; }
+          .spa-sky button:disabled { opacity:.45; cursor:not-allowed; }
+          .spa-sky button:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+          .spa-sky.busy .keys { opacity:.6; }
+          .spa-sky.compact #card_title, .spa-sky.compact #set-strip, .spa-sky.compact #mode-strip { display:none; }
+          @container spa-sky (max-width: 375px) {
+            .spa-sky .text { padding:10px 52% 10px 13px; }
+            .spa-sky .meas { font-size:24px; }
+            .spa-sky .set-row, .spa-sky .msg { font-size:12px; }
+            .spa-sky .row { gap:6px; }
+            .spa-sky .main button { flex-direction:column; gap:0; min-height:46px; font-size:12px; }
+          }
+        </style>
+        <div class="spa-sky">
+          <div class="scene">
+            <canvas width="292" height="84" role="img"></canvas>
+            <div class="text">
+              <div id="card_title" hidden></div>
+              <div class="meas">--</div>
+              <div class="set-row" hidden><span class="set-label">Set to</span> <span class="set">--</span></div>
+              <div class="msg" id="config_msg" aria-live="polite"></div>
             </div>
           </div>
-        </ha-card>
-      `;
-      this.appendChild(this._container);
-      // remove any leftover debug overlays from previous versions
-      const oldDbg = this.querySelector('#big .dbg-panel');
-      if (oldDbg && oldDbg.parentNode) oldDbg.parentNode.removeChild(oldDbg);
-      const gOld = document.body.querySelector('.dbg-global');
-      if (gOld && gOld.parentNode) gOld.parentNode.removeChild(gOld);
-      // debug disabled by default
-      this._debug = false;
-    }
+          <div class="keys">
+            <div class="row main">
+              <button id="temp_up_btn">${spaIcon('up')}Warmer</button>
+              <button id="temp_down_btn">${spaIcon('down')}Cooler</button>
+              <button id="lights_btn">${spaIcon('light')}Light</button>
+              <button id="pump_btn">${spaIcon('jets')}Jets</button>
+            </div>
+            <div class="row" id="set-strip">
+              <button id="set_low_btn" hidden>Set Low</button>
+              <button id="set_high_btn" hidden>Set High</button>
+            </div>
+            <div class="row" id="mode-strip" hidden>
+              <button id="eco_btn" data-mode="eco">Economy</button>
+              <button id="standard_btn" data-mode="standard">Standard</button>
+              <button id="sleep_btn" data-mode="sleep">Sleep</button>
+            </div>
+          </div>
+        </div>
+      </ha-card>
+    `;
+    this.appendChild(this._container);
 
-    // optional label override for set prefix
-    const setLabel = this.config.set_label || 'Set';
-    const setLabelEl = this.querySelector('#big .set-label');
-    if (setLabelEl) setLabelEl.textContent = setLabel;
-
-    // optional title (show only when provided)
-    const titleText = this.config.title || '';
-    const titleEl = this.querySelector('#card_title');
-    if (titleEl) { titleEl.textContent = titleText; titleEl.style.display = titleText ? 'block' : 'none'; }
-
-    // Assign deterministic entity IDs based on device name (no guessing)
-    // User specified: set entity = sensor.${device}_set_temp
-    if (!this.config.set_entity) this.config.set_entity = `sensor.${this._device_norm}_spa_set_temp`;
-    if (!this.config.measured_entity) this.config.measured_entity = `sensor.${this._device_norm}_spa_measured_temp`;
-
-    // sensible defaults for heater, pump and lights status sensors (binary_sensor states)
-    // These use the device naming convention used by the ESP device firmware
-    if (!this.config.heater_entity) this.config.heater_entity = `binary_sensor.${this._device_norm}_spa_heater_status`;
-    if (!this.config.pump_entity) this.config.pump_entity = `binary_sensor.${this._device_norm}_spa_pump_status`;
-    if (!this.config.light_entity) this.config.light_entity = `binary_sensor.${this._device_norm}_spa_light_status`;
-
-    // sensible defaults for temp buttons (warm/cool)
-    if (!this.config.temp_up_entity) this.config.temp_up_entity = `button.${this._device_norm}_spa_warm`;
-    if (!this.config.temp_down_entity) this.config.temp_down_entity = `button.${this._device_norm}_spa_cool`;
-
-    // sensible defaults for pump and lights control buttons
-    if (!this.config.pump_button_entity) this.config.pump_button_entity = `button.${this._device_norm}_spa_pumps`;
-    if (!this.config.lights_button_entity) this.config.lights_button_entity = `button.${this._device_norm}_spa_lights`;
-
-    // spa mode sensor (tracks current heating mode: eco / standard / sleep)
-    if (!this.config.mode_entity) this.config.mode_entity = `sensor.${this._device_norm}_spa_mode`;
-
-    // initial update
-    this._update();
-
-    // hook up control buttons (idempotent) and hide optional set buttons
     const setupBtn = (sel, handler) => {
       const el = this.querySelector(sel);
-      if (!el) return;
-      if (!el.__hasClick) {
-        el.addEventListener('click', handler.bind(this));
-        // transient pulse feedback for multiple clicks: briefly add 'pulse' class then remove
-        el.addEventListener('click', () => {
-          el.classList.add('tap');
-          if (el.__tapTimeout) clearTimeout(el.__tapTimeout);
-          el.__tapTimeout = setTimeout(() => el.classList.remove('tap'), 140);
-        });
-        el.__hasClick = true;
-      }
+      el.addEventListener('click', () => {
+        el.classList.add('tap');
+        clearTimeout(el.__tapTimeout);
+        el.__tapTimeout = setTimeout(() => el.classList.remove('tap'), 140);
+        handler.call(this);
+      });
     };
-
     setupBtn('#temp_up_btn', this._onTempUp);
     setupBtn('#temp_down_btn', this._onTempDown);
     setupBtn('#set_high_btn', this._onSetHigh);
@@ -228,113 +343,130 @@ class SpaControlCard extends HTMLElement {
     setupBtn('#standard_btn', this._onStandard);
     setupBtn('#sleep_btn', this._onSleep);
 
-    const setHighEl = this.querySelector('#set_high_btn');
-    const setLowEl = this.querySelector('#set_low_btn');
-    if (setHighEl) setHighEl.style.display = (typeof this.config.high_setting !== 'undefined') ? 'flex' : 'none';
-    if (setLowEl) setLowEl.style.display = (typeof this.config.low_setting !== 'undefined') ? 'flex' : 'none';
+    this._frame = 0;
+    this._scene = { heater: false, jets: false, light: false, season: spaSeason(new Date(), 1), time: spaTimeOfDay(null, new Date()) };
+    this._draw();
+  }
 
-    // Initial mode strip visibility handled in _update() because it depends on entity availability.
-    const modeStripEl = this.querySelector('#mode-strip');
-    if (modeStripEl) modeStripEl.style.display = 'none';
+  connectedCallback() {
+    clearInterval(this._timer);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._timer = setInterval(() => {
+      if (document.hidden || !this._container) return;
+      this._frame++;
+      this._draw();
+    }, 260);
+  }
 
-    // layout handled by CSS (no JS cutouts required).
+  disconnectedCallback() {
+    clearInterval(this._timer);
+    clearTimeout(this._sayTimer);
+    this._message = '';
+  }
+
+  _draw() {
+    drawSpaScene(this.querySelector('canvas'), this._scene, this._frame);
   }
 
   set hass(hass) {
     this._hass = hass;
-    // update and show debug info
     this._update();
   }
 
   _update() {
-    if (!this._hass || !this.config || !this._container) return;
+    if (!this._hass || !this._container || !this._device_norm) return;
 
-    const getState = id => id && this._hass.states && this._hass.states[id] ? this._hass.states[id] : null;
-    const measState = getState(this.config.measured_entity);
-    const setState = getState(this.config.set_entity);
-
-    const fmt = s => {
-      if (!s || s.state === 'unknown' || s.state === 'unavailable') return '—';
+    const raw = id => (this._hass.states && this._hass.states[id]) || null;
+    const known = id => {
+      const s = raw(id);
+      return s && s.state !== 'unknown' && s.state !== 'unavailable' && s.state !== '' ? s : null;
+    };
+    const temp = id => {
+      const s = known(id);
+      if (!s) return '--';
       const n = Number(s.state);
       if (!Number.isFinite(n)) return String(s.state);
-      const unit = s.attributes && s.attributes.unit_of_measurement ? s.attributes.unit_of_measurement : '';
-      return `${Math.round(n * 10) / 10}${unit}`;
+      return `${Math.round(n * 10) / 10}${(s.attributes && s.attributes.unit_of_measurement) || ''}`;
     };
+    const flag = id => { const s = known(id); return s ? s.state === 'on' : null; };
 
-    const measSpan = this.querySelector('#big .meas');
-    const setSpan = this.querySelector('#big .set');
-    if (measSpan) measSpan.textContent = fmt(measState);
-    if (setSpan) setSpan.textContent = fmt(setState);
+    // What the panel currently says. null means no reading.
+    const modeState = known(this.config.mode_entity);
+    const modeVal = modeState ? modeState.state.toLowerCase() : '';
+    const mode = ['eco', 'standard', 'sleep'].find(m => this._modeMatches(modeVal, m)) || null;
+    const now = {
+      heater: flag(this.config.heater_entity),
+      jets: flag(this.config.pump_entity),
+      light: flag(this.config.light_entity),
+      set: temp(this.config.set_entity),
+      mode,
+    };
+    const water = temp(this.config.measured_entity);
+    const modeName = { eco: 'Economy', standard: 'Standard', sleep: 'Sleep' }[mode] || '--';
 
-    // heater / pump / lights: show simple on/off state and subtle glow when active
-    const heaterState = getState(this.config.heater_entity);
-    const pumpState = getState(this.config.pump_entity);
-    const lightsState = getState(this.config.light_entity);
+    this.querySelector('.meas').textContent = water;
+    this.querySelector('.set').textContent = now.set;
+    this.querySelector('.set-row').hidden = now.set === '--';
 
-    const heaterIcon = this.querySelector('#heater_icon');
-    const pumpIcon = this.querySelector('#pump_icon');
-    const lightsIcon = this.querySelector('#lights_icon');
+    const button = raw(this.config.temp_up_entity);
+    const offline = !button || button.state === 'unavailable';
 
-    const offColor = 'var(--disabled-text-color,#bdbdbd)';
+    // The buttons that press until the display matches need a display to read.
+    const strip = this.querySelector('#mode-strip');
+    strip.hidden = this.config.show_mode_buttons === false || !raw(this.config.mode_entity);
+    strip.querySelectorAll('button').forEach(b => {
+      b.disabled = offline || !mode;
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    });
+    const noSet = offline || this._getNumericState(raw(this.config.set_entity)) === null;
+    this.querySelectorAll('#set-strip button').forEach(b => { b.disabled = noSet; });
+    this.querySelector('#set-strip').hidden = !this.querySelector('#set-strip button:not([hidden])');
+    this.querySelectorAll('.main button').forEach(b => { b.disabled = offline; });
+    this.querySelector('.spa-sky').classList.toggle('busy', !!this._working);
 
-    if (heaterIcon) {
-      const isOn = heaterState && heaterState.state === 'on';
-      heaterIcon.style.color = isOn ? '#ff7043' : offColor; // orange when heating
-      heaterIcon.style.filter = isOn ? 'drop-shadow(0 0 8px rgba(255,112,67,0.9))' : 'none';
+    this.querySelector('#lights_btn').setAttribute('aria-pressed', String(!!now.light));
+    this.querySelector('#pump_btn').setAttribute('aria-pressed', String(!!now.jets));
+
+    const today = new Date();
+    const latitude = (this._hass.config && this._hass.config.latitude) || 0;
+    this._scene = {
+      heater: !!now.heater, jets: !!now.jets, light: !!now.light,
+      season: SPA_LAND[this.config.season] ? this.config.season : spaSeason(today, latitude),
+      time: SPA_SKY[this.config.time_of_day] ? this.config.time_of_day : spaTimeOfDay(raw('sun.sun'), today),
+    };
+    const word = v => (v === null ? 'unknown' : v ? 'on' : 'off');
+    this.querySelector('canvas').setAttribute('aria-label',
+      `Hot tub. Heater ${word(now.heater)}, jets ${word(now.jets)}, light ${word(now.light)}.`);
+    this._draw();
+
+    // Say what changed since the last reading
+    const was = this._seen;
+    this._seen = now;
+    if (was && !this._working) {
+      const turned = (key, name) => {
+        if (was[key] !== null && now[key] !== null && was[key] !== now[key]) this._say(`${name} ${now[key] ? 'on' : 'off'}`);
+      };
+      if (was.mode !== mode && mode) this._say(`${modeName} mode`);
+      turned('light', 'Light');
+      turned('jets', 'Jets');
     }
 
-    if (pumpIcon) {
-      const pumpVisible = pumpState && (pumpState.state === 'on' || pumpState.state === 'off');
-      const pumpContainer = pumpIcon.closest('.sensor.pump');
-      if (pumpContainer) pumpContainer.style.display = pumpVisible ? 'flex' : 'none';
-      if (pumpVisible) {
-        const isOn = pumpState.state === 'on';
-        pumpIcon.style.color = isOn ? '#03a9f4' : offColor; // bright blue when running
-        pumpIcon.style.filter = isOn ? 'drop-shadow(0 0 8px rgba(3,169,244,0.9))' : 'none';
-      }
+    let text = this._message;
+    if (!button) text = 'Can\'t find the spa controller. Check the device name.';
+    else if (offline) text = 'The spa controller is offline.';
+    else if (!text) {
+      const w = this._getNumericState(raw(this.config.measured_entity)), t = this._getNumericState(raw(this.config.set_entity));
+      if (w === null) text = 'No temperature yet. Buttons still work.';
+      else if (now.heater) text = 'Heating';
+      else if (now.heater === false) text = t !== null && w < t ? 'Heater off' : 'Up to temperature';
     }
+    this._setText(text);
+  }
 
-    if (lightsIcon) {
-      const lightsVisible = lightsState && (lightsState.state === 'on' || lightsState.state === 'off');
-      const lightsContainer = lightsIcon.closest('.sensor.lights');
-      if (lightsContainer) lightsContainer.style.display = lightsVisible ? 'flex' : 'none';
-      if (lightsVisible) {
-        const isOn = lightsState.state === 'on';
-        // default is a binary_sensor for light status — simple on/off styling
-        lightsIcon.style.color = isOn ? '#ffd54f' : offColor; // warm yellow when on
-        lightsIcon.style.filter = isOn ? 'drop-shadow(0 0 10px rgba(255,213,79,0.9))' : 'none';
-      }
-    }
-
-    const modeState = getState(this.config.mode_entity);
-    // Show mode controls only when explicitly enabled AND mode entity is present.
-    const modeStripEl = this.querySelector('#mode-strip');
-    const canShowModeControls = (this.config.show_mode_buttons !== false) && !!modeState;
-    if (modeStripEl) modeStripEl.style.display = canShowModeControls ? 'flex' : 'none';
-
-    // Mode label inside circle — reflects current mode state
-    const modeVal = modeState && modeState.state !== 'unknown' && modeState.state !== 'unavailable'
-      ? modeState.state.toLowerCase() : '';
-    const modeLabelEl = this.querySelector('#mode-label');
-    if (modeLabelEl) {
-      if (this._modeMatches(modeVal, 'eco')) modeLabelEl.textContent = 'Economy';
-      else if (this._modeMatches(modeVal, 'sleep')) modeLabelEl.textContent = 'Sleep';
-      else if (this._modeMatches(modeVal, 'standard')) modeLabelEl.textContent = 'Standard';
-      else modeLabelEl.textContent = '';
-    }
-
-    // reflect busy state in controls (disable while adjusting set points)
-    const controlBlocks = this.querySelectorAll('.side-left, .side-right');
-    if (controlBlocks && controlBlocks.length) {
-      controlBlocks.forEach(c => {
-        c.style.pointerEvents = this._busy ? 'none' : 'auto';
-        c.style.opacity = this._busy ? '0.6' : '1';
-      });
-      const roundBtns = this.querySelectorAll('#temp_up_btn,#temp_down_btn');
-      roundBtns.forEach(b => b && (b.style.filter = this._busy ? 'grayscale(0.6) opacity(0.8)' : 'none'));
-    }
-
-    // layout now purely CSS-driven; nothing to run here
+  _setText(text) {
+    // Only touch the live region when it changes, so screen readers don't repeat it
+    const el = this.querySelector('#config_msg');
+    if (el && el.textContent !== text) el.textContent = text;
   }
 
   _normalizeDeviceName(name) {
@@ -342,28 +474,22 @@ class SpaControlCard extends HTMLElement {
     return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
   }
 
+  // Stays until something else happens
   _showConfigMessage(msg) {
-    // show a non-fatal config message inside the card so the editor doesn't break
-    if (!this._container) return;
-    const el = this.querySelector('#big #config_msg');
-    if (el) el.textContent = msg;
-    // also output to console for easy debugging
-    console.warn('spa-control-card config:', msg);
+    clearTimeout(this._sayTimer);
+    this._message = msg;
+    this._setText(msg);
   }
 
-  disconnectedCallback() {
-    if (this._resizeHandler) window.removeEventListener('resize', this._resizeHandler);
+  // Shows for a few seconds, then gives way to the tub's status
+  _say(msg) {
+    this._showConfigMessage(msg);
+    this._sayTimer = setTimeout(() => { this._message = ''; this._update(); }, 6000);
   }
-
-  // Position side button stacks relative to the display circle
-  /* Layout handled by CSS now. _updateCutouts retained as a no-op for backward compatibility. */
-  _updateCutouts() { /* no-op; CSS handles positions */ }
-
-  // Note: removed fuzzy/auto inference functions — entities are mapped deterministically now
 
   // Helpers for button interactions and target-setting behavior
   _getNumericState(stateObj) {
-    if (!stateObj || stateObj.state === 'unknown' || stateObj.state === 'unavailable') return null;
+    if (!stateObj || stateObj.state === 'unknown' || stateObj.state === 'unavailable' || stateObj.state === '') return null;
     const n = Number(stateObj.state);
     return Number.isFinite(n) ? n : null;
   }
@@ -372,95 +498,74 @@ class SpaControlCard extends HTMLElement {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  async _pressButtonNTimes(entityId, times, delayMs = 300) {
-    for (let i = 0; i < times; i++) {
-      try {
-        await this._hass.callService('button', 'press', { entity_id: entityId });
-      } catch (e) {
-        console.warn('spa-control-card: press failed', entityId, e);
-      }
-      await this._sleep(delayMs);
-    }
+  _pressEntity(entityId) {
+    return this._hass.callService('button', 'press', { entity_id: entityId });
   }
 
-  async _setToTarget(target) {
-    if (this._busy) return;
+  // One press of one tub button
+  async _pressOnce(name, entityId) {
+    if (this._busy || !this._hass || !this._device_norm) return;
     this._busy = true;
-    this._update();
-    const maxAttempts = 6;
-    const pressDelay = 280;
-    const verifyDelay = 500;
+    this._say(`${name} pressed`);
     try {
-      for (let attempt = 0; attempt < maxAttempts; attempt++) {
-        const cur = this._getNumericState(this._hass.states[this.config.set_entity]);
-        if (cur === null) break;
-        const diff = Math.round(target - cur);
-        if (diff === 0) return;
-        const times = Math.abs(diff);
-        const entityToPress = diff > 0 ? this.config.temp_up_entity : this.config.temp_down_entity;
-        await this._pressButtonNTimes(entityToPress, times, pressDelay);
-        await this._sleep(verifyDelay);
-      }
-      // final verification
-      const final = this._getNumericState(this._hass.states[this.config.set_entity]);
-      if (final === null || Math.round(final) !== Math.round(target)) {
-        this._showConfigMessage('Unable to reach desired set temperature');
-      }
+      await this._pressEntity(entityId);
+    } catch (e) {
+      console.warn('spa-control-card: press failed', entityId, e);
+      this._showConfigMessage(`${name} didn't go through. Try again.`);
     } finally {
       this._busy = false;
-      this._update();
     }
   }
 
-  async _onSetHigh() {
-    if (!this.config || typeof this.config.high_setting === 'undefined') return;
-    const target = Number(this.config.high_setting);
-    if (!Number.isFinite(target)) { this._showConfigMessage('Invalid high_setting'); return; }
-    await this._setToTarget(target);
-  }
-
-  async _onSetLow() {
-    if (!this.config || typeof this.config.low_setting === 'undefined') return;
-    const target = Number(this.config.low_setting);
-    if (!Number.isFinite(target)) { this._showConfigMessage('Invalid low_setting'); return; }
-    await this._setToTarget(target);
-  }
-
-  async _onTempUp() {
-    if (this._busy) return;
-    this._busy = true;
+  // Runs a many-press job with the card dimmed. The job returns { ok: message }, or a
+  // plain message that stays up when it didn't work out
+  async _work(startMsg, job) {
+    if (this._busy || !this._hass) return;
+    this._busy = this._working = true;
+    this._showConfigMessage(startMsg);
     this._update();
-    try { await this._hass.callService('button', 'press', { entity_id: this.config.temp_up_entity }); } catch (e) { console.warn(e); }
-    this._busy = false;
+    let result;
+    try {
+      result = await job();
+    } catch (e) {
+      console.warn('spa-control-card: press failed', e);
+      result = 'A press didn\'t go through. Check the spa display.';
+    }
+    this._busy = this._working = false;
+    if (result.ok) this._say(result.ok); else this._showConfigMessage(result);
     this._update();
   }
 
-  async _onTempDown() {
-    if (this._busy) return;
-    this._busy = true;
-    this._update();
-    try { await this._hass.callService('button', 'press', { entity_id: this.config.temp_down_entity }); } catch (e) { console.warn(e); }
-    this._busy = false;
-    this._update();
+  async _setToTarget(value, name) {
+    if (!this._hass || !this._device_norm) return;
+    const target = Number(value);
+    if (!Number.isFinite(target)) { this._showConfigMessage(`${name} needs a number in the card settings.`); return; }
+    const current = () => this._getNumericState(this._hass.states[this.config.set_entity]);
+    if (current() === null) return;
+    await this._work(`Setting to ${target}...`, async () => {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const cur = current();
+        if (cur === null) return 'Lost the reading, so I stopped. Check the spa display.';
+        const diff = Math.round(target - cur);
+        if (diff === 0) return { ok: 'Done' };
+        for (let i = 0; i < Math.abs(diff); i++) {
+          await this._pressEntity(diff > 0 ? this.config.temp_up_entity : this.config.temp_down_entity);
+          await this._sleep(280);
+        }
+        await this._sleep(500);
+      }
+      const final = current();
+      return final !== null && Math.round(final) === Math.round(target)
+        ? { ok: 'Done' } : `Couldn't reach ${target}. Check the spa display.`;
+    });
   }
 
-  async _onPump() {
-    if (this._busy) return;
-    this._busy = true;
-    this._update();
-    try { await this._hass.callService('button', 'press', { entity_id: this.config.pump_button_entity }); } catch (e) { console.warn(e); }
-    this._busy = false;
-    this._update();
-  }
-
-  async _onLights() {
-    if (this._busy) return;
-    this._busy = true;
-    this._update();
-    try { await this._hass.callService('button', 'press', { entity_id: this.config.lights_button_entity }); } catch (e) { console.warn(e); }
-    this._busy = false;
-    this._update();
-  }
+  async _onSetHigh()  { await this._setToTarget(this.config.high_setting, 'Set High'); }
+  async _onSetLow()   { await this._setToTarget(this.config.low_setting, 'Set Low'); }
+  async _onTempUp()   { await this._pressOnce('Warmer', this.config.temp_up_entity); }
+  async _onTempDown() { await this._pressOnce('Cooler', this.config.temp_down_entity); }
+  async _onPump()     { await this._pressOnce('Jets', this.config.pump_button_entity); }
+  async _onLights()   { await this._pressOnce('Light', this.config.lights_button_entity); }
 
   // Returns true if a mode state string matches the given target ('eco', 'standard', 'sleep')
   _modeMatches(stateStr, target) {
@@ -472,32 +577,35 @@ class SpaControlCard extends HTMLElement {
 
   // Set heating mode by pressing Warm then cycling Light until the target mode appears.
   // Cycle order (manufacturer confirmed): St -> Ec -> SL -> St
-  async _setToMode(targetMode) {
-    if (this._busy) return;
-    this._busy = true;
-    this._update();
-    try {
+  async _setToMode(targetMode, name) {
+    if (!this._hass || !this._device_norm) return;
+    const current = () => {
+      const s = this._hass.states[this.config.mode_entity];
+      const v = s ? s.state.toLowerCase() : '';
+      return ['eco', 'standard', 'sleep'].find(m => this._modeMatches(v, m)) || null;
+    };
+    // Already there, or no reading to steer by: pressing would only change something else
+    if (current() === null || current() === targetMode) return;
+    await this._work(`Switching to ${name}...`, async () => {
       // Each attempt: press Warm, wait 500ms, press Light, wait 1000ms, check mode
       for (let i = 0; i < 8; i++) {
-        await this._hass.callService('button', 'press', { entity_id: this.config.temp_up_entity });
+        await this._pressEntity(this.config.temp_up_entity);
         await this._sleep(500);
-        await this._hass.callService('button', 'press', { entity_id: this.config.lights_button_entity });
+        await this._pressEntity(this.config.lights_button_entity);
         await this._sleep(1000); // allow firmware to detect stable mode code and HA to propagate
-        const ms = this._hass.states[this.config.mode_entity];
-        if (ms && this._modeMatches(ms.state.toLowerCase(), targetMode)) break;
-        if (i === 7) this._showConfigMessage('Could not set mode — check spa display');
+        if (current() === targetMode) return { ok: `${name} mode` };
+        if (current() === null) return 'Lost the reading, so I stopped. Check the spa display.';
       }
-    } catch (e) { console.warn('spa-control-card: _setToMode failed', e); }
-    this._busy = false;
-    this._update();
+      return `Couldn't switch to ${name}. Check the spa display.`;
+    });
   }
 
-  async _onEco()      { await this._setToMode('eco'); }
-  async _onStandard() { await this._setToMode('standard'); }
-  async _onSleep()    { await this._setToMode('sleep'); }
+  async _onEco()      { await this._setToMode('eco', 'Economy'); }
+  async _onStandard() { await this._setToMode('standard', 'Standard'); }
+  async _onSleep()    { await this._setToMode('sleep', 'Sleep'); }
 
   getCardSize() {
-    return 4;
+    return this.config && this.config.compact ? 4 : 6;
   }
 
   /* Lovelace editor integration: provide a simple schema-based editor using <ha-form>
@@ -532,6 +640,8 @@ class SpaControlCard extends HTMLElement {
           if (low && document.activeElement !== low && low.value !== lowVal) low.value = lowVal;
           const modeToggle = this.querySelector('#show_mode_buttons');
           if (modeToggle) modeToggle.checked = this._config.show_mode_buttons !== false;
+          const compact = this.querySelector('#compact');
+          if (compact) compact.checked = !!this._config.compact;
         }
         render() {
           this.innerHTML = '';
@@ -596,17 +706,28 @@ class SpaControlCard extends HTMLElement {
           container.appendChild(lowField.wrapper);
           container.appendChild(modeToggleWrapper);
 
+          // Toggle: compact layout
+          const compactWrapper = modeToggleWrapper.cloneNode(true);
+          const compactInput = compactWrapper.querySelector('input');
+          compactInput.id = 'compact';
+          const compactLabel = compactWrapper.querySelector('label');
+          compactLabel.htmlFor = 'compact';
+          compactLabel.textContent = 'Compact (scene and four buttons only)';
+          container.appendChild(compactWrapper);
+
           // populate values
           devField.input.value = this._config.device_name || '';
           titleField.input.value = this._config.title || '';
           highField.input.value = typeof this._config.high_setting !== 'undefined' ? this._config.high_setting : '';
           lowField.input.value = typeof this._config.low_setting !== 'undefined' ? this._config.low_setting : '';
           modeToggleInput.checked = this._config.show_mode_buttons !== false;
+          compactInput.checked = !!this._config.compact;
 
           // dispatch change events (debounced)
           let timeout = null;
           const dispatch = () => {
-            const cfg = {
+            // start from the current config so options without a field here survive
+            const cfg = Object.assign({}, this._config, {
               type: 'custom:spa-control-card',
               device_name: devField.input.value.trim(),
               // preserve spaces the user types in the title field; only convert empty -> undefined
@@ -614,7 +735,8 @@ class SpaControlCard extends HTMLElement {
               high_setting: highField.input.value !== '' ? Number(highField.input.value) : undefined,
               low_setting: lowField.input.value !== '' ? Number(lowField.input.value) : undefined,
               show_mode_buttons: modeToggleInput.checked,
-            };
+              compact: compactInput.checked || undefined,
+            });
             this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: cfg } }));
           };
           const schedule = () => {
@@ -626,6 +748,7 @@ class SpaControlCard extends HTMLElement {
             i.addEventListener('input', schedule);
           });
           modeToggleInput.addEventListener('change', dispatch);
+          compactInput.addEventListener('change', dispatch);
 
           this.appendChild(container);
         }
