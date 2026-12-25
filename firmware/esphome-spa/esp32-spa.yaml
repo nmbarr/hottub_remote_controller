@@ -7,6 +7,8 @@
 
 substitutions:
   version: "0.1"
+  # Board revisions these pin assignments fit; quoted in the release notes.
+  board_revs: "A"
 
 esphome:
   name: esp32-spa
