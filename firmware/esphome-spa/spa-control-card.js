@@ -180,7 +180,7 @@ class SpaControlCard extends HTMLElement {
           .spa8 .msg { min-height:58px; box-sizing:border-box; padding:11px 16px; border-top:6px solid #58c94b; background:#1c1038; font-size:11px; line-height:1.6; }
           .spa8 .keys { display:grid; gap:10px; padding:14px; background:#7a4a26; }
           .spa8 .row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
-          .spa8 button { min-height:44px; margin:0; padding:4px 0; border:0; border-radius:0; font:inherit; font-size:10px; cursor:pointer; touch-action:manipulation; background:#4d2c14; color:#ffdcae; }
+          .spa8 button { min-height:44px; margin:0; padding:4px 0; border:0; border-radius:20px; font:inherit; font-size:10px; cursor:pointer; touch-action:manipulation; background:#4d2c14; color:#ffdcae; }
           .spa8 .main button { min-height:58px; font-size:11px; color:#1c1038; background:var(--c); box-shadow:inset 4px 4px 0 #ffffff90, inset -4px -4px 0 #00000045; }
           .spa8 button.tap { transform:translateY(4px); }
           .spa8 .main button.tap { box-shadow:inset 4px 4px 0 #00000045; }
