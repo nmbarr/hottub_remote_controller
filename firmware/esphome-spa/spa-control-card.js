@@ -163,18 +163,20 @@ class SpaControlCard extends HTMLElement {
   _render() {
     this._container = document.createElement('div');
     this._container.innerHTML = `
-      <ha-card>
+      <ha-card class="spa8-card">
         <style>
+          /* 20px matches the larger Home Hub cards; themes like Noctis set 5px */
+          .spa8-card { border:none; border-radius:20px; overflow:hidden; }
           .spa8 { container-type:inline-size; container-name:spa8; overflow:hidden; border-radius:inherit; background:#1c1038; color:#fff; font-family:'Spa Pixel','Press Start 2P',monospace; font-size:12px; line-height:1.5; -webkit-font-smoothing:none; }
           .spa8 [hidden] { display:none !important; }
-          .spa8 #card_title { padding:14px 12px 0; font-size:14px; overflow-wrap:anywhere; }
-          .spa8 .hud { display:grid; grid-template-columns:1.25fr 1.1fr 1.1fr; gap:8px; padding:12px; }
+          .spa8 #card_title { padding:16px 16px 0; font-size:14px; overflow-wrap:anywhere; }
+          .spa8 .hud { display:grid; grid-template-columns:1.25fr 1.1fr 1.1fr; gap:8px; padding:12px 16px; }
           .spa8 .hud > div { min-width:0; }
           .spa8 .hud b { display:block; font-weight:400; font-size:18px; line-height:28px; color:#ffe45c; white-space:nowrap; }
           .spa8 .hud #mode-label { font-size:12px; }
           .spa8 canvas { display:block; width:100%; image-rendering:pixelated; }
-          .spa8 .msg { min-height:58px; box-sizing:border-box; padding:11px 12px; border-top:6px solid #58c94b; background:#1c1038; font-size:11px; line-height:1.6; }
-          .spa8 .keys { display:grid; gap:10px; padding:12px; background:#7a4a26; }
+          .spa8 .msg { min-height:58px; box-sizing:border-box; padding:11px 16px; border-top:6px solid #58c94b; background:#1c1038; font-size:11px; line-height:1.6; }
+          .spa8 .keys { display:grid; gap:10px; padding:14px; background:#7a4a26; }
           .spa8 .row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
           .spa8 button { min-height:44px; margin:0; padding:4px 0; border:0; border-radius:0; font:inherit; font-size:10px; cursor:pointer; touch-action:manipulation; background:#4d2c14; color:#ffdcae; }
           .spa8 .main button { min-height:58px; font-size:11px; color:#1c1038; background:var(--c); box-shadow:inset 4px 4px 0 #ffffff90, inset -4px -4px 0 #00000045; }
@@ -185,7 +187,7 @@ class SpaControlCard extends HTMLElement {
           .spa8 button:focus-visible { outline:3px solid #fff; outline-offset:1px; }
           .spa8.busy .keys { opacity:.6; }
           @container spa8 (max-width: 420px) {
-            .spa8 .hud { padding:10px; gap:6px; }
+            .spa8 .hud { padding:12px 14px; gap:6px; }
             .spa8 .hud > div { font-size:10px; }
             .spa8 .hud b { font-size:14px; }
             .spa8 .hud #mode-label { font-size:10px; }
