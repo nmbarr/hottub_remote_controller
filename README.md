@@ -147,11 +147,20 @@ project's `make-fab.py` and uploads the result as the `fab` artifact
 (Gerber zip, JLC BOM and placement file), so every run has a fab package
 to download.
 
-Pushing a version tag (`vMAJOR.MINOR[.PATCH]`) runs `release`, which
-waits for `hardware`, compiles the firmware with the tag as its version,
-and publishes a GitHub release with the firmware binaries and the fab
-package. The fab files are named for the board revision in the title
-block (e.g. `spa-bridge-revA-gerbers.zip`), not for the tag.
+Firmware and hardware are released separately, each by its own tag:
+
+| Tag | Job | Release contains |
+| --- | --- | --- |
+| `fw-vMAJOR.MINOR[.PATCH]` | `release-firmware` | firmware binaries, compiled with the tag as their version |
+| `hw-revX` | `release-hardware` | the fab package (`spa-bridge-revX-*`), once `hardware` passes |
+
+A hardware tag must match the revision in the board's title block, or
+nothing is published. Tag a revision when it is ready to order; after that
+it is frozen, and any board change gets a new revision letter. Firmware
+lists the board revisions it fits in `board_revs` in `esp32-spa.yaml`,
+which goes into its release notes. A tag that already has a release is
+refused, so published files are never swapped. `v0.1` is the last release
+that covered both.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
 ESPHome fresh each run (its ESP-IDF download is cached across runs) and

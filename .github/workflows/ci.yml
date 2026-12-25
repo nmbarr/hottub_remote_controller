@@ -6,7 +6,10 @@ on:
   # fork PRs, which push does not see); push covers what actually lands.
   push:
     branches: [main]
-    tags: ["v*"]
+    # Firmware and hardware are released separately. Broad patterns on purpose:
+    # a mistyped tag reaches its release job and is rejected there, loudly,
+    # instead of matching nothing and looking like CI forgot about it.
+    tags: ["fw-*", "hw-*"]
   pull_request:
   # No paths filter, on any job: a required status check that a path filter
   # skips never reports at all — GitHub shows it as permanently "pending" and
@@ -186,29 +189,31 @@ jobs:
       - name: Compile
         run: esphome compile firmware/esphome-spa/esp32-spa.yaml
 
-  # Runs only on version tags, independent of the `changes` gate above: a tag
-  # push means "release this," full stop, regardless of what the diff since
-  # the last commit touched. Needs `hardware` for the fab package it attaches,
-  # which also means a board failing ERC or DRC is never released.
-  release:
-    needs: hardware
-    if: startsWith(github.ref, 'refs/tags/')
+  # Both release jobs run only on their own tags, independent of the `changes`
+  # gate above: a tag push means "release this," full stop, regardless of what
+  # the diff since the last commit touched. Both use `gh release create`, which
+  # fails if the tag already has a release, so moving a published tag can't
+  # quietly replace the files people have downloaded.
+  release-firmware:
+    if: startsWith(github.ref, 'refs/tags/fw-')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      # The trigger pattern is v*, and Compile below strips only the leading
-      # "v", so a typo like "vtest" would publish a release whose firmware
-      # introduces itself to Home Assistant as version "test". Check the shape
-      # first: this runs before checkout so a bad tag costs nothing.
-      - name: Reject a tag that is not a version
+      # Compile below strips "fw-v", so a typo like "fw-vtest" would publish a
+      # firmware that introduces itself to Home Assistant as version "test".
+      # This runs before checkout so a bad tag costs nothing.
+      - name: Reject a tag that is not a firmware version
         run: |
-          if [[ ! "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
-            echo "::error::Tag '${GITHUB_REF_NAME}' is not vMAJOR.MINOR[.PATCH]; nothing was published."
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^fw-v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::Tag '${GITHUB_REF_NAME}' is not fw-vMAJOR.MINOR[.PATCH]; nothing was published."
             exit 1
           fi
 
+      # Full history, so the release notes can find the previous firmware tag.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -234,11 +239,10 @@ jobs:
       - name: Compile
         # The tag is the single source of truth for the version. -s overrides
         # the `version` substitution in the YAML so the binary reports the same
-        # number the release artifacts below are named for; without it a v0.2
-        # release could ship a firmware that tells Home Assistant it is 0.1.
-        # The leading "v" is stripped so the tag v0.1 reports as 0.1.
+        # number the release artifacts below are named for: the tag fw-v0.2
+        # reports as 0.2.
         run: |
-          esphome -s version "${GITHUB_REF_NAME#v}" \
+          esphome -s version "${GITHUB_REF_NAME#fw-v}" \
             compile firmware/esphome-spa/esp32-spa.yaml
 
       - name: Collect firmware binaries
@@ -247,9 +251,52 @@ jobs:
         # for ESPHome's OTA updater or a board already running this firmware.
         run: |
           build_dir=firmware/esphome-spa/.esphome/build/esp32-spa/build
+          version="${GITHUB_REF_NAME#fw-}"
           mkdir -p release
-          cp "$build_dir/firmware.factory.bin" "release/esp32-spa-${GITHUB_REF_NAME}.factory.bin"
-          cp "$build_dir/firmware.ota.bin" "release/esp32-spa-${GITHUB_REF_NAME}.ota.bin"
+          cp "$build_dir/firmware.factory.bin" "release/esp32-spa-$version.factory.bin"
+          cp "$build_dir/firmware.ota.bin" "release/esp32-spa-$version.ota.bin"
+
+      - name: Publish release
+        # board_revs in the YAML says which boards this firmware's pins fit.
+        # Notes start from the previous firmware tag, or from v0.1, the last
+        # release that covered both halves.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          boards=$(sed -nE 's/^  board_revs: "([^"]+)"$/\1/p' firmware/esphome-spa/esp32-spa.yaml)
+          if [ -z "$boards" ]; then
+            echo "::error::No board_revs substitution in esp32-spa.yaml; nothing was published."
+            exit 1
+          fi
+          previous=$(git tag -l 'fw-v*' --sort=-v:refname --no-contains HEAD --merged HEAD | sed -n 1p)
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --verify-tag \
+            --latest \
+            --title "Firmware ${GITHUB_REF_NAME#fw-v}" \
+            --notes "For Spa Bridge board revision: $boards" \
+            --generate-notes \
+            --notes-start-tag "${previous:-v0.1}"
+
+  # Needs `hardware` for the fab package it attaches, which also means a board
+  # failing ERC or DRC is never released.
+  release-hardware:
+    needs: hardware
+    if: startsWith(github.ref, 'refs/tags/hw-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Reject a tag that is not a board revision
+        run: |
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^hw-rev[A-Z][0-9]*$ ]]; then
+            echo "::error::Tag '${GITHUB_REF_NAME}' is not hw-revX (e.g. hw-revB); nothing was published."
+            exit 1
+          fi
+
+      # Full history, so the release notes can find the previous board tag.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Download the fab package built by `hardware`
         uses: actions/download-artifact@v4
@@ -258,16 +305,32 @@ jobs:
           path: fab-download
 
       - name: Collect the fab package
-        # The artifact keeps each board's <project>/fab/ folders, but the
-        # release takes release/* only, so flatten them in. The files are named
-        # for the board revision (e.g. spa-bridge-revA-gerbers.zip), not the
-        # tag: the board rev only changes when the PCB does.
+        # The artifact may keep <project>/fab/ folders, but the release takes
+        # release/* only, so flatten them in. make-fab.py names each file for
+        # the revision in the board's title block, which is also what's printed
+        # on the board, so a file for any other revision means the tag and the
+        # title block disagree.
         run: |
+          mkdir -p release
           find fab-download -type f -exec cp -v {} release/ \;
-          test -n "$(find fab-download -type f -name '*.zip')"
+          test -n "$(find release -name '*-gerbers.zip')"
+          rev="${GITHUB_REF_NAME#hw-}"
+          wrong=$(find release -type f ! -name "*-$rev-*")
+          if [ -n "$wrong" ]; then
+            echo "::error::Tag is $GITHUB_REF_NAME but the board's title block gives: $(echo $wrong). Nothing was published."
+            exit 1
+          fi
 
       - name: Publish release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
-        with:
-          files: release/*
-          generate_release_notes: true
+        # Not marked latest: that badge stays on the firmware, which is the
+        # half that gets updated in place.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(git tag -l 'hw-rev*' --sort=-creatordate --no-contains HEAD --merged HEAD | sed -n 1p)
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --verify-tag \
+            --latest=false \
+            --title "Spa Bridge rev ${GITHUB_REF_NAME#hw-rev}" \
+            --generate-notes \
+            --notes-start-tag "${previous:-v0.1}"
