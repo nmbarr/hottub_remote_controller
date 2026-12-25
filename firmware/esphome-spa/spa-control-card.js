@@ -446,7 +446,6 @@ class SpaControlCard extends HTMLElement {
       const turned = (key, name) => {
         if (was[key] !== null && now[key] !== null && was[key] !== now[key]) this._say(`${name} ${now[key] ? 'on' : 'off'}`);
       };
-      if (was.set !== now.set && now.set !== '--') this._say(`Now set to ${now.set}`);
       if (was.mode !== mode && mode) this._say(`${modeName} mode`);
       turned('light', 'Light');
       turned('jets', 'Jets');
@@ -548,7 +547,7 @@ class SpaControlCard extends HTMLElement {
         const cur = current();
         if (cur === null) return 'Lost the reading, so I stopped. Check the spa display.';
         const diff = Math.round(target - cur);
-        if (diff === 0) return { ok: `Now set to ${target}` };
+        if (diff === 0) return { ok: 'Done' };
         for (let i = 0; i < Math.abs(diff); i++) {
           await this._pressEntity(diff > 0 ? this.config.temp_up_entity : this.config.temp_down_entity);
           await this._sleep(280);
@@ -557,7 +556,7 @@ class SpaControlCard extends HTMLElement {
       }
       const final = current();
       return final !== null && Math.round(final) === Math.round(target)
-        ? { ok: `Now set to ${target}` } : `Couldn't reach ${target}. Check the spa display.`;
+        ? { ok: 'Done' } : `Couldn't reach ${target}. Check the spa display.`;
     });
   }
 
