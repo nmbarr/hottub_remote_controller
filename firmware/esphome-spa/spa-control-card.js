@@ -262,7 +262,7 @@ class SpaControlCard extends HTMLElement {
       <ha-card class="spa-sky-card">
         <style>
           /* 20px matches the larger Home Hub cards; themes like Noctis set 5px */
-          .spa-sky-card { display:block; border:none; border-radius:20px; overflow:hidden; }
+          .spa-sky-card { display:block; border:none; border-radius:20px; overflow:hidden; background:color-mix(in srgb, var(--primary-text-color,#fff) 3%, transparent); box-shadow:0 2px 8px rgba(0,0,0,.2); }
           .spa-sky { container-type:inline-size; container-name:spa-sky; color:var(--primary-text-color,#fff); font-size:14px; line-height:1.3; --key:color-mix(in srgb, currentColor 7%, transparent); }
           .spa-sky [hidden] { display:none !important; }
           .spa-sky .scene { position:relative; display:flex; width:100%; aspect-ratio:3.7; min-height:112px; background:#141d59; }
