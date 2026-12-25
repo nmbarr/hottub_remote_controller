@@ -17,15 +17,6 @@ esphome:
     name: "nmbarr.esp32-spa"
     version: ${version}
 
-  on_boot:
-    priority: -100
-    then:
-      - delay: 35s
-      - script.execute: spa_mode_boot_read
-      - script.wait: spa_mode_boot_read
-      - delay: 25s
-      - script.execute: filter_cycle_read
-
 esp32:
   board: esp32dev
   framework:
@@ -266,16 +257,6 @@ select:
       - script.execute: filter_cycle_worker
 
 script:
-  # Read the current heating mode without toggling the physical light.
-  - id: spa_mode_boot_read
-    mode: single
-    then:
-      - repeat:
-          count: 3
-          then:
-            - script.execute: spa_mode_step
-            - script.wait: spa_mode_step
-
   # Move the spa towards the latest requested heating mode.
   - id: spa_mode_worker
     mode: single
@@ -319,28 +300,6 @@ script:
       - delay: 100ms
       - output.turn_off: spa_lights_out
       - delay: 1000ms
-
-  # Read the current filter cycle without changing it.
-  - id: filter_cycle_read
-    mode: single
-    then:
-      # COOL
-      - output.turn_on: spa_cool_out
-      - delay: 100ms
-      - output.turn_off: spa_cool_out
-      - delay: 500ms
-
-      # JETS: enter filter-cycle menu.
-      - output.turn_on: spa_pumps_out
-      - delay: 100ms
-      - output.turn_off: spa_pumps_out
-      - delay: 1500ms
-
-      # JETS: leave filter-cycle menu without changing the value.
-      - output.turn_on: spa_pumps_out
-      - delay: 100ms
-      - output.turn_off: spa_pumps_out
-      - delay: 500ms
 
   # Enter the filter menu, move to the requested F1-F8 setting,
   # then leave the menu with JETS.

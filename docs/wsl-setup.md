@@ -132,6 +132,4 @@ wifi:
   returning nothing confirms it. Use the IP.
 - **Serial logs print `Starting log output ...` and then nothing** — not a
   hang. An idle, already-connected node writes almost nothing to UART; the
-  interesting output is the boot banner. Press EN/RST to get it, but note that
-  a reset re-runs `on_boot`, which fires `spa_mode_boot_read` — three real
-  WARM + LIGHT presses on the topside panel.
+  interesting output is the boot banner. Press EN/RST to get it.

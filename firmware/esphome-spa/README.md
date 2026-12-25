@@ -36,10 +36,16 @@ base.
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
   release feed.
+- **Removed the automatic button presses.** Upstream pressed WARM/LIGHT and
+  COOL/JETS after every boot to read the heating mode and filter cycle, and
+  COOL/LIGHT at boot in Sleep mode and whenever 6 hours passed without a set
+  temperature. Those are real presses on the tub, and without a working
+  display decode their effect can't be seen. Buttons are now pressed only on
+  a command from HA; mode, filter cycle and set temperature stay unknown or
+  go stale there until the panel shows them.
 - **Added water chemistry sensors** (`i2c:` + `ads1115` platform entries in
   `sensor:`) for this project's planned pH/ORP probes. These are new
-  additions alongside kgstorm's decode, not modifications to it — the
-  custom `esp32_spa` component (`esp32-spa/inputs/`) is untouched.
+  additions alongside kgstorm's decode, not modifications to it.
 - **GPIO pins left as upstream's** (CLK=35, DATA=34, WARM=25, COOL=26,
   LIGHT=27, PUMP=32) — and these turn out to already match
   `hardware/esp32-spa`'s wiring table (see the root README's Firmware
