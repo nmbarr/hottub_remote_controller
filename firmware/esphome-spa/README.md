@@ -107,4 +107,21 @@ If the card doesn't show up, hard-refresh the dashboard
 updating the file, change the resource URL to `/local/spa-control-card.js?v=2`
 (then `?v=3`, and so on) so phones pick it up too.
 
+### iPhone widget
+
+`ios-hot-tub-widget.js` draws the same scene as a Home Screen widget, using
+the free [Scriptable](https://scriptable.app) app. It shows the temperature,
+set temperature and status. iOS refreshes it about every 15 minutes at best,
+nothing in it moves, and it has no buttons: use the Home Assistant app's own
+widgets for those.
+
+1. Set `HA_URL` and `OPEN` at the top of the script, then paste it into a new
+   script in Scriptable.
+2. In HA, create a long-lived access token (your name → **Security**). It
+   gives full access to your account, so don't put it in the script.
+3. Run the script in Scriptable and paste the token when asked. It's kept in
+   the iPhone's keychain.
+4. Add a Scriptable widget to the Home Screen and choose the script under
+   **Edit Widget**. The script draws small, medium and large sizes.
+
 [kg]: https://github.com/kgstorm/Balboa-GS100-with-VL260-topside
