@@ -29,9 +29,7 @@ base.
 
 - **`api:` left as-is.** Entities are controlled through Home Assistant and
   the vendored `spa-control-card.js` Lovelace card (see Frontend, below) —
-  not MQTT. Home Assistant runs on the Pi alongside Mosquitto (which the
-  water-chemistry sensors below still don't need HA for, if that stack ever
-  wants them independently).
+  not MQTT. Home Assistant runs on the Pi alongside Mosquitto.
 - **Removed the `update:`/second `ota:` platform** that polled kgstorm's
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
@@ -43,23 +41,10 @@ base.
   display decode their effect can't be seen. Buttons are now pressed only on
   a command from HA; mode, filter cycle and set temperature stay unknown or
   go stale there until the panel shows them.
-- **Added water chemistry sensors** (`i2c:` + `ads1115` platform entries in
-  `sensor:`) for this project's planned pH/ORP probes. These are new
-  additions alongside kgstorm's decode, not modifications to it.
 - **GPIO pins left as upstream's** (CLK=35, DATA=34, WARM=25, COOL=26,
   LIGHT=27, PUMP=32) — and these turn out to already match
   `hardware/esp32-spa`'s wiring table (see the root README's Firmware
   section), so no pin remapping was actually needed here.
-
-## What still needs real values, not placeholders
-
-- **pH/ORP calibration** (`calibrate_linear` in `esp32-spa.yaml`) — the
-  current `0.0 -> 0.0, 3.0 -> 14.0` mapping is a stand-in shape, not a
-  calibration. Needs real two-point buffer-solution readings once a probe
-  is on hand.
-- **I2C pins** (`sda: GPIO21` / `scl: GPIO22`) — arbitrary defaults, not
-  checked against `hardware/esp32-spa`'s actual wiring (the v1.5 chemistry
-  sensors aren't on that schematic yet).
 
 ## Building
 

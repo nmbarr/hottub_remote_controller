@@ -2,8 +2,7 @@
 # ../LICENSE.upstream), pinned to upstream commit 044e87d746f30bd3202a3a62683cf3b95865d6b5.
 # api: is left as upstream's — this project now runs Home Assistant on the
 # Pi and uses their spa-control-card.js Lovelace card, so there's no reason
-# to route through MQTT instead. Extended with pH/ORP sensing. See
-# ../README.md.
+# to route through MQTT instead. See README.md.
 
 substitutions:
   version: "0.1"
@@ -101,15 +100,6 @@ text_sensor:
                   id(filter_cycle_target) = x;
                 }
 
-# I2C bus for the water-chemistry ADC. These are placeholders.
-i2c:
-  sda: GPIO21
-  scl: GPIO22
-
-ads1115:
-  - address: 0x48
-    id: chem_adc
-
 # ===== HOT TUB DISPLAY INPUTS =====
 sensor:
   - platform: inputs
@@ -134,30 +124,6 @@ sensor:
         - lambda: |-
             if (id(display_is_fahrenheit)) return (x - 32.0f) * 5.0f / 9.0f;
             return x;
-
-  # Placeholder calibration — needs real two-point buffer-solution readings
-  # for the actual probe once it's on hand. Do not trust these values.
-  - platform: ads1115
-    ads1115_id: chem_adc
-    multiplexer: 'A0_GND'
-    gain: 6.144
-    name: "Spa pH"
-    unit_of_measurement: "pH"
-    accuracy_decimals: 2
-    update_interval: 10s
-    filters:
-      - calibrate_linear:
-          - 0.0 -> 0.0
-          - 3.0 -> 14.0
-
-  - platform: ads1115
-    ads1115_id: chem_adc
-    multiplexer: 'A1_GND'
-    gain: 6.144
-    name: "Spa ORP"
-    unit_of_measurement: "mV"
-    accuracy_decimals: 0
-    update_interval: 10s
 
 binary_sensor:
   - platform: inputs
