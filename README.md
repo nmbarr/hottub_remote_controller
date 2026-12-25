@@ -116,7 +116,7 @@ Target wiring for the topside tap. The panel harness is an 8-pin RJ45.
 | 1 | +5V | `5V` | fuse F1, Schottky D1 |
 | 4 | GND | `GND` | — |
 | 6 | Clock | GPIO35 | divider, 220Ω series |
-| 5 | Display data | GPIO34 | divider |
+| 5 | Display data | GPIO34 | divider, 220Ω series |
 | 7 | Warm | GPIO25 | optocoupler |
 | 3 | Cool | GPIO26 | optocoupler |
 | 2 | Light | GPIO27 | optocoupler |
@@ -166,8 +166,8 @@ nothing is published. Tag a revision when it is ready to order; after that
 it is frozen, and any board change gets a new revision letter. Firmware
 lists the board revisions it fits in `board_revs` in `esp32-spa.yaml`,
 which goes into its release notes. A tag that already has a release is
-refused, so published files are never swapped. `v0.1` is the last release
-that covered both.
+refused, so published files are never swapped. The old `v0.1` tag is
+from before the split and covers both; it has no release.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
 ESPHome fresh each run (its ESP-IDF download is cached across runs) and

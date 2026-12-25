@@ -66,6 +66,10 @@ cp secrets.yaml.example secrets.yaml   # fill in real values
 esphome compile esp32-spa.yaml
 ```
 
+A build reports itself to Home Assistant as version 0.1 unless you say
+otherwise. To build a released version, check out its tag and pass the
+number: `esphome -s version 0.3 run esp32-spa.yaml`.
+
 ## Home Assistant setup
 
 Home Assistant is separate from this build step. This project's runs in
@@ -74,13 +78,26 @@ Docker on a home server, but any install that can reach the ESP32 works:
 1. Install Home Assistant — [HA Container](https://www.home-assistant.io/installation/linux#docker-compose)
    suits a machine that already runs other services; HA OS is the
    alternative if you'd rather give it the whole disk.
-2. First flash is over USB (`esphome run esp32-spa.yaml`); after that, HA's
-   **ESPHome** integration (Settings → Devices & Services → Add Integration
-   → ESPHome) discovers the device on the network via `api:` and handles
-   OTA updates from then on — no need to keep running `esphome` by hand.
-3. `secrets.yaml`'s `api_key` is the noise-encryption PSK HA and the device
-   share; HA will ask for it (or auto-fill it if it discovered the key from
-   the device) when you add the integration.
+2. Flash the ESP32 over USB, disconnected from the tub:
+   `esphome run esp32-spa.yaml`.
+3. Put it on your Wi-Fi. The network isn't in `secrets.yaml`: when the ESP32
+   can't join one it knows, it starts its own, **Esp32-Spa Fallback Hotspot**.
+   Join that from a phone with the `ap_password` from `secrets.yaml`, and
+   pick your Wi-Fi on the page that opens (or go to `http://192.168.4.1`).
+   It remembers the network through later flashes.
+4. In HA, go to **Settings → Devices & services**. Add the discovered
+   **esp32-spa**, or choose **Add integration → ESPHome** and enter its IP
+   address. The encryption key it asks for is `api_key` from `secrets.yaml`.
+5. **Check the entity IDs.** If you give the device an area, HA may put the
+   area in front of them: `button.esp32_spa_spa_warm` becomes
+   `button.back_porch_esp32_spa_spa_warm`. Either is fine, but the card and
+   the iPhone widget must be told which (see below).
+6. On the device's page, set **Spa Display Unit** to match the tub's panel.
+   It starts on °C, which makes a Fahrenheit tub's temperatures wrong.
+
+Later firmware updates can go over Wi-Fi, but not from HA: its ESPHome
+integration doesn't build firmware. Run
+`esphome run esp32-spa.yaml --device <the ESP32's IP address>`.
 
 ### Frontend
 
@@ -97,10 +114,13 @@ preview one, set `season: autumn` or `time_of_day: dusk`.
 
    ```yaml
    type: 'custom:spa-control-card'
-   device_name: 'esp32-spa'   # matches esphome: name: in esp32-spa.yaml
+   device_name: 'esp32-spa'   # see below if your entity IDs start differently
    title: 'Hot Tub Control'
    # compact: true   # about 175px tall: just the scene and the four buttons
    ```
+
+`device_name` is what your entity IDs have before `_spa_warm`. If yours is
+`button.back_porch_esp32_spa_spa_warm`, use `back_porch_esp32_spa`.
 
 With `compact: true` and the [browser_mod](https://github.com/thomasloven/hass-browser_mod)
 integration installed, tapping the scene opens a large version of the card in a
@@ -127,7 +147,8 @@ nothing in it moves, and it has no buttons: use the Home Assistant app's own
 widgets for those.
 
 1. Set `HA_URL` and `OPEN` at the top of the script, then paste it into a new
-   script in Scriptable.
+   script in Scriptable. If your entity IDs have an area in front, change
+   `DEVICE` too, such as to `back_porch_esp32_spa_spa`.
 2. In HA, create a long-lived access token (your name → **Security**). It
    gives full access to your account, so don't put it in the script.
 3. Run the script in Scriptable and paste the token when asked. It's kept in

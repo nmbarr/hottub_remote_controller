@@ -6,13 +6,18 @@ No temperature in Home Assistant. With the tub running, the log repeats this
 roughly every 19 ms and never shows `Frame received`:
 
 ```
-[W][esp32-spa:343]: Dropped 3 partial/incomplete frames (gaps before 21 bits)
+[W][esp32-spa:286]: Dropped 3 partial/incomplete frames (gaps before 21 bits)
 ```
 
 The ISR counts rising edges on GPIO35 as clock bits. A gap longer than
 `FRAME_GAP_MS` (5 ms) ends a frame, and a frame needs at least 21 bits.
 Every burst it sees is shorter than that. The symptom is the same whichever of
 RJ45 pins 5/6 is on GPIO35, so swapping them didn't fix it.
+
+With nothing connected to GPIO34/35, the log looks similar but isn't the same:
+the open inputs pick up noise, about 59 lines a second (every 17 ms), nearly
+all `Dropped 1`. It can also show `Frame fails p1 checksum`. If you see that
+pattern on the tub, check the clock and data wiring first.
 
 Goal: find out what's actually on pins 5 and 6.
 
