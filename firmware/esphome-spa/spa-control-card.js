@@ -17,6 +17,7 @@ title: 'Hot tub'          # optional
 high_setting: 103         # optional, adds a Set High button
 low_setting: 98           # optional, adds a Set Low button
 show_mode_buttons: true   # optional
+compact: true             # optional, a short card with just the scene and four buttons
 
 Notes:
 - The scene shows the tub's state: flames while heating, bubbles with the jets
@@ -55,7 +56,7 @@ const SPA_DUCK = [
   '..kkkkkkk...',
 ];
 
-// Draws one frame. state: { heater, jets, light } booleans.
+// Draws one frame. state: { heater, jets, light, moon } booleans.
 function drawSpaScene(canvas, state, f) {
   const c = canvas.getContext('2d');
   if (!c) return;
@@ -69,7 +70,7 @@ function drawSpaScene(canvas, state, f) {
   };
 
   p.sky.forEach((color, i) => rect(color, 0, i * H / 4, W, H / 4 + 1));
-  [[4, 8], [2, 12], [0, 16], [0, 16], [0, 16], [0, 16], [2, 12], [4, 8]]
+  if (state.moon) [[4, 8], [2, 12], [0, 16], [0, 16], [0, 16], [0, 16], [2, 12], [4, 8]]
     .forEach(([x, w], i) => rect(p.moon, W - 34 + x, 8 + i * 2, w, 2));
   for (let x = 0; x < W; x++) {
     const h = Math.round(16 + 9 * Math.sin(x / 15) + 5 * Math.sin(x / 6));
@@ -127,6 +128,7 @@ class SpaControlCard extends HTMLElement {
     const titleEl = this.querySelector('#card_title');
     titleEl.textContent = this.config.title || '';
     titleEl.hidden = !this.config.title;
+    this.querySelector('.spa8').classList.toggle('compact', !!this.config.compact);
     this.querySelector('.set-label').textContent = this.config.set_label || 'Set';
 
     // Device name (required); if missing, show inline message rather than throwing so UI remains stable
@@ -200,6 +202,22 @@ class SpaControlCard extends HTMLElement {
             .spa8 .hud #mode-label { font-size:8px; }
             .spa8 .main .row { grid-auto-flow:row; grid-template-columns:1fr 1fr; }
           }
+          /* Compact: scene with the temperatures over it on the left, buttons on the right */
+          .spa8.compact { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); position:relative; }
+          .spa8.compact #card_title, .spa8.compact #set-strip, .spa8.compact #mode-strip, .spa8.compact .hud > div:last-child { display:none; }
+          .spa8.compact .hud { position:absolute; top:0; left:0; width:56.5%; box-sizing:border-box; display:flex; justify-content:space-between; padding:11px 10px 0 14px; pointer-events:none; }
+          .spa8.compact .hud > div { font-size:9px; }
+          .spa8.compact .hud b { font-size:13px; line-height:20px; }
+          .spa8.compact canvas { grid-area:1/1; height:100%; object-fit:cover; object-position:bottom; }
+          .spa8.compact .keys { grid-area:1/2; padding:8px; }
+          .spa8.compact .main, .spa8.compact .main .row { height:100%; }
+          .spa8.compact .main .row { grid-auto-flow:row; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:minmax(52px,1fr); }
+          .spa8.compact .main button { font-size:10px; min-height:52px; }
+          .spa8.compact .msg { grid-area:2/1/3/3; min-height:0; padding:9px 14px 10px; border-top-width:4px; font-size:9px; }
+          @container spa8 (max-width: 420px) {
+            .spa8.compact .hud b { font-size:11px; }
+            .spa8.compact .main button { font-size:8px; }
+          }
         </style>
         <div class="spa8">
           <div id="card_title" hidden></div>
@@ -252,7 +270,7 @@ class SpaControlCard extends HTMLElement {
     setupBtn('#sleep_btn', this._onSleep);
 
     this._frame = 0;
-    this._scene = { heater: false, jets: false, light: false };
+    this._scene = { heater: false, jets: false, light: false, moon: true };
     this._draw();
   }
 
@@ -330,7 +348,7 @@ class SpaControlCard extends HTMLElement {
     this.querySelectorAll('.main button').forEach(b => { b.disabled = offline; });
     this.querySelector('.spa8').classList.toggle('busy', !!this._working);
 
-    this._scene = { heater: !!now.heater, jets: !!now.jets, light: !!now.light };
+    this._scene = { heater: !!now.heater, jets: !!now.jets, light: !!now.light, moon: !this.config.compact };
     const word = v => (v === null ? 'unknown' : v ? 'on' : 'off');
     this.querySelector('canvas').setAttribute('aria-label',
       `Hot tub. Heater ${word(now.heater)}, jets ${word(now.jets)}, light ${word(now.light)}.`);
@@ -353,7 +371,7 @@ class SpaControlCard extends HTMLElement {
     let text = this._message;
     if (!button) text = `Can't find ${this.config.temp_up_entity}. Check the device name.`;
     else if (offline) text = 'The spa controller is offline.';
-    else if (!text) text = water === '--' ? 'No temperature yet. The top buttons still work.' : 'The duck approves.';
+    else if (!text) text = water === '--' ? (this.config.compact ? 'No temperature yet. Buttons still work.' : 'No temperature yet. The top buttons still work.') : 'The duck approves.';
     this._setText(text);
   }
 
@@ -490,7 +508,7 @@ class SpaControlCard extends HTMLElement {
   async _onSleep()    { await this._setToMode('sleep', 'Sleep'); }
 
   getCardSize() {
-    return 9;
+    return this.config && this.config.compact ? 4 : 9;
   }
 
   /* Lovelace editor integration: provide a simple schema-based editor using <ha-form>
@@ -525,6 +543,8 @@ class SpaControlCard extends HTMLElement {
           if (low && document.activeElement !== low && low.value !== lowVal) low.value = lowVal;
           const modeToggle = this.querySelector('#show_mode_buttons');
           if (modeToggle) modeToggle.checked = this._config.show_mode_buttons !== false;
+          const compact = this.querySelector('#compact');
+          if (compact) compact.checked = !!this._config.compact;
         }
         render() {
           this.innerHTML = '';
@@ -589,17 +609,28 @@ class SpaControlCard extends HTMLElement {
           container.appendChild(lowField.wrapper);
           container.appendChild(modeToggleWrapper);
 
+          // Toggle: compact layout
+          const compactWrapper = modeToggleWrapper.cloneNode(true);
+          const compactInput = compactWrapper.querySelector('input');
+          compactInput.id = 'compact';
+          const compactLabel = compactWrapper.querySelector('label');
+          compactLabel.htmlFor = 'compact';
+          compactLabel.textContent = 'Compact (scene and four buttons only)';
+          container.appendChild(compactWrapper);
+
           // populate values
           devField.input.value = this._config.device_name || '';
           titleField.input.value = this._config.title || '';
           highField.input.value = typeof this._config.high_setting !== 'undefined' ? this._config.high_setting : '';
           lowField.input.value = typeof this._config.low_setting !== 'undefined' ? this._config.low_setting : '';
           modeToggleInput.checked = this._config.show_mode_buttons !== false;
+          compactInput.checked = !!this._config.compact;
 
           // dispatch change events (debounced)
           let timeout = null;
           const dispatch = () => {
-            const cfg = {
+            // start from the current config so options without a field here survive
+            const cfg = Object.assign({}, this._config, {
               type: 'custom:spa-control-card',
               device_name: devField.input.value.trim(),
               // preserve spaces the user types in the title field; only convert empty -> undefined
@@ -607,7 +638,8 @@ class SpaControlCard extends HTMLElement {
               high_setting: highField.input.value !== '' ? Number(highField.input.value) : undefined,
               low_setting: lowField.input.value !== '' ? Number(lowField.input.value) : undefined,
               show_mode_buttons: modeToggleInput.checked,
-            };
+              compact: compactInput.checked || undefined,
+            });
             this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: cfg } }));
           };
           const schedule = () => {
@@ -619,6 +651,7 @@ class SpaControlCard extends HTMLElement {
             i.addEventListener('input', schedule);
           });
           modeToggleInput.addEventListener('change', dispatch);
+          compactInput.addEventListener('change', dispatch);
 
           this.appendChild(container);
         }

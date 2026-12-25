@@ -95,6 +95,7 @@ flames while heating, bubbles with the jets on, pink water with the light on.
    type: 'custom:spa-control-card'
    device_name: 'esp32-spa'   # matches esphome: name: in esp32-spa.yaml
    title: 'Hot Tub Control'
+   # compact: true   # about 170px tall: just the scene and the four buttons
    ```
 
 If the card doesn't show up, hard-refresh the dashboard
