@@ -107,7 +107,8 @@ integration installed, tapping the scene opens a large version of the card in a
 pop-up, with every button and a graph of the last 24 hours.
 
 `low_setting: 102` and `high_setting: 104` add "Set to 102°" and "Set to 104°"
-buttons, in your display's unit. They press Warmer or Cooler until the tub's
+buttons, and `away_setting: 90` an "Away 90°" one, in the unit your Home
+Assistant shows. They press Warmer or Cooler until the tub's
 display matches, so they're off while there is no reading.
 
 If the tub's display shows an error code, the card's message line says so.

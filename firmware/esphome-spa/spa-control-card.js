@@ -17,6 +17,7 @@ device_name: 'esp32-spa'
 title: 'Hot tub'          # optional
 high_setting: 104         # optional, adds a preset button (not on the compact card)
 low_setting: 102          # optional, adds a second one
+away_setting: 90          # optional, adds an Away button for when nobody's home
 show_mode_buttons: true   # optional
 compact: true             # optional, just the scene and the four buttons
                           # (with browser_mod, tapping the scene opens a full view)
@@ -275,10 +276,10 @@ class SpaControlCard extends HTMLElement {
     };
     for (const key in defaults) if (!this.config[key]) this.config[key] = defaults[key];
 
-    [['#set_high_btn', this.config.high_setting, 'Set High'], ['#set_low_btn', this.config.low_setting, 'Set Low']].forEach(([id, value, name]) => {
+    [['#set_high_btn', this.config.high_setting, 'Set High'], ['#set_low_btn', this.config.low_setting, 'Set Low'], ['#set_away_btn', this.config.away_setting, 'Away']].forEach(([id, value, name]) => {
       const b = this.querySelector(id);
       b.hidden = typeof value === 'undefined';
-      b.textContent = Number.isFinite(Number(value)) ? `Set to ${Number(value)}°` : name;
+      b.textContent = !Number.isFinite(Number(value)) ? name : `${name === 'Away' ? 'Away' : 'Set to'} ${Number(value)}°`;
     });
     this.querySelector('.graph').hidden = !this.config.large;
     this._history = null;
@@ -335,7 +336,7 @@ class SpaControlCard extends HTMLElement {
             .spa-sky.large .set-row, .spa-sky.large .msg { font-size:22px; }
             .spa-sky.large .keys { display:flex; flex-wrap:wrap; gap:12px; padding:14px; }
             .spa-sky.large .main { flex:1 0 100%; }
-            .spa-sky.large #set-strip { flex:2; }
+            .spa-sky.large #set-strip { flex:3; }
             .spa-sky.large #mode-strip { flex:3; }
             .spa-sky.large .graph { padding:4px 18px 14px; }
             .spa-sky.large .graph .plot { height:150px; }
@@ -371,6 +372,7 @@ class SpaControlCard extends HTMLElement {
               <button id="pump_btn">${spaIcon('jets')}Jets</button>
             </div>
             <div class="row" id="set-strip">
+              <button id="set_away_btn" hidden>Away</button>
               <button id="set_low_btn" hidden>Set Low</button>
               <button id="set_high_btn" hidden>Set High</button>
             </div>
@@ -410,6 +412,7 @@ class SpaControlCard extends HTMLElement {
     setupBtn('#temp_down_btn', this._onTempDown);
     setupBtn('#set_high_btn', this._onSetHigh);
     setupBtn('#set_low_btn', this._onSetLow);
+    setupBtn('#set_away_btn', this._onSetAway);
     setupBtn('#pump_btn', this._onPump);
     setupBtn('#lights_btn', this._onLights);
     setupBtn('#eco_btn', this._onEco);
@@ -494,7 +497,7 @@ class SpaControlCard extends HTMLElement {
     });
     const noSet = offline || this._getNumericState(raw(this.config.set_entity)) === null;
     const setNow = this._getNumericState(raw(this.config.set_entity));
-    [['#set_high_btn', this.config.high_setting], ['#set_low_btn', this.config.low_setting]].forEach(([id, value]) => {
+    [['#set_high_btn', this.config.high_setting], ['#set_low_btn', this.config.low_setting], ['#set_away_btn', this.config.away_setting]].forEach(([id, value]) => {
       const b = this.querySelector(id);
       b.disabled = noSet;
       b.setAttribute('aria-pressed', String(setNow !== null && Math.round(setNow) === Number(value)));
@@ -741,6 +744,7 @@ class SpaControlCard extends HTMLElement {
 
   async _onSetHigh()  { await this._setToTarget(this.config.high_setting, 'Set High'); }
   async _onSetLow()   { await this._setToTarget(this.config.low_setting, 'Set Low'); }
+  async _onSetAway()  { await this._setToTarget(this.config.away_setting, 'Away'); }
   async _onTempUp()   { await this._pressOnce('Warmer', this.config.temp_up_entity); }
   async _onTempDown() { await this._pressOnce('Cooler', this.config.temp_down_entity); }
   async _onPump()     { await this._pressOnce('Jets', this.config.pump_button_entity); }
@@ -793,6 +797,7 @@ class SpaControlCard extends HTMLElement {
        - title (optional)
        - high_setting (optional)
        - low_setting (optional)
+       - away_setting (optional)
   */
   static async getConfigElement() {
     if (!customElements.get('spa-control-card-editor')) {
@@ -817,6 +822,9 @@ class SpaControlCard extends HTMLElement {
           const low = this.querySelector('#low_setting');
           const lowVal = typeof this._config.low_setting !== 'undefined' ? String(this._config.low_setting) : '';
           if (low && document.activeElement !== low && low.value !== lowVal) low.value = lowVal;
+          const away = this.querySelector('#away_setting');
+          const awayVal = typeof this._config.away_setting !== 'undefined' ? String(this._config.away_setting) : '';
+          if (away && document.activeElement !== away && away.value !== awayVal) away.value = awayVal;
           const modeToggle = this.querySelector('#show_mode_buttons');
           if (modeToggle) modeToggle.checked = this._config.show_mode_buttons !== false;
           const compact = this.querySelector('#compact');
@@ -858,6 +866,7 @@ class SpaControlCard extends HTMLElement {
           const titleField = makeField('Title (optional)', 'title', 'text', false);
           const highField = makeField('High setting (optional)', 'high_setting', 'number', false);
           const lowField = makeField('Low setting (optional)', 'low_setting', 'number', false);
+          const awayField = makeField('Away setting (optional)', 'away_setting', 'number', false);
 
           // Toggle: show/hide mode buttons
           const modeToggleWrapper = document.createElement('div');
@@ -883,6 +892,7 @@ class SpaControlCard extends HTMLElement {
           container.appendChild(titleField.wrapper);
           container.appendChild(highField.wrapper);
           container.appendChild(lowField.wrapper);
+          container.appendChild(awayField.wrapper);
           container.appendChild(modeToggleWrapper);
 
           // Toggle: compact layout
@@ -899,6 +909,7 @@ class SpaControlCard extends HTMLElement {
           titleField.input.value = this._config.title || '';
           highField.input.value = typeof this._config.high_setting !== 'undefined' ? this._config.high_setting : '';
           lowField.input.value = typeof this._config.low_setting !== 'undefined' ? this._config.low_setting : '';
+          awayField.input.value = typeof this._config.away_setting !== 'undefined' ? this._config.away_setting : '';
           modeToggleInput.checked = this._config.show_mode_buttons !== false;
           compactInput.checked = !!this._config.compact;
 
@@ -913,6 +924,7 @@ class SpaControlCard extends HTMLElement {
               title: titleField.input.value !== '' ? titleField.input.value : undefined,
               high_setting: highField.input.value !== '' ? Number(highField.input.value) : undefined,
               low_setting: lowField.input.value !== '' ? Number(lowField.input.value) : undefined,
+              away_setting: awayField.input.value !== '' ? Number(awayField.input.value) : undefined,
               show_mode_buttons: modeToggleInput.checked,
               compact: compactInput.checked || undefined,
             });
@@ -923,7 +935,7 @@ class SpaControlCard extends HTMLElement {
             timeout = setTimeout(dispatch, 250);
           };
 
-          [devField.input, titleField.input, highField.input, lowField.input].forEach(i => {
+          [devField.input, titleField.input, highField.input, lowField.input, awayField.input].forEach(i => {
             i.addEventListener('input', schedule);
           });
           modeToggleInput.addEventListener('change', dispatch);
