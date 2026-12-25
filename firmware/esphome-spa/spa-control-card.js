@@ -213,7 +213,7 @@ class SpaControlCard extends HTMLElement {
           .spa8.compact .main, .spa8.compact .main .row { height:100%; }
           .spa8.compact .main .row { grid-auto-flow:row; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:minmax(52px,1fr); }
           .spa8.compact .main button { font-size:10px; min-height:52px; }
-          .spa8.compact .msg { grid-area:2/1/3/3; min-height:0; padding:9px 14px 10px; border-top-width:4px; font-size:9px; }
+          .spa8.compact .msg { grid-area:2/1/3/3; min-height:0; padding:9px 14px 10px; border-top:0; font-size:9px; }
           @container spa8 (max-width: 420px) {
             .spa8.compact .hud b { font-size:11px; }
             .spa8.compact .main button { font-size:8px; }
