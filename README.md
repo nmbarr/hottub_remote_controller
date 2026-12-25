@@ -52,10 +52,10 @@ changed in the schematic, never in the CSV.
   read-only half comes first: it needs no optocouplers and touches nothing
   the pack can act on, so it proves the interface before anything can press
   a button.
-- **V1.5 — + water chemistry sensors.** Same V1 hardware and tap, with
-  off-the-shelf DFRobot pH and ORP probes (each with its own analog
-  conditioning board) wired into the DevKitC's analog inputs via
-  Gravity/JST connectors.
+- **V1.5 — + water chemistry sensors.** Same tap and DevKitC, on a new board
+  revision that adds a sensor header (rev A has none), with off-the-shelf
+  DFRobot pH and ORP probes, each with its own analog conditioning board.
+  The sensor support goes into the firmware along with that board.
 - **V2 — custom PCB.** Replaces the DevKitC with a purpose-built board: an
   ESP32-WROOM-32UE as the processor, a dedicated buck-converter power
   supply, and the dividers and optocouplers onboard. Since the board is a
