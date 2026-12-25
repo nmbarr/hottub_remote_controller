@@ -544,6 +544,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "+5V_TUB"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/+5V_ESP"
       },
       {

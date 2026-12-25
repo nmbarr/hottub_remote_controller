@@ -10,11 +10,14 @@ the tub's built-in panel.
 
 Early hardware design phase. Nothing is connected to the tub yet.
 
-The board is a passive tap on the topside harness, not an interposer: it
-hangs off the harness in parallel rather than sitting between panel and
-pack. Two divided inputs read the display clock and data; four
-optocouplers bridge the button contacts without loading or backfeeding the
-panel, which stays wired in parallel and keeps working regardless.
+The board sits inline on the topside harness: the tub plugs into J1, the
+panel into J2, and all eight lines pass straight through. The tap itself is
+passive. Two divided inputs read the display clock and data; four
+optocouplers bridge the button contacts in parallel with the panel's own,
+so the panel keeps working with the ESP32 off or unplugged from its
+sockets. Removing the board itself disconnects the panel until the harness
+is plugged back together. The optocouplers share the tub's 5V and ground,
+so they don't isolate the ESP32 (or a PC on its USB port) from the tub.
 
 `firmware/esphome-spa` is a vendored, adapted fork of
 [kgstorm/Balboa-GS100-with-VL260-topside](https://github.com/kgstorm/Balboa-GS100-with-VL260-topside)
@@ -103,7 +106,7 @@ Target wiring for the topside tap. The panel harness is an 8-pin RJ45.
 
 | RJ45 pin | Signal | ESP32 | Via |
 | ---: | --- | --- | --- |
-| 1 | +5V | `VIN` | — |
+| 1 | +5V | `5V` | fuse F1, Schottky D1 |
 | 4 | GND | `GND` | — |
 | 6 | Clock | GPIO35 | divider, 220Ω series |
 | 5 | Display data | GPIO34 | divider |
@@ -112,12 +115,16 @@ Target wiring for the topside tap. The panel harness is an 8-pin RJ45.
 | 2 | Light | GPIO27 | optocoupler |
 | 8 | Jets/blower | GPIO32 | optocoupler |
 
-Clock and data go on GPIO34/35 because those are input-only. They have no internal pull-ups, so they are pulled up externally.
+Clock and data go on GPIO34/35 because those are input-only. They have no internal pull resistors; each divider's 10k leg pulls its line down.
 
 The signals are 5V. Divide them: 6.8k/10k lands at ~2.98V, with headroom
 under the ESP32's 3.6V absolute maximum even if the pack's rail sits high.
 Buttons go through a PC817B each, 220Ω on the LED, collector to +5V and
-emitter to the button line.
+emitter to the button line. A 10k pulldown on each button GPIO keeps the
+LED off while the pins float during reset.
+
+J3 is a debug header: pins 1-8 mirror the RJ45 pins, 9 and 10 are the
+divided clock and data at the ESP32.
 
 If you're developing in WSL2, the board is attached to Windows and its
 serial port has to be forwarded in before `esphome` can see it — see
