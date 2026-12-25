@@ -19,6 +19,8 @@ high_setting: 103         # optional, adds a Set High button
 low_setting: 98           # optional, adds a Set Low button
 show_mode_buttons: true   # optional
 compact: true             # optional, just the scene and the four buttons
+                          # (with browser_mod, tapping the scene opens a full view)
+large: true               # optional, a taller scene and bigger text and buttons
 season: 'winter'          # optional, fixes the season (spring, summer, autumn, winter)
 time_of_day: 'night'      # optional, fixes the sky (dawn, day, dusk, night)
 
@@ -119,8 +121,8 @@ function drawSpaScene(canvas, state, f) {
 
   // Sky
   w.sky.forEach((color, i) => rect(color, 0, i * H / 4, W, H / 4 + 1));
-  if (night) for (let i = 0; i < 40; i++) if ((i * 5 + f) % 23 > 2) rect(i % 4 ? '#c9d2ff' : '#ffffff', (i * 47 + 11) % W, (i * 29 + 3) % 48);
-  const [ox, oy, orb] = { dawn: [cx - 46, 30, '#ffe9a0'], day: [skyX, 6, '#fff07a'], dusk: [cx - 46, 34, '#ffd25c'], night: [skyX, 6, '#fff3d0'] }[state.time];
+  if (night) for (let i = 0; i < H / 2.1; i++) if ((i * 5 + f) % 23 > 2) rect(i % 4 ? '#c9d2ff' : '#ffffff', (i * 47 + 11) % W, (i * 29 + 3) % (H - 36));
+  const [ox, oy, orb] = { dawn: [cx - 46, H - 54, '#ffe9a0'], day: [skyX, 6, '#fff07a'], dusk: [cx - 46, H - 50, '#ffd25c'], night: [skyX, 6, '#fff3d0'] }[state.time];
   [[4, 6], [2, 10], [1, 12], [0, 14], [0, 14], [0, 14], [1, 12], [2, 10], [4, 6]].forEach(([x, n], i) => rect(orb, ox - 7 + x, oy + i * 1.6, n, 2));
   if (night) { rect('#d9cfae', ox - 3, oy + 4, 3, 2); rect('#d9cfae', ox + 2, oy + 9, 2, 2); }
   if (state.time === 'day') [[16, 27, 20], [118, 23, 26], [230, 12, 22]].forEach(([x, y, n]) => {
@@ -216,12 +218,15 @@ class SpaControlCard extends HTMLElement {
   setConfig(config) {
     // Copy the config into a mutable object — Home Assistant may pass an immutable/frozen object
     this.config = Object.assign({}, config || {});
+    this._given = config || {};
     if (!this._container) this._render();
 
     const titleEl = this.querySelector('#card_title');
     titleEl.textContent = this.config.title || '';
     titleEl.hidden = !this.config.title;
     this.querySelector('.spa-sky').classList.toggle('compact', !!this.config.compact);
+    this.querySelector('.spa-sky').classList.toggle('large', !!this.config.large);
+    this.querySelector('canvas').height = this.config.large ? 112 : 84;
     this.querySelector('.set-label').textContent = this.config.set_label || 'Set to';
 
     // Device name (required); if missing, show inline message rather than throwing so UI remains stable
@@ -283,6 +288,19 @@ class SpaControlCard extends HTMLElement {
           .spa-sky button:disabled { opacity:.45; cursor:not-allowed; }
           .spa-sky button:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
           .spa-sky.busy .keys { opacity:.6; }
+          .spa-sky .scene .open { position:absolute; inset:0; z-index:1; border-radius:0; background:none; }
+          .spa-sky .scene .open:focus-visible { outline-offset:-3px; border-radius:20px 20px 0 0; }
+          .spa-sky .scene .open:active { background:rgba(255,255,255,.08); }
+          .spa-sky.large .scene { aspect-ratio:2.6; max-height:48vh; }
+          @container spa-sky (min-width: 560px) {
+            .spa-sky.large .text { padding:24px 54% 20px 28px; }
+            .spa-sky.large .meas { font-size:68px; }
+            .spa-sky.large .set-row, .spa-sky.large .msg { font-size:22px; }
+            .spa-sky.large .keys { gap:12px; padding:14px; }
+            .spa-sky.large .row { gap:12px; }
+            .spa-sky.large button:not(.open) { min-height:68px; gap:9px; font-size:19px; }
+            .spa-sky.large button svg { width:26px; height:26px; }
+          }
           .spa-sky.compact #card_title, .spa-sky.compact #set-strip, .spa-sky.compact #mode-strip { display:none; }
           @container spa-sky (max-width: 375px) {
             .spa-sky .text { padding:10px 52% 10px 13px; }
@@ -295,6 +313,7 @@ class SpaControlCard extends HTMLElement {
         <div class="spa-sky">
           <div class="scene">
             <canvas width="292" height="84" role="img"></canvas>
+            <button class="open" aria-label="Open the full hot tub view" hidden></button>
             <div class="text">
               <div id="card_title" hidden></div>
               <div class="meas">--</div>
@@ -333,6 +352,7 @@ class SpaControlCard extends HTMLElement {
         handler.call(this);
       });
     };
+    this.querySelector('.open').addEventListener('click', () => this._openFull());
     setupBtn('#temp_up_btn', this._onTempUp);
     setupBtn('#temp_down_btn', this._onTempDown);
     setupBtn('#set_high_btn', this._onSetHigh);
@@ -404,6 +424,7 @@ class SpaControlCard extends HTMLElement {
     const water = temp(this.config.measured_entity);
     const modeName = { eco: 'Economy', standard: 'Standard', sleep: 'Sleep' }[mode] || '--';
 
+    this.querySelector('.open').hidden = !this.config.compact || !window.browser_mod;
     this.querySelector('.meas').textContent = water;
     this.querySelector('.set').textContent = now.set;
     this.querySelector('.set-row').hidden = now.set === '--';
@@ -463,6 +484,19 @@ class SpaControlCard extends HTMLElement {
     this._setText(text);
   }
 
+  // The same card, large and with every button, in a browser_mod pop-up
+  _openFull() {
+    const { view_layout, grid_options, layout_options, visibility, title, ...given } = this._given;
+    this.dispatchEvent(new CustomEvent('ll-custom', { bubbles: true, composed: true, detail: {
+      action: 'fire-dom-event',
+      browser_mod: { service: 'browser_mod.popup', data: {
+        title: title || 'Hot tub',
+        size: 'wide',
+        content: { ...given, type: 'custom:spa-control-card', compact: false, large: true },
+      } },
+    } }));
+  }
+
   _setText(text) {
     // Only touch the live region when it changes, so screen readers don't repeat it
     const el = this.querySelector('#config_msg');
@@ -499,6 +533,8 @@ class SpaControlCard extends HTMLElement {
   }
 
   _pressEntity(entityId) {
+    // Once the card is off the page its readings stop, so a long job must stop too
+    if (this._working && !this.isConnected) throw new Error('card closed');
     return this._hass.callService('button', 'press', { entity_id: entityId });
   }
 

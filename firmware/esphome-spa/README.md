@@ -102,6 +102,10 @@ preview one, set `season: autumn` or `time_of_day: dusk`.
    # compact: true   # about 175px tall: just the scene and the four buttons
    ```
 
+With `compact: true` and the [browser_mod](https://github.com/thomasloven/hass-browser_mod)
+integration installed, tapping the scene opens a large version of the card with
+every button in a pop-up.
+
 If the card doesn't show up, hard-refresh the dashboard
 (Ctrl/Cmd+Shift+R) — HA aggressively caches Lovelace resources. After
 updating the file, change the resource URL to `/local/spa-control-card.js?v=2`
