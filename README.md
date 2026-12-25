@@ -8,9 +8,13 @@ the tub's built-in panel.
 
 ## Status
 
-Early hardware design phase. Nothing is connected to the tub yet.
+A hand-wired prototype is on the tub. Its buttons work from Home Assistant;
+the display decode doesn't yet, so there is no temperature
+(see [`docs/logic-analyzer-debug.md`](docs/logic-analyzer-debug.md)). The
+rev A board is released but not ordered: the display captures come first,
+since they could change its input circuit.
 
-The board sits inline on the topside harness: the tub plugs into J1, the
+The rev A board sits inline on the topside harness: the tub plugs into J1, the
 panel into J2, and all eight lines pass straight through. The tap itself is
 passive. Two divided inputs read the display clock and data; four
 optocouplers bridge the button contacts in parallel with the panel's own,
@@ -37,7 +41,10 @@ gitignored `fab/` folder: Gerber zip, BOM and placement file. The BOM is
 generated from each symbol's `LCSC` and `MPN` fields, so part numbers are
 changed in the schematic, never in the CSV.
 
-- **ESP32-DevKitC** as the main controller.
+- **ESP32-DevKitC** as the main controller. It isn't in the BOM: the board
+  has sockets for a 38-pin version with its pin rows 25.4mm apart.
+- **Mounting.** Use a nylon screw in the top-right hole, about 8mm from the
+  ESP32's antenna, and keep metal enclosure parts away from that end.
 
 ### Hardware diagram
 
@@ -46,22 +53,21 @@ changed in the schematic, never in the CSV.
 ### Hardware roadmap
 
 - **V1 — ESP32 DevKitC.** An ESP32 DevKitC (using its onboard USB-UART and
-  3.3V regulator) taps the topside harness between the front panel and the
-  Mach-7 control board, through an off-the-shelf RJ45 breakout board and
-  screw terminals — no cutting or splicing of the existing harness. The
-  read-only half comes first: it needs no optocouplers and touches nothing
-  the pack can act on, so it proves the interface before anything can press
-  a button.
+  3.3V regulator) plugs into the Spa Bridge rev A board, which sits between
+  the front panel and the Mach-7 control board on two RJ45 jacks — no cutting
+  or splicing of the existing harness. The dividers and optocouplers are on
+  the board. The prototype taps the same lines through an off-the-shelf
+  RJ45 breakout.
 - **V1.5 — + water chemistry sensors.** Same tap and DevKitC, on a new board
   revision that adds a sensor header (rev A has none), with off-the-shelf
   DFRobot pH and ORP probes, each with its own analog conditioning board.
   The sensor support goes into the firmware along with that board.
 - **V2 — custom PCB.** Replaces the DevKitC with a purpose-built board: an
-  ESP32-WROOM-32UE as the processor, a dedicated buck-converter power
-  supply, and the dividers and optocouplers onboard. Since the board is a
-  parallel tap rather than an interposer, one RJ45 jack on a splitter off
-  the existing harness is enough, and the panel keeps working if the board
-  is unplugged. The purchased DFRobot conditioning boards are replaced by a
+  ESP32-WROOM-32UE as the processor and a dedicated buck-converter power
+  supply, alongside rev A's dividers and optocouplers. It becomes a parallel
+  tap instead of sitting inline, so one RJ45 jack on a splitter off the
+  existing harness is enough, and the panel keeps working if the board is
+  unplugged. The purchased DFRobot conditioning boards are replaced by a
   custom analog front-end that conditions the raw pH and ORP electrodes
   directly for the ESP32's ADC.
 
@@ -69,10 +75,10 @@ changed in the schematic, never in the CSV.
 
 ![IoT architecture](docs/IOT_Architecture.drawio.png)
 
-The runtime topology: the parallel tap on the harness between the topside
-panel and the Mach-7 pack, and the ESP32's Home Assistant API link on the
-Pi. Mosquitto/Node-RED are sketched as planned rather than wired up — the
-v1.5 chemistry sensors don't have a Home Assistant-native path the way the
+The runtime topology: the tap on the harness between the topside panel and
+the Mach-7 pack, and the ESP32's Home Assistant API link on the Pi.
+Mosquitto/Node-RED aren't shown because nothing uses them yet — the
+V1.5 chemistry sensors don't have a Home Assistant-native path the way the
 panel decode does via `firmware/esphome-spa`, so they may end up going
 through MQTT/Node-RED instead once they exist.
 
@@ -80,8 +86,9 @@ through MQTT/Node-RED instead once they exist.
 
 - [`docs/wsl-setup.md`](docs/wsl-setup.md) — building and flashing from
   WSL2: forwarding the DevKitC's USB serial port in with usbipd-win,
-  `dialout` permissions, and activating this machine's `eim`-installed
-  ESP-IDF.
+  `dialout` permissions, and viewing logs.
+- [`docs/logic-analyzer-debug.md`](docs/logic-analyzer-debug.md) — capturing
+  the display clock and data to find out why the decode fails.
 
 ## Repository layout
 

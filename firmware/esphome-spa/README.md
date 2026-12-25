@@ -14,6 +14,13 @@ was verified on a GS100 pack with VL200/VL400-series panels; this tub is a
 Mach 7 (RS-81) with a VL240.
 See [`docs/logic-analyzer-debug.md`](../../docs/logic-analyzer-debug.md).
 
+**Until the decode works, don't use Spa Heating Mode or Spa Filter Cycle in
+Home Assistant.** They press buttons until the display shows the requested
+value, which it never does, so they run through all 8 tries. Set Spa High/Low
+do nothing while the set temperature is unknown, but a wrong reading could
+make them press up to 30 times, so leave those alone too. The four plain
+buttons are fine: one press each.
+
 ## Provenance
 
 - Upstream: <https://github.com/kgstorm/Balboa-GS100-with-VL260-topside>
