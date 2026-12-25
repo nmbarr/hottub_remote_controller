@@ -1,8 +1,8 @@
 # Forked from kgstorm/Balboa-GS100-with-VL260-topside (MIT license, see
 # LICENSE.upstream), pinned to upstream commit 044e87d746f30bd3202a3a62683cf3b95865d6b5.
-# api: is left as upstream's — this project now runs Home Assistant on the
-# Pi and uses their spa-control-card.js Lovelace card, so there's no reason
-# to route through MQTT instead. See README.md.
+# api: is left as upstream's — this project uses Home Assistant and a
+# restyled version of their spa-control-card.js Lovelace card, so there's no
+# reason to route through MQTT instead. See README.md.
 
 substitutions:
   version: "0.1"

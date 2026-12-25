@@ -27,8 +27,8 @@ so they don't isolate the ESP32 (or a PC on its USB port) from the tub.
 [kgstorm/Balboa-GS100-with-VL260-topside](https://github.com/kgstorm/Balboa-GS100-with-VL260-topside)
 (see [`firmware/esphome-spa/README.md`](firmware/esphome-spa/README.md)),
 which implements the display-tap decode this tub's interface needs. It
-talks to Home Assistant (running on the same Pi) rather than MQTT/Node-RED
-directly — see its own README — though Mosquitto/Node-RED may still get
+talks to Home Assistant (in Docker on a home server) rather than
+MQTT/Node-RED — see its own README — though Mosquitto/Node-RED may still get
 used for anything without an HA integration, like the planned pH/ORP
 sensors.
 
@@ -76,7 +76,7 @@ changed in the schematic, never in the CSV.
 ![IoT architecture](docs/IOT_Architecture.drawio.png)
 
 The runtime topology: the tap on the harness between the topside panel and
-the Mach-7 pack, and the ESP32's Home Assistant API link on the Pi.
+the Mach-7 pack, and the ESP32's API link to Home Assistant.
 Mosquitto/Node-RED aren't shown because nothing uses them yet — the
 V1.5 chemistry sensors don't have a Home Assistant-native path the way the
 panel decode does via `firmware/esphome-spa`, so they may end up going
