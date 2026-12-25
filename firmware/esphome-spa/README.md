@@ -48,8 +48,8 @@ base.
   display decode their effect can't be seen. Buttons are now pressed only on
   a command from HA; mode, filter cycle and set temperature stay unknown or
   go stale there until the panel shows them.
-- **Restyled the Lovelace card** as an 8-bit side-scroller, with a message
-  line. It turns off the mode and Set High/Low buttons while there is no
+- **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's
+  own colours, with a message line. It turns off the mode and Set High/Low buttons while there is no
   reading, because they press until the display matches; upstream's mode
   buttons pressed blindly. Config options and entity names are unchanged.
 - **GPIO pins left as upstream's** (CLK=35, DATA=34, WARM=25, COOL=26,
@@ -85,6 +85,8 @@ Home Assistant runs on the Pi, separate from this build step:
 `spa-control-card.js` (based on upstream's) is a custom Lovelace card
 purpose-built for this firmware's entities. The scene shows the tub's state:
 flames while heating, bubbles with the jets on, pink water with the light on.
+Its sky follows HA's `sun.sun` entity and its scenery follows the season. To
+preview one, set `season: autumn` or `time_of_day: dusk`.
 
 1. Copy `spa-control-card.js` into HA's `config/www/` folder.
 2. In the dashboard you want it on: **⋮ menu → Manage resources → Add
@@ -95,7 +97,7 @@ flames while heating, bubbles with the jets on, pink water with the light on.
    type: 'custom:spa-control-card'
    device_name: 'esp32-spa'   # matches esphome: name: in esp32-spa.yaml
    title: 'Hot Tub Control'
-   # compact: true   # about 170px tall: just the scene and the four buttons
+   # compact: true   # about 175px tall: just the scene and the four buttons
    ```
 
 If the card doesn't show up, hard-refresh the dashboard

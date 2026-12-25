@@ -1,5 +1,6 @@
 /*
-Spa Control Card — an 8-bit side-scroller Lovelace card for the esp32-spa firmware.
+Spa Control Card — a Lovelace card for the esp32-spa firmware, with a pixel-art
+scene that follows the season and the time of day.
 
 Based on the card from kgstorm/Balboa-GS100-with-VL260-topside (MIT, see
 LICENSE.upstream), with its look and status handling rewritten.
@@ -17,31 +18,75 @@ title: 'Hot tub'          # optional
 high_setting: 103         # optional, adds a Set High button
 low_setting: 98           # optional, adds a Set Low button
 show_mode_buttons: true   # optional
-compact: true             # optional, a short card with just the scene and four buttons
+compact: true             # optional, just the scene and the four buttons
+season: 'winter'          # optional, fixes the season (spring, summer, autumn, winter)
+time_of_day: 'night'      # optional, fixes the sky (dawn, day, dusk, night)
 
 Notes:
 - The scene shows the tub's state: flames while heating, bubbles with the jets
   on, pink water with the light on.
+- The sky follows Home Assistant's sun.sun entity, so dawn and dusk match your
+  home. Seasons go by month, flipped in the southern hemisphere.
+- Colours and type come from the dashboard theme.
 - Set High, Set Low and the mode buttons press tub buttons until the display
   shows the right value, so they are off while there is no reading to check.
 - Entity IDs are built from device_name. Override any of them with the
   *_entity options assigned in setConfig().
 */
 
-// "Press Start 2P" by CodeMan38, SIL Open Font License 1.1, cut down to the
-// characters used here. Embedded so the card needs no internet access. It is
-// registered on the document because @font-face is ignored in a shadow root.
-const SPA_FONT = 'data:font/woff2;base64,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';
-if (window.FontFace && !window.__spaPixelFont) {
-  window.__spaPixelFont = new FontFace('Spa Pixel', `url(${SPA_FONT})`);
-  window.__spaPixelFont.load().then(f => document.fonts.add(f)).catch(() => {});
-}
-
 const SPA_COLORS = {
-  sky: ['#5b3fd1', '#8a4fd8', '#d765c4', '#ff9f7a'], moon: '#fff3b8', hill: '#6a3aa6', tree: '#33235e', ground: '#58c94b',
   wood: '#c9793a', wood2: '#a65c2a', rim: '#eba75c', hoop: '#5b3a52', water: '#2f8fd6', lit: '#ff6ad5', foam: '#ffffff',
   fire: '#ff5a36', fire2: '#ffe45c', k: '#1c1038', y: '#ffe45c', h: '#e0a92c', o: '#ff7a2f',
 };
+// Land colours in plain daylight
+const SPA_LAND = {
+  spring: { hill: '#7fbf7a', pine: '#2f7a4f', leaf: '#ff9ec7', leaf2: '#ffd0e4', grass: '#6fd65a', blade: '#36a34a', soil: '#6b3d1e', dot: '#ffe45c' },
+  summer: { hill: '#5fa866', pine: '#1f6b45', leaf: '#3fae4e', leaf2: '#7ed957', grass: '#58c94b', blade: '#2f9a45', soil: '#6b3d1e', dot: '#a8703f' },
+  autumn: { hill: '#c08a4e', pine: '#3d6b45', leaf: '#e8662c', leaf2: '#ffb03a', grass: '#b9ab45', blade: '#8a7a2c', soil: '#5c3219', dot: '#e8662c' },
+  winter: { hill: '#b9cdea', pine: '#3a6672', leaf: '', leaf2: '#ffffff', grass: '#ffffff', blade: '#c6d6f5', soil: '#6a4a3c', dot: '#c6d6f5' },
+};
+// Four sky bands from the top, then the tint the light puts on the land and how strongly
+const SPA_SKY = {
+  dawn: { bands: ['#5a78c8', '#a98fd0', '#ffab9a', '#ffd9a0'], tint: '#ff9d86', amount: 0.22 },
+  day: { bands: ['#2b78d0', '#3f93e0', '#63b1ee', '#9ad4f7'], tint: '#ffffff', amount: 0 },
+  dusk: { bands: ['#3d3a9a', '#8a4aa8', '#e8637e', '#ffa95c'], tint: '#5a2a80', amount: 0.38 },
+  night: { bands: ['#0b1240', '#141d59', '#1f2c74', '#2f3f8c'], tint: '#0b1240', amount: 0.62 },
+};
+const spaMix = (a, b, t) => '#' + [1, 3, 5].map(i =>
+  Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const spaWorlds = {};
+function spaWorld(season, time) {
+  const key = season + time;
+  if (!spaWorlds[key]) {
+    const sky = SPA_SKY[time], w = { sky: sky.bands };
+    for (const k in SPA_LAND[season]) {
+      const color = SPA_LAND[season][k];
+      // Snow stays bright in low light
+      const amount = season === 'winter' && k !== 'soil' ? sky.amount * 0.5 : sky.amount;
+      w[k] = color && spaMix(color, sky.tint, amount);
+    }
+    w.trunk = spaMix(w.soil, '#140b34', 0.2);
+    spaWorlds[key] = w;
+  }
+  return spaWorlds[key];
+}
+
+function spaSeason(date, latitude) {
+  const i = Math.floor(((date.getMonth() + 1) % 12) / 3); // Dec-Feb = 0
+  const north = ['winter', 'spring', 'summer', 'autumn'];
+  return north[latitude < 0 ? (i + 2) % 4 : i];
+}
+function spaTimeOfDay(sun, date) {
+  const a = (sun && sun.attributes) || {};
+  if (typeof a.elevation === 'number') {
+    if (a.elevation > 8) return 'day';
+    if (a.elevation < -6) return 'night';
+    return a.rising ? 'dawn' : 'dusk';
+  }
+  const h = date.getHours();
+  return h < 6 || h >= 20 ? 'night' : h < 8 ? 'dawn' : h < 18 ? 'day' : 'dusk';
+}
+
 // k outline, y body, h wing shade, o beak
 const SPA_DUCK = [
   '....kkkkk...',
@@ -56,34 +101,70 @@ const SPA_DUCK = [
   '..kkkkkkk...',
 ];
 
-// Draws one frame. state: { heater, jets, light, moon } booleans.
+// Draws one frame, with the tub on the right so text can sit over the sky.
+// state: { heater, jets, light } booleans, season and time.
 function drawSpaScene(canvas, state, f) {
   const c = canvas.getContext('2d');
   if (!c) return;
-  const p = SPA_COLORS, W = canvas.width, H = canvas.height, cx = W >> 1, cy = H - 41;
-  const rect = (color, x, y, w = 1, h = 1) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  const p = SPA_COLORS, w = spaWorld(state.season, state.time);
+  const W = canvas.width, H = canvas.height, cx = W - 80, cy = H - 41, skyX = W - 150;
+  const night = state.time === 'night', snow = state.season === 'winter';
+  const rect = (color, x, y, rw = 1, rh = 1) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), rw, rh); };
   const ellipse = (rx, ry, color) => {
     for (let y = -ry; y <= ry; y++) {
-      const w = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.5)) ** 2));
-      rect(color, cx - w, cy + y, w * 2);
+      const half = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.5)) ** 2));
+      rect(color, cx - half, cy + y, half * 2);
     }
   };
 
-  p.sky.forEach((color, i) => rect(color, 0, i * H / 4, W, H / 4 + 1));
-  if (state.moon) [[4, 8], [2, 12], [0, 16], [0, 16], [0, 16], [0, 16], [2, 12], [4, 8]]
-    .forEach(([x, w], i) => rect(p.moon, W - 34 + x, 8 + i * 2, w, 2));
+  // Sky
+  w.sky.forEach((color, i) => rect(color, 0, i * H / 4, W, H / 4 + 1));
+  if (night) for (let i = 0; i < 40; i++) if ((i * 5 + f) % 23 > 2) rect(i % 4 ? '#c9d2ff' : '#ffffff', (i * 47 + 11) % W, (i * 29 + 3) % 48);
+  const [ox, oy, orb] = { dawn: [cx - 46, 30, '#ffe9a0'], day: [skyX, 6, '#fff07a'], dusk: [cx - 46, 34, '#ffd25c'], night: [skyX, 6, '#fff3d0'] }[state.time];
+  [[4, 6], [2, 10], [1, 12], [0, 14], [0, 14], [0, 14], [1, 12], [2, 10], [4, 6]].forEach(([x, n], i) => rect(orb, ox - 7 + x, oy + i * 1.6, n, 2));
+  if (night) { rect('#d9cfae', ox - 3, oy + 4, 3, 2); rect('#d9cfae', ox + 2, oy + 9, 2, 2); }
+  if (state.time === 'day') [[16, 27, 20], [118, 23, 26], [230, 12, 22]].forEach(([x, y, n]) => {
+    const at = (x + f / 6) % (W + 30) - 15;
+    rect('#ffffff', at, y, n, 3);
+    rect('#ffffff', at + 4, y - 2, n - 10, 2);
+  });
+
+  // Land
   for (let x = 0; x < W; x++) {
     const h = Math.round(16 + 9 * Math.sin(x / 15) + 5 * Math.sin(x / 6));
-    rect(p.hill, x, H - 8 - h, 1, h);
+    rect(w.hill, x, H - 8 - h, 1, h);
   }
-  [8, 24, 134, 150].forEach((x, i) => {
-    for (let r = 0; r < 26 - i % 2 * 6; r++) {
-      const half = (r % 7 >> 1) + (r >> 3) * 2;
-      rect(p.tree, x - half, H - 34 + i % 2 * 6 + r, half * 2 + 1);
+  [cx - 72, cx + 70].forEach(x => {
+    for (let i = 0; i < 26; i++) {
+      const half = (i % 7 >> 1) + (i >> 3) * 2;
+      rect(snow && i % 7 < 2 ? w.leaf2 : w.pine, x - half, H - 34 + i, half * 2 + 1);
     }
   });
-  rect(p.ground, 0, H - 8, W, 8);
+  [cx - 54, cx + 53].forEach((x, i) => {
+    const y = H - 27 + i * 2;
+    rect(w.trunk, x - 1, y + 6, 2, 14);
+    if (w.leaf) {
+      [[4, 6], [2, 10], [0, 14], [0, 14], [0, 14], [2, 10]].forEach(([o, n], k) => rect(w.leaf, x - 7 + o, y - 4 + k * 2, n, 2));
+      [[-4, -2], [1, 0], [-2, 3], [4, 4], [-6, 4]].forEach(([dx, dy]) => rect(w.leaf2, x + dx, y + dy, 2, 2));
+    } else {
+      for (let k = 0; k < 6; k++) { rect(w.trunk, x - 2 - k, y + 7 - k); rect(w.trunk, x + 1 + k, y + 6 - k); }
+      rect(w.trunk, x - 1, y - 2, 1, 8);
+      rect(w.leaf2, x - 7, y + 1, 3, 1);
+      rect(w.leaf2, x + 4, y, 3, 1);
+    }
+  });
+  rect(w.grass, 0, H - 8, W, 4);
+  rect(w.soil, 0, H - 4, W, 4);
+  for (let x = 0; x < W; x++) {
+    const n = (x * 7 + (x >> 2) * 5) % 11;
+    if (n < 4) rect(w.grass, x, H - 4, 1, 1 + (n & 1));
+    if (snow && Math.sin(x / 9) + Math.sin(x / 4) > 0.4) rect(w.grass, x, H - 9);
+  }
+  if (!snow) for (let x = 3; x < W; x += 9 + x % 5) { rect(w.blade, x, H - 10, 1, 4); rect(w.blade, x + 2, H - 11, 1, 5); rect(w.blade, x + 4, H - 9, 1, 3); }
+  if (state.season === 'spring') for (let x = 6; x < W; x += 15) { rect(w.leaf2, x, H - 11, 3, 1); rect(w.leaf2, x + 1, H - 12, 1, 3); rect(w.dot, x + 1, H - 11); }
+  if (state.season === 'autumn') for (let x = 5; x < W; x += 11) rect(x % 2 ? w.leaf : w.leaf2, x, H - 7 + x % 3, 2, 1);
 
+  // Tub
   if (state.heater) {
     for (let i = -3; i <= 3; i++) {
       const h = 5 + ((f + i * 3 + 30) % 3) * 2, x = cx + i * 9, y = cy + 40;
@@ -93,7 +174,6 @@ function drawSpaScene(canvas, state, f) {
       rect(p.fire2, x - 1, y - (h >> 1), 2, h >> 1);
     }
   }
-
   for (let x = -40; x < 40; x++) {
     const top = cy + Math.round(8 * Math.sqrt(1 - (x / 40) ** 2));
     rect((x + 40 >> 3) % 2 ? p.wood2 : p.wood, cx + x, top, 1, 24);
@@ -104,20 +184,33 @@ function drawSpaScene(canvas, state, f) {
   ellipse(36, 6, state.light ? p.lit : p.water);
   if (state.jets) {
     for (let i = 0; i < 16; i++) {
-      const a = i * 2.4 + f * 0.7, r = 8 + (i * 7 + f * 3) % 25;
-      rect(p.foam, cx + Math.cos(a) * r, cy + Math.sin(a) * r / 6.5, 2, 1);
+      const a = i * 2.4 + f * 0.7, dist = 8 + (i * 7 + f * 3) % 25;
+      rect(p.foam, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist / 6.5, 2, 1);
     }
   }
-
   const duckY = cy - 9 + (f >> 1) % 2;
   SPA_DUCK.forEach((row, y) => [...row].forEach((k, x) => { if (k !== '.') rect(p[k], cx - 6 + x, duckY + y); }));
 
+  // Snow, petals, leaves and fireflies, then steam
+  if (snow) for (let i = 0; i < 44; i++) rect('#ffffff', (i * 37 + Math.sin((f + i * 9) / 5) * 4 + W) % W, (i * 23 + f * (1 + i % 2)) % (H - 8));
+  if (w.leaf && state.season !== 'summer') for (let i = 0; i < 15; i++) rect(i % 2 ? w.leaf : w.leaf2, (i * 41 + f * 1.2 + Math.sin((f + i * 7) / 3) * 4 + W) % W, (i * 27 + f * 1.4) % (H - 8), 2, 1);
+  if (state.season === 'summer' && (night || state.time === 'dusk')) {
+    for (let i = 0; i < 15; i++) if ((f + i * 5) % 9 < 5) rect('#f4ff7a', (i * 43 + 9 + Math.sin((f + i * 6) / 6) * 5) % W, H - 14 - (i * 13) % 24 + Math.sin((f + i) / 5) * 2);
+  }
   [-24, 16, 26].forEach((x, i) => {
     for (let y = 0; y < 9; y++) {
       if ((y + f + i * 2) % 7 < 5) rect(p.foam, cx + x + Math.round(Math.sin((y + f) / 1.6 + i) * 2), cy - 11 - y * 2, 2, 2);
     }
   });
 }
+
+const SPA_ICONS = {
+  up: 'M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z',
+  down: 'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z',
+  light: 'M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z',
+  jets: 'M8 9a5 5 0 1 0 .01 0ZM17 3a3.5 3.5 0 1 0 .01 0ZM18 14a2.5 2.5 0 1 0 .01 0Z',
+};
+const spaIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SPA_ICONS[name]}"/></svg>`;
 
 class SpaControlCard extends HTMLElement {
   setConfig(config) {
@@ -128,12 +221,13 @@ class SpaControlCard extends HTMLElement {
     const titleEl = this.querySelector('#card_title');
     titleEl.textContent = this.config.title || '';
     titleEl.hidden = !this.config.title;
-    this.querySelector('.spa8').classList.toggle('compact', !!this.config.compact);
-    this.querySelector('.set-label').textContent = this.config.set_label || 'Set';
+    this.querySelector('.spa-sky').classList.toggle('compact', !!this.config.compact);
+    this.querySelector('.set-label').textContent = this.config.set_label || 'Set to';
 
     // Device name (required); if missing, show inline message rather than throwing so UI remains stable
     const device = this.config.device_name || this.config.esp_device || this.config.device;
     this._device_norm = device ? this._normalizeDeviceName(device) : '';
+    clearTimeout(this._sayTimer);
     this._message = '';
     this._seen = null;
     if (!device) {
@@ -165,76 +259,56 @@ class SpaControlCard extends HTMLElement {
   _render() {
     this._container = document.createElement('div');
     this._container.innerHTML = `
-      <ha-card class="spa8-card">
+      <ha-card class="spa-sky-card">
         <style>
           /* 20px matches the larger Home Hub cards; themes like Noctis set 5px */
-          .spa8-card { border:none; border-radius:20px; overflow:hidden; }
-          .spa8 { container-type:inline-size; container-name:spa8; overflow:hidden; border-radius:inherit; background:#1c1038; color:#fff; font-family:'Spa Pixel','Press Start 2P',monospace; font-size:12px; line-height:1.5; -webkit-font-smoothing:none; }
-          .spa8 [hidden] { display:none !important; }
-          .spa8 #card_title { padding:16px 16px 0; font-size:14px; overflow-wrap:anywhere; }
-          .spa8 .hud { display:grid; grid-template-columns:1.25fr 1.1fr 1.1fr; gap:8px; padding:12px 16px; }
-          .spa8 .hud > div { min-width:0; }
-          .spa8 .hud b { display:block; font-weight:400; font-size:18px; line-height:28px; color:#ffe45c; white-space:nowrap; }
-          .spa8 .hud #mode-label { font-size:12px; }
-          .spa8 canvas { display:block; width:100%; image-rendering:pixelated; }
-          .spa8 .msg { min-height:58px; box-sizing:border-box; padding:11px 16px; border-top:6px solid #58c94b; background:#1c1038; font-size:11px; line-height:1.6; }
-          .spa8 .keys { display:grid; gap:10px; padding:14px; background:#7a4a26; }
-          .spa8 .row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
-          .spa8 button { min-height:44px; margin:0; padding:4px 0; border:0; border-radius:20px; font:inherit; font-size:10px; cursor:pointer; touch-action:manipulation; background:#4d2c14; color:#ffdcae; }
-          .spa8 .main button { min-height:58px; font-size:11px; color:#1c1038; background:var(--c); box-shadow:inset 4px 4px 0 #ffffff90, inset -4px -4px 0 #00000045; }
-          .spa8 button.tap { transform:translateY(4px); }
-          .spa8 .main button.tap { box-shadow:inset 4px 4px 0 #00000045; }
-          .spa8 button[aria-pressed=true] { background:#fff; color:#1c1038; }
-          .spa8 button:disabled { opacity:.5; cursor:not-allowed; }
-          .spa8 button:focus-visible { outline:3px solid #fff; outline-offset:1px; }
-          .spa8.busy .keys { opacity:.6; }
-          @container spa8 (max-width: 420px) {
-            .spa8 .hud { padding:12px 14px; gap:6px; }
-            .spa8 .hud > div { font-size:10px; }
-            .spa8 .hud b { font-size:14px; }
-            .spa8 .hud #mode-label { font-size:10px; }
-            .spa8 .keys { padding:10px; }
-            .spa8 .main button { font-size:9px; }
-            .spa8 button { font-size:8px; }
-          }
-          @container spa8 (max-width: 310px) {
-            .spa8 .hud b { font-size:11px; }
-            .spa8 .hud #mode-label { font-size:8px; }
-            .spa8 .main .row { grid-auto-flow:row; grid-template-columns:1fr 1fr; }
-          }
-          /* Compact: scene with the temperatures over it on the left, buttons on the right */
-          .spa8.compact { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); position:relative; }
-          .spa8.compact #card_title, .spa8.compact #set-strip, .spa8.compact #mode-strip, .spa8.compact .hud > div:last-child { display:none; }
-          .spa8.compact .hud { position:absolute; top:0; left:0; width:56.5%; box-sizing:border-box; display:flex; justify-content:space-between; padding:11px 10px 0 14px; pointer-events:none; }
-          .spa8.compact .hud > div { font-size:9px; }
-          .spa8.compact .hud b { font-size:13px; line-height:20px; }
-          .spa8.compact canvas { grid-area:1/1; height:100%; object-fit:cover; object-position:bottom; }
-          .spa8.compact .keys { grid-area:1/2; padding:8px; }
-          .spa8.compact .main, .spa8.compact .main .row { height:100%; }
-          .spa8.compact .main .row { grid-auto-flow:row; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:minmax(52px,1fr); }
-          .spa8.compact .main button { font-size:10px; min-height:52px; }
-          .spa8.compact .msg { grid-area:2/1/3/3; min-height:0; padding:9px 14px 10px; border-top:0; font-size:9px; }
-          @container spa8 (max-width: 420px) {
-            .spa8.compact .hud b { font-size:11px; }
-            .spa8.compact .main button { font-size:8px; }
+          .spa-sky-card { display:block; border:none; border-radius:20px; overflow:hidden; }
+          .spa-sky { container-type:inline-size; container-name:spa-sky; color:var(--primary-text-color,#fff); font-size:14px; line-height:1.3; --key:color-mix(in srgb, currentColor 7%, transparent); }
+          .spa-sky [hidden] { display:none !important; }
+          .spa-sky .scene { position:relative; display:flex; width:100%; aspect-ratio:3.7; min-height:112px; background:#141d59; }
+          .spa-sky canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right bottom; image-rendering:pixelated; }
+          .spa-sky .text { position:relative; box-sizing:border-box; width:100%; padding:12px 54% 12px 16px; color:#fff; text-shadow:0 1px 4px #0b1240, 0 0 2px #0b1240; background:linear-gradient(90deg, #1a212ed9, #1a212e99 35%, #1a212e00 62%); overflow-wrap:anywhere; }
+          .spa-sky #card_title { font-weight:700; margin-bottom:4px; }
+          .spa-sky .meas { font-size:27px; font-weight:700; line-height:1.05; white-space:nowrap; }
+          .spa-sky .set-row, .spa-sky .msg { font-size:13px; }
+          .spa-sky .set-row { margin-top:2px; }
+          .spa-sky .msg { margin-top:5px; }
+          .spa-sky .keys { display:grid; gap:8px; padding:9px 10px 10px; }
+          .spa-sky .row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
+          .spa-sky button { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:44px; margin:0; padding:0 4px; border:0; border-radius:14px; background:var(--key); color:inherit; font:inherit; cursor:pointer; touch-action:manipulation; transition:background .15s; }
+          .spa-sky button svg { width:18px; height:18px; flex:none; fill:currentColor; }
+          .spa-sky button.tap { background:color-mix(in srgb, currentColor 20%, transparent); }
+          .spa-sky button[aria-pressed=true] { background:color-mix(in srgb, #26a69a 32%, transparent); }
+          .spa-sky button[aria-pressed=true] svg { fill:#26c6b5; }
+          .spa-sky button:disabled { opacity:.45; cursor:not-allowed; }
+          .spa-sky button:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+          .spa-sky.busy .keys { opacity:.6; }
+          .spa-sky.compact #card_title, .spa-sky.compact #set-strip, .spa-sky.compact #mode-strip { display:none; }
+          @container spa-sky (max-width: 375px) {
+            .spa-sky .text { padding:10px 52% 10px 13px; }
+            .spa-sky .meas { font-size:24px; }
+            .spa-sky .set-row, .spa-sky .msg { font-size:12px; }
+            .spa-sky .row { gap:6px; }
+            .spa-sky .main button { flex-direction:column; gap:0; min-height:46px; font-size:12px; }
           }
         </style>
-        <div class="spa8">
-          <div id="card_title" hidden></div>
-          <div class="hud">
-            <div>Water<b class="meas">--</b></div>
-            <div><span class="set-label">Set</span><b class="set">--</b></div>
-            <div>Mode<b id="mode-label">--</b></div>
+        <div class="spa-sky">
+          <div class="scene">
+            <canvas width="292" height="84" role="img"></canvas>
+            <div class="text">
+              <div id="card_title" hidden></div>
+              <div class="meas">--</div>
+              <div class="set-row" hidden><span class="set-label">Set to</span> <span class="set">--</span></div>
+              <div class="msg" id="config_msg" aria-live="polite"></div>
+            </div>
           </div>
-          <canvas width="160" height="84" role="img"></canvas>
-          <div class="msg" id="config_msg" aria-live="polite"></div>
           <div class="keys">
-            <div class="main"><div class="row">
-              <button id="temp_up_btn" style="--c:#ff7a59">Warmer</button>
-              <button id="temp_down_btn" style="--c:#62c8ff">Cooler</button>
-              <button id="lights_btn" style="--c:#ffe45c">Light</button>
-              <button id="pump_btn" style="--c:#7fe0b0">Jets</button>
-            </div></div>
+            <div class="row main">
+              <button id="temp_up_btn">${spaIcon('up')}Warmer</button>
+              <button id="temp_down_btn">${spaIcon('down')}Cooler</button>
+              <button id="lights_btn">${spaIcon('light')}Light</button>
+              <button id="pump_btn">${spaIcon('jets')}Jets</button>
+            </div>
             <div class="row" id="set-strip">
               <button id="set_low_btn" hidden>Set Low</button>
               <button id="set_high_btn" hidden>Set High</button>
@@ -270,7 +344,7 @@ class SpaControlCard extends HTMLElement {
     setupBtn('#sleep_btn', this._onSleep);
 
     this._frame = 0;
-    this._scene = { heater: false, jets: false, light: false, moon: true };
+    this._scene = { heater: false, jets: false, light: false, season: spaSeason(new Date(), 1), time: spaTimeOfDay(null, new Date()) };
     this._draw();
   }
 
@@ -286,6 +360,8 @@ class SpaControlCard extends HTMLElement {
 
   disconnectedCallback() {
     clearInterval(this._timer);
+    clearTimeout(this._sayTimer);
+    this._message = '';
   }
 
   _draw() {
@@ -330,7 +406,7 @@ class SpaControlCard extends HTMLElement {
 
     this.querySelector('.meas').textContent = water;
     this.querySelector('.set').textContent = now.set;
-    this.querySelector('#mode-label').textContent = modeName;
+    this.querySelector('.set-row').hidden = now.set === '--';
 
     const button = raw(this.config.temp_up_entity);
     const offline = !button || button.state === 'unavailable';
@@ -346,9 +422,18 @@ class SpaControlCard extends HTMLElement {
     this.querySelectorAll('#set-strip button').forEach(b => { b.disabled = noSet; });
     this.querySelector('#set-strip').hidden = !this.querySelector('#set-strip button:not([hidden])');
     this.querySelectorAll('.main button').forEach(b => { b.disabled = offline; });
-    this.querySelector('.spa8').classList.toggle('busy', !!this._working);
+    this.querySelector('.spa-sky').classList.toggle('busy', !!this._working);
 
-    this._scene = { heater: !!now.heater, jets: !!now.jets, light: !!now.light, moon: !this.config.compact };
+    this.querySelector('#lights_btn').setAttribute('aria-pressed', String(!!now.light));
+    this.querySelector('#pump_btn').setAttribute('aria-pressed', String(!!now.jets));
+
+    const today = new Date();
+    const latitude = (this._hass.config && this._hass.config.latitude) || 0;
+    this._scene = {
+      heater: !!now.heater, jets: !!now.jets, light: !!now.light,
+      season: SPA_LAND[this.config.season] ? this.config.season : spaSeason(today, latitude),
+      time: SPA_SKY[this.config.time_of_day] ? this.config.time_of_day : spaTimeOfDay(raw('sun.sun'), today),
+    };
     const word = v => (v === null ? 'unknown' : v ? 'on' : 'off');
     this.querySelector('canvas').setAttribute('aria-label',
       `Hot tub. Heater ${word(now.heater)}, jets ${word(now.jets)}, light ${word(now.light)}.`);
@@ -358,20 +443,24 @@ class SpaControlCard extends HTMLElement {
     const was = this._seen;
     this._seen = now;
     if (was && !this._working) {
-      const turned = (key, on, off) => {
-        if (was[key] !== null && now[key] !== null && was[key] !== now[key]) this._message = now[key] ? on : off;
+      const turned = (key, name) => {
+        if (was[key] !== null && now[key] !== null && was[key] !== now[key]) this._say(`${name} ${now[key] ? 'on' : 'off'}`);
       };
-      if (was.set !== now.set && now.set !== '--') this._message = `Set to ${now.set}.`;
-      if (was.mode !== mode && mode) this._message = `${modeName} mode.`;
-      turned('heater', 'The heater fires up.', 'The heater rests.');
-      turned('light', 'The water begins to glow.', 'The light goes out.');
-      turned('jets', 'The jets roar to life!', 'The water grows still.');
+      if (was.set !== now.set && now.set !== '--') this._say(`Now set to ${now.set}`);
+      if (was.mode !== mode && mode) this._say(`${modeName} mode`);
+      turned('light', 'Light');
+      turned('jets', 'Jets');
     }
 
     let text = this._message;
-    if (!button) text = `Can't find ${this.config.temp_up_entity}. Check the device name.`;
+    if (!button) text = 'Can\'t find the spa controller. Check the device name.';
     else if (offline) text = 'The spa controller is offline.';
-    else if (!text) text = water === '--' ? (this.config.compact ? 'No temperature yet. Buttons still work.' : 'No temperature yet. The top buttons still work.') : 'The duck approves.';
+    else if (!text) {
+      const w = this._getNumericState(raw(this.config.measured_entity)), t = this._getNumericState(raw(this.config.set_entity));
+      if (w === null) text = 'No temperature yet. Buttons still work.';
+      else if (now.heater) text = 'Heating';
+      else if (now.heater === false) text = t !== null && w < t ? 'Heater off' : 'Up to temperature';
+    }
     this._setText(text);
   }
 
@@ -386,9 +475,17 @@ class SpaControlCard extends HTMLElement {
     return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
   }
 
+  // Stays until something else happens
   _showConfigMessage(msg) {
+    clearTimeout(this._sayTimer);
     this._message = msg;
     this._setText(msg);
+  }
+
+  // Shows for a few seconds, then gives way to the tub's status
+  _say(msg) {
+    this._showConfigMessage(msg);
+    this._sayTimer = setTimeout(() => { this._message = ''; this._update(); }, 6000);
   }
 
   // Helpers for button interactions and target-setting behavior
@@ -410,7 +507,7 @@ class SpaControlCard extends HTMLElement {
   async _pressOnce(name, entityId) {
     if (this._busy || !this._hass || !this._device_norm) return;
     this._busy = true;
-    this._showConfigMessage(`${name} pressed.`);
+    this._say(`${name} pressed`);
     try {
       await this._pressEntity(entityId);
     } catch (e) {
@@ -421,7 +518,8 @@ class SpaControlCard extends HTMLElement {
     }
   }
 
-  // Runs a many-press job with the card dimmed, then shows the message it returns
+  // Runs a many-press job with the card dimmed. The job returns { ok: message }, or a
+  // plain message that stays up when it didn't work out
   async _work(startMsg, job) {
     if (this._busy || !this._hass) return;
     this._busy = this._working = true;
@@ -435,7 +533,7 @@ class SpaControlCard extends HTMLElement {
       result = 'A press didn\'t go through. Check the spa display.';
     }
     this._busy = this._working = false;
-    this._message = result;
+    if (result.ok) this._say(result.ok); else this._showConfigMessage(result);
     this._update();
   }
 
@@ -450,7 +548,7 @@ class SpaControlCard extends HTMLElement {
         const cur = current();
         if (cur === null) return 'Lost the reading, so I stopped. Check the spa display.';
         const diff = Math.round(target - cur);
-        if (diff === 0) return `Set to ${target}.`;
+        if (diff === 0) return { ok: `Now set to ${target}` };
         for (let i = 0; i < Math.abs(diff); i++) {
           await this._pressEntity(diff > 0 ? this.config.temp_up_entity : this.config.temp_down_entity);
           await this._sleep(280);
@@ -459,7 +557,7 @@ class SpaControlCard extends HTMLElement {
       }
       const final = current();
       return final !== null && Math.round(final) === Math.round(target)
-        ? `Set to ${target}.` : `Couldn't reach ${target}. Check the spa display.`;
+        ? { ok: `Now set to ${target}` } : `Couldn't reach ${target}. Check the spa display.`;
     });
   }
 
@@ -496,7 +594,7 @@ class SpaControlCard extends HTMLElement {
         await this._sleep(500);
         await this._pressEntity(this.config.lights_button_entity);
         await this._sleep(1000); // allow firmware to detect stable mode code and HA to propagate
-        if (current() === targetMode) return `${name} mode.`;
+        if (current() === targetMode) return { ok: `${name} mode` };
         if (current() === null) return 'Lost the reading, so I stopped. Check the spa display.';
       }
       return `Couldn't switch to ${name}. Check the spa display.`;
@@ -508,7 +606,7 @@ class SpaControlCard extends HTMLElement {
   async _onSleep()    { await this._setToMode('sleep', 'Sleep'); }
 
   getCardSize() {
-    return this.config && this.config.compact ? 4 : 9;
+    return this.config && this.config.compact ? 4 : 6;
   }
 
   /* Lovelace editor integration: provide a simple schema-based editor using <ha-form>
