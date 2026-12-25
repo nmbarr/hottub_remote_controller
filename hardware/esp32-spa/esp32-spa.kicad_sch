@@ -9313,7 +9313,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+		(property "Footprint" "esp32-spa:RJ45_HCTL_HC-RJ45-058-1-6_Horizontal"
 			(at 251.46 47.625 90)
 			(hide yes)
 			(show_name no)
@@ -9346,7 +9346,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2847314"
+		(property "LCSC" "C3000197"
 			(at 251.46 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -9357,7 +9357,7 @@
 				)
 			)
 		)
-		(property "MPN" "Amphenol 54602-908LF"
+		(property "MPN" "HCTL HC-RJ45-058-1-6"
 			(at 251.46 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -10314,7 +10314,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+		(property "Footprint" "esp32-spa:RJ45_HCTL_HC-RJ45-058-1-6_Horizontal"
 			(at 251.46 79.375 90)
 			(hide yes)
 			(show_name no)
@@ -10347,7 +10347,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2847314"
+		(property "LCSC" "C3000197"
 			(at 251.46 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -10358,7 +10358,7 @@
 				)
 			)
 		)
-		(property "MPN" "Amphenol 54602-908LF"
+		(property "MPN" "HCTL HC-RJ45-058-1-6"
 			(at 251.46 78.74 0)
 			(hide yes)
 			(show_name no)

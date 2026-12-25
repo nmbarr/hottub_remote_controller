@@ -2553,11 +2553,11 @@
 			)
 		)
 	)
-	(footprint "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+	(footprint "esp32-spa:RJ45_HCTL_HC-RJ45-058-1-6_Horizontal"
 		(layer "F.Cu")
 		(uuid "5ccf4886-4ce0-4cfe-aa6c-b1ae9348d15b")
 		(at 103.95 79.39 -90)
-		(descr "8 Pol Shallow Latch Connector, Modjack, RJ45 (https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/c-bmj-0102.pdf)")
+		(descr "HCTL HC-RJ45-058-1-6 right-angle RJ45 jack, 8P8C, unshielded, 1.0mm pin holes. Same pin and peg layout as Amphenol 54602-908LF, whose 3D model stands in for it (https://atta.szlcsc.com/upload/public/pdf/source/20240313/4B4B2DBF857D85B29E4603418C064BA5.pdf)")
 		(tags "RJ45")
 		(property "Reference" "J2"
 			(at 11.61 -5.65 90)
@@ -2619,7 +2619,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2847314"
+		(property "LCSC" "C3000197"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2631,7 +2631,7 @@
 				)
 			)
 		)
-		(property "MPN" "Amphenol 54602-908LF"
+		(property "MPN" "HCTL HC-RJ45-058-1-6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2843,7 +2843,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V_TUB")
@@ -2853,7 +2853,7 @@
 		(pad "2" thru_hole circle
 			(at 1.27 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN2")
@@ -2863,7 +2863,7 @@
 		(pad "3" thru_hole circle
 			(at 2.54 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN3")
@@ -2873,7 +2873,7 @@
 		(pad "4" thru_hole circle
 			(at 3.81 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -2884,7 +2884,7 @@
 		(pad "5" thru_hole circle
 			(at 5.08 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN5")
@@ -2894,7 +2894,7 @@
 		(pad "6" thru_hole circle
 			(at 6.35 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN6")
@@ -2904,7 +2904,7 @@
 		(pad "7" thru_hole circle
 			(at 7.62 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN7")
@@ -2914,7 +2914,7 @@
 		(pad "8" thru_hole circle
 			(at 8.89 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN8")
@@ -6056,11 +6056,11 @@
 			)
 		)
 	)
-	(footprint "esp32-spa:RJ45_Amphenol_54602-x08_Horizontal"
+	(footprint "esp32-spa:RJ45_HCTL_HC-RJ45-058-1-6_Horizontal"
 		(layer "F.Cu")
 		(uuid "ec3159ff-53e6-4797-8fd2-15c78c0be3f1")
 		(at 103.95 61.61 -90)
-		(descr "8 Pol Shallow Latch Connector, Modjack, RJ45 (https://cdn.amphenol-icc.com/media/wysiwyg/files/drawing/c-bmj-0102.pdf)")
+		(descr "HCTL HC-RJ45-058-1-6 right-angle RJ45 jack, 8P8C, unshielded, 1.0mm pin holes. Same pin and peg layout as Amphenol 54602-908LF, whose 3D model stands in for it (https://atta.szlcsc.com/upload/public/pdf/source/20240313/4B4B2DBF857D85B29E4603418C064BA5.pdf)")
 		(tags "RJ45")
 		(property "Reference" "J1"
 			(at 11.39 -5.65 90)
@@ -6122,7 +6122,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2847314"
+		(property "LCSC" "C3000197"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6134,7 +6134,7 @@
 				)
 			)
 		)
-		(property "MPN" "Amphenol 54602-908LF"
+		(property "MPN" "HCTL HC-RJ45-058-1-6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6346,7 +6346,7 @@
 		(pad "1" thru_hole rect
 			(at 0 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V_TUB")
@@ -6356,7 +6356,7 @@
 		(pad "2" thru_hole circle
 			(at 1.27 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN2")
@@ -6366,7 +6366,7 @@
 		(pad "3" thru_hole circle
 			(at 2.54 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN3")
@@ -6376,7 +6376,7 @@
 		(pad "4" thru_hole circle
 			(at 3.81 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
@@ -6387,7 +6387,7 @@
 		(pad "5" thru_hole circle
 			(at 5.08 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN5")
@@ -6397,7 +6397,7 @@
 		(pad "6" thru_hole circle
 			(at 6.35 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN6")
@@ -6407,7 +6407,7 @@
 		(pad "7" thru_hole circle
 			(at 7.62 0 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN7")
@@ -6417,7 +6417,7 @@
 		(pad "8" thru_hole circle
 			(at 8.89 -2.54 270)
 			(size 1.5 1.5)
-			(drill 0.76)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/RJ45_PIN8")
