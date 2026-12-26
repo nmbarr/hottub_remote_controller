@@ -1,5 +1,20 @@
 # Display tap: logic analyzer troubleshooting
 
+**Solved on the prototype, without a logic analyzer.** The firmware was right
+and the breadboard wasn't: the display lines didn't cross its middle gap, and
+clock and data were swapped. Check the wiring first, with the tub and USB
+unplugged:
+
+| Between | 6.8k/10k divider | 5.1k/10k (the prototype) |
+| --- | --- | --- |
+| RJ45 pin 6 and GPIO35 (clock) | 7k | 5.3k |
+| RJ45 pin 5 and GPIO34 (data) | 7k | 5.3k |
+| Either RJ45 pin and GND | 16.8k | 15.1k |
+| Either GPIO and GND | 10.2k | 10.2k |
+
+The rest of this guide is for when the wiring checks out and it still doesn't
+decode.
+
 ## Symptom
 
 No temperature in Home Assistant. With the tub running, the log repeats this
@@ -11,8 +26,8 @@ roughly every 19 ms and never shows `Frame received`:
 
 The ISR counts rising edges on GPIO35 as clock bits. A gap longer than
 `FRAME_GAP_MS` (5 ms) ends a frame, and a frame needs at least 21 bits.
-Every burst it sees is shorter than that. The symptom is the same whichever of
-RJ45 pins 5/6 is on GPIO35, so swapping them didn't fix it.
+Every burst it sees is shorter than that. If the lines aren't connected at all,
+swapping RJ45 pins 5 and 6 changes nothing.
 
 With nothing connected to GPIO34/35, the log looks similar but isn't the same:
 the open inputs pick up noise, about 59 lines a second (every 17 ms), nearly

@@ -83,8 +83,8 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
 
   // Binary sensors for discrete states
   esphome::binary_sensor::BinarySensor *heater_sensor_ = nullptr;  // derived from p1 bit5
-  esphome::binary_sensor::BinarySensor *pump_sensor_ = nullptr;    // derived from p4 bit0
-  esphome::binary_sensor::BinarySensor *light_sensor_ = nullptr;   // derived from p4 bit1
+  esphome::binary_sensor::BinarySensor *pump_sensor_ = nullptr;    // derived from p4 bit2
+  esphome::binary_sensor::BinarySensor *light_sensor_ = nullptr;   // derived from p4 bit0
 
   // Set to true when any valid 24-bit (p4-containing) frame is decoded; pump/light only published after this
   bool seen_p4_ = false;
@@ -324,10 +324,9 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
       // Validate exactly like new frames
       const uint8_t checksum_mask = 0x4B;
       const uint8_t checksum_val  = 0x00;
-      if ((p1 & checksum_mask) != checksum_val ||
-          (hbits >= 24 && (p4 & 0x1) != 0)) {
-        ESP_LOGW(TAG, "Heartbeat: stored frame fails checksum (p1 masked=0x%02X, p4_lsb=0x%X, hbits=%u), not publishing",
-                static_cast<unsigned>(p1 & checksum_mask), static_cast<unsigned>(p4 & 0x1), static_cast<unsigned>(hbits));
+      if ((p1 & checksum_mask) != checksum_val) {
+        ESP_LOGW(TAG, "Heartbeat: stored frame fails checksum (p1 masked=0x%02X, hbits=%u), not publishing",
+                static_cast<unsigned>(p1 & checksum_mask), static_cast<unsigned>(hbits));
         return;
       }
 
@@ -342,7 +341,7 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
       // Heater is on bit 2 of p1 (observed from hardware)
       int heater_val = static_cast<int>((p1 >> 2) & 0x1);
       int pump_val = static_cast<int>((p4 >> 2) & 0x1);
-      int light_val = static_cast<int>((p4 >> 1) & 0x1);
+      int light_val = static_cast<int>(p4 & 0x1);
 
       // Log at info level so this appears even when debug is off
       ESP_LOGI(TAG, "Heartbeat publish: temp=%d set=%d status=0x%X heater=%d pump=%d light=%d", temp, last_set_temp, static_cast<unsigned>(p4), heater_val, pump_val, light_val);
@@ -419,13 +418,8 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
       last_frame_valid = false;
       return;
     }
-    // p4 LSB checksum only applies when the frame is long enough to include p4
-    if (nbits >= 24 && (p4 & 0x1) != 0) {
-      ESP_LOGW(TAG, "Frame fails p4 checksum (p4_lsb=0x%X, nbits=%u), ignoring",
-                static_cast<unsigned>(p4 & 0x1), static_cast<unsigned>(nbits));
-      last_frame_valid = false;
-      return;
-    }
+    // Upstream also rejects frames whose last bit (p4 bit0) is 1. On the VL240
+    // that bit is the light, so checking it dropped every frame with the light on.
 
     // Small debug: log raw frame and parts
     ESP_LOGD(TAG, "Frame received raw=0x%06X bits=%u p1=0x%02X p2=0x%02X p3=0x%02X p4=0x%X", value, static_cast<unsigned>(nbits), static_cast<unsigned>(p1), static_cast<unsigned>(p2), static_cast<unsigned>(p3), static_cast<unsigned>(p4));
@@ -674,7 +668,7 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
     uint8_t p1_bits = p1;
     int8_t cur_heater = static_cast<int8_t>((p1_bits >> 2) & 0x1);
     int8_t cur_pump = static_cast<int8_t>((p4 >> 2) & 0x1);
-    int8_t cur_light = static_cast<int8_t>((p4 >> 1) & 0x1);
+    int8_t cur_light = static_cast<int8_t>(p4 & 0x1);  // VL240; upstream's panels use bit1
 
     // Update heater stability (existing)
     if (candidate_heater == cur_heater) { if (stable_heater < 255) stable_heater++; } else { candidate_heater = cur_heater; stable_heater = 1; }
