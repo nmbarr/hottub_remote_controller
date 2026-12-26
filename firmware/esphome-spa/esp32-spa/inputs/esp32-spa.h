@@ -178,6 +178,9 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
       if (seg == map[d]) return static_cast<int8_t>(d);
     }
 
+    // The VL240 draws 9 with the bottom segment lit
+    if (seg == 0b1111011) return 9;
+
     // If no exact match, treat as invalid (disregard)
     return -1;
   }

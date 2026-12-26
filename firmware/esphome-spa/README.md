@@ -48,6 +48,8 @@ base.
 - **Read the light from the last status bit.** The VL240 sends it there.
   Upstream reads the bit before it, and rejects any frame whose last bit is 1,
   which froze every reading while the light was on.
+- **Read the VL240's 9**, which has a bottom segment that upstream's doesn't.
+  Without it, no temperature from 90 to 99 could be read.
 - **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's
   own colours, with a message line. It turns off the mode and Set High/Low
   buttons while there is no reading, because they press until the display
