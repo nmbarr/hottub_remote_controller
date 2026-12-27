@@ -9,9 +9,9 @@ the tub's built-in panel.
 ## Status
 
 A hand-wired prototype is on the tub. Home Assistant shows the water and set
-temperatures, heater and light, and can press the buttons. Still open: the
-Jets button isn't confirmed, and neither is the jets status. The rev A board
-is released but not ordered.
+temperatures, jets and light, and can press the buttons. The heater status
+stays unknown: how this panel shows it hasn't been found. The rev A board is
+released but not ordered.
 
 The rev A board sits inline on the topside harness: the tub plugs into J1, the
 panel into J2, and all eight lines pass straight through. The tap itself is

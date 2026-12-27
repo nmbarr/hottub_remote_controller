@@ -7,9 +7,10 @@ intended: talking to Home Assistant, controlled from the HA phone app, rather
 than through this project's Mosquitto/Node-RED stack.
 
 **Status: working on the tub**, a Mach 7 (RS-81) pack with a VL240 panel.
-Water and set temperature, heater and light are read from the display, and
-Warm, Cool and Light work from Home Assistant. The Jets button and its status
-aren't confirmed yet. The set temperature is unknown after a restart until a
+Water and set temperature, jets and light are read from the display, and
+all four buttons work from Home Assistant. The heater status stays unknown.
+This tub also starts its jets by itself after power-up, with or without the
+board, and Jets presses did nothing while they ran. The set temperature is unknown after a restart until a
 Warm or Cool press makes the panel show it.
 
 About 8% of frames arrive damaged and are dropped, and now and then a wrong
@@ -48,6 +49,9 @@ base.
 - **Read the light from the last status bit.** The VL240 sends it there.
   Upstream reads the bit before it, and rejects any frame whose last bit is 1,
   which froze every reading while the light was on.
+- **Read the jets from the bit upstream calls the heater.** On the VL240 it
+  follows the Jets button. Spa Heater Status is no longer published, because
+  its bit isn't known.
 - **Read the VL240's 9**, which has a bottom segment that upstream's doesn't.
   Without it, no temperature from 90 to 99 could be read.
 - **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's

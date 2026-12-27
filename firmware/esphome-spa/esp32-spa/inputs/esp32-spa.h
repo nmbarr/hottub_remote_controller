@@ -69,8 +69,6 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
   // Stability tracking (counters and candidates)
   int16_t candidate_temp = -2; uint8_t stable_temp = 0;
   bool candidate_is_zero = false; uint8_t stable_zero = 0;
-  // Heater stability (derived from bit5 of p1)
-  int8_t candidate_heater = -2; uint8_t stable_heater = 0;
   // Pump & light stability (derived from p4 bits)
   int8_t candidate_pump = -1; uint8_t stable_pump = 0;
   int8_t candidate_light = -1; uint8_t stable_light = 0;
@@ -82,15 +80,14 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
   esphome::text_sensor::TextSensor *error_text_sensor_ = nullptr;
 
   // Binary sensors for discrete states
-  esphome::binary_sensor::BinarySensor *heater_sensor_ = nullptr;  // derived from p1 bit5
-  esphome::binary_sensor::BinarySensor *pump_sensor_ = nullptr;    // derived from p4 bit2
+  esphome::binary_sensor::BinarySensor *heater_sensor_ = nullptr;  // never published: its bit on the VL240 isn't known
+  esphome::binary_sensor::BinarySensor *pump_sensor_ = nullptr;    // derived from p1 bit2
   esphome::binary_sensor::BinarySensor *light_sensor_ = nullptr;   // derived from p4 bit0
 
   // Set to true when any valid 24-bit (p4-containing) frame is decoded; pump/light only published after this
   bool seen_p4_ = false;
 
   // Last published discrete states
-  int8_t last_heater = -1;  // -1=unknown, otherwise 0/1
   int8_t last_pump = -1;    // -1=unknown, otherwise 0/1
   int8_t last_light = -1;   // -1=unknown, otherwise 0/1
   // Last published error code (string)
@@ -124,10 +121,7 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
   // Error codes are noisier — require more repeats to consider stable
   static constexpr uint8_t ERROR_STABLE_THRESHOLD = 3;
   static constexpr uint32_t SET_MODE_TIMEOUT_MS = 2000;  // 2 seconds without 0x00 = exit set mode
-  static constexpr uint32_t HEATER_OFF_TIMEOUT_MS = 1000; // heater must be off for 1s before clearing
 
-  // Timestamp to track when heater bit last went low while heater was on
-  uint32_t last_heater_off_time = 0;
 
   static constexpr uint32_t STARTUP_IGNORE_MS = 30000;  // ignore startup display noise for first 30s
   bool startup_ignore_logged_ = false;
@@ -304,13 +298,12 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
         // No valid stored frame — still publish any known stored values (measured/set/binary) so HA sees activity
         if (measured_temp_sensor_ && last_measured_temp >= 0) measured_temp_sensor_->publish_state(static_cast<float>(last_measured_temp));
         if (set_temp_sensor_ && last_set_temp >= 0) set_temp_sensor_->publish_state(static_cast<float>(last_set_temp));
-        if (heater_sensor_ && last_heater >= 0) { heater_sensor_->publish_state(static_cast<bool>(last_heater)); }
         if (seen_p4_ && pump_sensor_ && last_pump >= 0) { pump_sensor_->publish_state(static_cast<bool>(last_pump)); }
         if (seen_p4_ && light_sensor_ && last_light >= 0) { light_sensor_->publish_state(static_cast<bool>(last_light)); }
         if (spa_mode_text_sensor_ && !last_mode_.empty()) { spa_mode_text_sensor_->publish_state(last_mode_); }
         if (filter_cycle_text_sensor_ && !last_filter_cycle_.empty()) { filter_cycle_text_sensor_->publish_state(last_filter_cycle_); }
 
-        ESP_LOGI(TAG, "Heartbeat publish (stored): measured=%d set=%d heater=%d pump=%d light=%d mode=%s filter=%s", last_measured_temp, last_set_temp, last_heater, last_pump, last_light, last_mode_.c_str(), last_filter_cycle_.c_str());
+        ESP_LOGI(TAG, "Heartbeat publish (stored): measured=%d set=%d pump=%d light=%d mode=%s filter=%s", last_measured_temp, last_set_temp, last_pump, last_light, last_mode_.c_str(), last_filter_cycle_.c_str());
 
         last_publish_time = now;
         return;
@@ -341,17 +334,14 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
       int16_t temp = decode_temp(p1, digit2, digit3);
 
       // Heartbeat: publish binary sensor states as well
-      // Heater is on bit 2 of p1 (observed from hardware)
-      int heater_val = static_cast<int>((p1 >> 2) & 0x1);
-      int pump_val = static_cast<int>((p4 >> 2) & 0x1);
+      int pump_val = static_cast<int>((p1 >> 2) & 0x1);
       int light_val = static_cast<int>(p4 & 0x1);
 
       // Log at info level so this appears even when debug is off
-      ESP_LOGI(TAG, "Heartbeat publish: temp=%d set=%d status=0x%X heater=%d pump=%d light=%d", temp, last_set_temp, static_cast<unsigned>(p4), heater_val, pump_val, light_val);
+      ESP_LOGI(TAG, "Heartbeat publish: temp=%d set=%d status=0x%X pump=%d light=%d", temp, last_set_temp, static_cast<unsigned>(p4), pump_val, light_val);
 
       if (measured_temp_sensor_ && temp >= 0) measured_temp_sensor_->publish_state(static_cast<float>(temp));
       if (set_temp_sensor_ && last_set_temp >= 0) set_temp_sensor_->publish_state(static_cast<float>(last_set_temp));
-      if (heater_sensor_) { heater_sensor_->publish_state(static_cast<bool>(heater_val)); last_heater = heater_val; }
       if (pump_sensor_) { last_pump = pump_val; if (seen_p4_) pump_sensor_->publish_state(static_cast<bool>(pump_val)); }
       if (light_sensor_) { last_light = light_val; if (seen_p4_) light_sensor_->publish_state(static_cast<bool>(light_val)); }
 
@@ -668,13 +658,9 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
     }
 
     // Always update binary sensors from p4 and p1 with per-bit stability
-    uint8_t p1_bits = p1;
-    int8_t cur_heater = static_cast<int8_t>((p1_bits >> 2) & 0x1);
-    int8_t cur_pump = static_cast<int8_t>((p4 >> 2) & 0x1);
+    // Upstream reads p1 bit2 as the heater. On the VL240 it follows the jets.
+    int8_t cur_pump = static_cast<int8_t>((p1 >> 2) & 0x1);
     int8_t cur_light = static_cast<int8_t>(p4 & 0x1);  // VL240; upstream's panels use bit1
-
-    // Update heater stability (existing)
-    if (candidate_heater == cur_heater) { if (stable_heater < 255) stable_heater++; } else { candidate_heater = cur_heater; stable_heater = 1; }
 
     // Update pump stability
     if (candidate_pump == cur_pump) {
@@ -694,38 +680,16 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
     bool pump_ok = (stable_pump >= PUMP_STABLE_THRESHOLD);
     bool light_ok = (stable_light >= STABLE_THRESHOLD);
 
-    // Heater hysteresis: turn ON immediately when bit set; only turn OFF after it has been clear for HEATER_OFF_TIMEOUT_MS
-    int8_t pub_heater = last_heater;
-    if (cur_heater == 1) {
-      // immediate on
-      pub_heater = 1;
-      last_heater_off_time = 0;
-    } else {
-      // cur_heater == 0
-      if (last_heater == 1) {
-        if (last_heater_off_time == 0) last_heater_off_time = now;
-        if ((now - last_heater_off_time) >= HEATER_OFF_TIMEOUT_MS) {
-          pub_heater = 0;
-          last_heater_off_time = 0;
-        } else {
-          pub_heater = 1; // stay on until timeout
-        }
-      } else {
-        pub_heater = 0;
-      }
-    }
-
     int8_t pub_pump = pump_ok ? candidate_pump : last_pump;
     int8_t pub_light = light_ok ? candidate_light : last_light;
 
-    bool binary_changed = (pub_heater != last_heater || pub_pump != last_pump || pub_light != last_light);
+    bool binary_changed = (pub_pump != last_pump || pub_light != last_light);
     if (binary_changed) {
-      ESP_LOGD(TAG, "Binary sensors updated: heater=%d pump=%d light=%d (stable: h=%u p=%u l=%u)", pub_heater, pub_pump, pub_light, static_cast<unsigned>(stable_heater), static_cast<unsigned>(stable_pump), static_cast<unsigned>(stable_light));
-      if (heater_sensor_) { heater_sensor_->publish_state(static_cast<bool>(pub_heater)); last_heater = pub_heater; }
+      ESP_LOGD(TAG, "Binary sensors updated: pump=%d light=%d (stable: p=%u l=%u)", pub_pump, pub_light, static_cast<unsigned>(stable_pump), static_cast<unsigned>(stable_light));
       if (pump_sensor_) { last_pump = pub_pump; if (seen_p4_) pump_sensor_->publish_state(static_cast<bool>(pub_pump)); }
       if (light_sensor_) { last_light = pub_light; if (seen_p4_) light_sensor_->publish_state(static_cast<bool>(pub_light)); }
       
-      ESP_LOGD(TAG, "Binary sensors updated: heater=%d pump=%d light=%d", pub_heater, pub_pump, pub_light);
+      ESP_LOGD(TAG, "Binary sensors updated: pump=%d light=%d", pub_pump, pub_light);
 
       last_published_value = value;
       last_published_bits  = nbits;
