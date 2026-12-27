@@ -6,20 +6,19 @@ writing the Balboa display decode from scratch, this vendors
 intended: talking to Home Assistant, controlled from the HA phone app, rather
 than through this project's Mosquitto/Node-RED stack.
 
-**Status: buttons work, display decode doesn't.** Flashed and on the tub.
-Warm/Cool/Light/Jets presses from Home Assistant reach the panel. The display
-tap decodes nothing yet: every frame arrives fragmented (`Dropped N
-partial/incomplete frames`), so there's no temperature in HA. kgstorm's decode
-was verified on a GS100 pack with VL200/VL400-series panels; this tub is a
-Mach 7 (RS-81) with a VL240.
-See [`docs/logic-analyzer-debug.md`](../../docs/logic-analyzer-debug.md).
+**Status: working on the tub**, a Mach 7 (RS-81) pack with a VL240 panel.
+Water and set temperature, jets and light are read from the display, and
+all four buttons work from Home Assistant. The heater status stays unknown.
+This tub also starts its jets by itself after power-up, with or without the
+board, and Jets presses did nothing while they ran. The set temperature is unknown after a restart until a
+Warm or Cool press makes the panel show it.
 
-**Until the decode works, don't use Spa Heating Mode or Spa Filter Cycle in
-Home Assistant.** They press buttons until the display shows the requested
-value, which it never does, so they run through all 8 tries. Set Spa High/Low
-do nothing while the set temperature is unknown, but a wrong reading could
-make them press up to 30 times, so leave those alone too. The four plain
-buttons are fine: one press each.
+About 8% of frames arrive damaged and are dropped, and now and then a wrong
+reading gets through for a second. So don't automate heating on these values
+yet, and **don't use Spa Heating Mode or Spa Filter Cycle**: they press buttons
+until the display shows the requested value, and that hasn't been tested on
+this panel. Set Spa High/Low can press up to 30 times. The four plain buttons
+press once each.
 
 ## Provenance
 
@@ -44,10 +43,17 @@ base.
 - **Removed the automatic button presses.** Upstream pressed WARM/LIGHT and
   COOL/JETS after every boot to read the heating mode and filter cycle, and
   COOL/LIGHT at boot in Sleep mode and whenever 6 hours passed without a set
-  temperature. Those are real presses on the tub, and without a working
-  display decode their effect can't be seen. Buttons are now pressed only on
+  temperature. Those are real presses on the tub. Buttons are now pressed only on
   a command from HA; mode, filter cycle and set temperature stay unknown or
   go stale there until the panel shows them.
+- **Read the light from the last status bit.** The VL240 sends it there.
+  Upstream reads the bit before it, and rejects any frame whose last bit is 1,
+  which froze every reading while the light was on.
+- **Read the jets from the bit upstream calls the heater.** On the VL240 it
+  follows the Jets button. Spa Heater Status is no longer published, because
+  its bit isn't known.
+- **Read the VL240's 9**, which has a bottom segment that upstream's doesn't.
+  Without it, no temperature from 90 to 99 could be read.
 - **Restyled the Lovelace card** around a pixel-art scene, in the dashboard's
   own colours, with a message line. It turns off the mode and Set High/Low
   buttons while there is no reading, because they press until the display

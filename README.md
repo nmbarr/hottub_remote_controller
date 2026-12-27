@@ -8,11 +8,10 @@ the tub's built-in panel.
 
 ## Status
 
-A hand-wired prototype is on the tub. Its buttons work from Home Assistant;
-the display decode doesn't yet, so there is no temperature
-(see [`docs/logic-analyzer-debug.md`](docs/logic-analyzer-debug.md)). The
-rev A board is released but not ordered: the display captures come first,
-since they could change its input circuit.
+A hand-wired prototype is on the tub. Home Assistant shows the water and set
+temperatures, jets and light, and can press the buttons. The heater status
+stays unknown: how this panel shows it hasn't been found. The rev A board is
+released but not ordered.
 
 The rev A board sits inline on the topside harness: the tub plugs into J1, the
 panel into J2, and all eight lines pass straight through. The tap itself is
@@ -87,8 +86,8 @@ through MQTT/Node-RED instead once they exist.
 - [`docs/wsl-setup.md`](docs/wsl-setup.md) — building and flashing from
   WSL2: forwarding the DevKitC's USB serial port in with usbipd-win,
   `dialout` permissions, and viewing logs.
-- [`docs/logic-analyzer-debug.md`](docs/logic-analyzer-debug.md) — capturing
-  the display clock and data to find out why the decode fails.
+- [`docs/logic-analyzer-debug.md`](docs/logic-analyzer-debug.md) — what to
+  check when the display doesn't decode, and what was wrong the first time.
 
 ## Repository layout
 
@@ -129,6 +128,10 @@ under the ESP32's 3.6V absolute maximum even if the pack's rail sits high.
 Buttons go through a PC817B each, 220Ω on the LED, collector to +5V and
 emitter to the button line. A 10k pulldown on each button GPIO keeps the
 LED off while the pins float during reset.
+
+Don't hang indicator LEDs on the button lines. On the prototype, an LED and
+resistor from a line to ground loaded it enough that the tub ignored both the
+ESP32's presses and the panel's own.
 
 J3 is a debug header: pins 1-8 mirror the RJ45 pins, 9 and 10 are the
 divided clock and data at the ESP32.
