@@ -50,9 +50,9 @@ parts by their LCSC numbers.
   (sizes are under Modify > Change Parameters); re-export the STLs after
   editing it. Print in PETG or ASA, the base floor-down and the lid with its
   top on the bed. It takes seven M3 self-tapping screws: three 6mm long for
-  the board, four about 10mm for the lid. A printed peg replaces the screw
-  in the hole by the antenna. The box isn't sealed: mount it inside the
-  cabinet with the ears up and the RJ45 jacks facing down.
+  the board, four about 10mm for the lid. For the nylon screw by the
+  antenna, tap that standoff to M3 first. The box isn't sealed: mount it
+  inside the cabinet with the ears up and the RJ45 jacks facing down.
 
 ### Hardware diagram
 
