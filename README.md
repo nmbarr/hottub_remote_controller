@@ -37,10 +37,9 @@ talks directly to Home Assistant, which runs in Docker on a home server.
 gitignored `fab/` folder: Gerber zip, BOM and placement file. The BOM is
 generated from each symbol's `LCSC` and `MPN` fields, so part numbers are
 changed in the schematic, never in the CSV. For assembly by JLCPCB, check
-every part in its placement preview before paying. The files on the `hw-revA`
-release have wrong part positions and angles for that, so build new ones.
-To solder a board yourself, only the Gerber zip is needed, and LCSC's BOM
-tool can order the parts by their LCSC numbers.
+every part in its placement preview before paying. To solder a board
+yourself, only the Gerber zip is needed, and LCSC's BOM tool can order the
+parts by their LCSC numbers.
 
 - **ESP32-DevKitC** as the main controller. It isn't in the BOM: the board
   has sockets for a 38-pin version with its pin rows 25.4mm apart.
@@ -169,7 +168,7 @@ it is frozen, and any board change gets a new revision letter. Firmware
 lists the board revisions it fits in `board_revs` in `esp32-spa.yaml`,
 which goes into its release notes. The notes list only pull requests that
 changed that release's own folder, `firmware/` or `hardware/`. A tag that
-already has a release is refused, so published files are never swapped. The
+already has a release is refused, so CI never swaps published files. The
 old `v0.1` tag is from before the split and covers both; it has no release.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
