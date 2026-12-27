@@ -168,9 +168,10 @@ A hardware tag must match the revision in the board's title block, or
 nothing is published. Tag a revision when it is ready to order; after that
 it is frozen, and any board change gets a new revision letter. Firmware
 lists the board revisions it fits in `board_revs` in `esp32-spa.yaml`,
-which goes into its release notes. A tag that already has a release is
-refused, so published files are never swapped. The old `v0.1` tag is
-from before the split and covers both; it has no release.
+which goes into its release notes. The notes list only pull requests that
+changed that release's own folder, `firmware/` or `hardware/`. A tag that
+already has a release is refused, so published files are never swapped. The
+old `v0.1` tag is from before the split and covers both; it has no release.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
 ESPHome fresh each run (its ESP-IDF download is cached across runs) and
