@@ -259,7 +259,7 @@ jobs:
       - name: Publish release
         # board_revs in the YAML says which boards this firmware's pins fit.
         # Notes start from the previous firmware tag, or from v0.1, the last
-        # release that covered both halves.
+        # release that covered both halves, and list only changes to firmware/.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -269,13 +269,16 @@ jobs:
             exit 1
           fi
           previous=$(git tag -l 'fw-v*' --sort=-v:refname --no-contains HEAD --merged HEAD | sed -n 1p)
+          {
+            printf 'For Spa Bridge board revision: %s\n\n' "$boards"
+            python3 .github/scripts/release-notes.py \
+              "${previous:-v0.1}" "$GITHUB_REF_NAME" firmware/
+          } > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --verify-tag \
             --latest \
             --title "Firmware ${GITHUB_REF_NAME#fw-v}" \
-            --notes "For Spa Bridge board revision: $boards" \
-            --generate-notes \
-            --notes-start-tag "${previous:-v0.1}"
+            --notes-file notes.md
 
   # Needs `hardware` for the fab package it attaches, which also means a board
   # failing ERC or DRC is never released.
@@ -323,14 +326,15 @@ jobs:
 
       - name: Publish release
         # Not marked latest: that badge stays on the firmware, which is the
-        # half that gets updated in place.
+        # half that gets updated in place. Notes list only changes to hardware/.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           previous=$(git tag -l 'hw-rev*' --sort=-creatordate --no-contains HEAD --merged HEAD | sed -n 1p)
+          python3 .github/scripts/release-notes.py \
+            "${previous:-v0.1}" "$GITHUB_REF_NAME" hardware/ > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --verify-tag \
             --latest=false \
             --title "Spa Bridge rev ${GITHUB_REF_NAME#hw-rev}" \
-            --generate-notes \
-            --notes-start-tag "${previous:-v0.1}"
+            --notes-file notes.md
