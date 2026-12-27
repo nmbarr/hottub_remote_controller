@@ -1,10 +1,8 @@
 # ESPHome fork (experimental)
 
-Replaces `firmware/v1`'s custom `esp-mqtt` firmware (now deleted): instead of
-writing the Balboa display decode from scratch, this vendors
+Instead of writing the Balboa display decode from scratch, this vendors
 [kgstorm/Balboa-GS100-with-VL260-topside][kg] and runs it as upstream
-intended: talking to Home Assistant, controlled from the HA phone app, rather
-than through this project's Mosquitto/Node-RED stack.
+intended: talking to Home Assistant and controlled from the HA phone app.
 
 **Status: working on the tub**, a Mach 7 (RS-81) pack with a VL240 panel.
 Water and set temperature, jets and light are read from the display, and
@@ -37,8 +35,7 @@ base.
 ## What was changed vs. upstream
 
 - **`api:` left as-is.** Entities are controlled through Home Assistant and
-  the `spa-control-card.js` Lovelace card (see Frontend, below) — not
-  MQTT.
+  the `spa-control-card.js` Lovelace card (see Frontend, below).
 - **Removed the `update:`/second `ota:` platform** that polled kgstorm's
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
