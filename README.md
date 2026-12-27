@@ -10,8 +10,9 @@ the tub's built-in panel.
 
 A hand-wired prototype is on the tub. Home Assistant shows the water and set
 temperatures, jets and light, and can press the buttons. The heater status
-stays unknown: how this panel shows it hasn't been found. The rev A board is
-released but not ordered.
+stays unknown: how this panel shows it hasn't been found. Rev A boards were
+ordered in December 2026, bare, to be soldered by hand. Until they're built
+and tested, the prototype stays in use.
 
 The rev A board sits inline on the topside harness: the tub plugs into J1, the
 panel into J2, and all eight lines pass straight through. The tap itself is
@@ -38,7 +39,11 @@ sensors.
 `hardware/esp32-spa/make-fab.py` builds the JLCPCB package into the
 gitignored `fab/` folder: Gerber zip, BOM and placement file. The BOM is
 generated from each symbol's `LCSC` and `MPN` fields, so part numbers are
-changed in the schematic, never in the CSV.
+changed in the schematic, never in the CSV. For assembly by JLCPCB, check
+every part in its placement preview before paying. The files on the `hw-revA`
+release have wrong part positions and angles for that, so build new ones.
+To solder a board yourself, only the Gerber zip is needed, and LCSC's BOM
+tool can order the parts by their LCSC numbers.
 
 - **ESP32-DevKitC** as the main controller. It isn't in the BOM: the board
   has sockets for a 38-pin version with its pin rows 25.4mm apart.
@@ -108,7 +113,7 @@ pip install esphome
 esphome run firmware/esphome-spa/esp32-spa.yaml   # first flash, over USB
 ```
 
-Target wiring for the topside tap. The panel harness is an 8-pin RJ45.
+Wiring for the topside tap. The panel harness is an 8-pin RJ45.
 
 | RJ45 pin | Signal | ESP32 | Via |
 | ---: | --- | --- | --- |
@@ -125,6 +130,7 @@ Clock and data go on GPIO34/35 because those are input-only. They have no intern
 
 The signals are 5V. Divide them: 6.8k/10k lands at ~2.98V, with headroom
 under the ESP32's 3.6V absolute maximum even if the pack's rail sits high.
+(The prototype has 5.1k in place of 6.8k, which gives ~3.3V.)
 Buttons go through a PC817B each, 220Ω on the LED, collector to +5V and
 emitter to the button line. A 10k pulldown on each button GPIO keeps the
 LED off while the pins float during reset.

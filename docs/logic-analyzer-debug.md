@@ -1,8 +1,8 @@
 # Display tap: logic analyzer troubleshooting
 
-**Solved on the prototype, without a logic analyzer.** The firmware was right
-and the breadboard wasn't: the display lines didn't cross its middle gap, and
-clock and data were swapped. Check the wiring first, with the tub and USB
+**Solved on the prototype, without a logic analyzer.** The breadboard was
+wired wrong: the display lines didn't cross its middle gap, and clock and data
+were swapped. Check the wiring first, with the tub and USB
 unplugged:
 
 | Between | 6.8k/10k divider | 5.1k/10k (the prototype) |
@@ -21,7 +21,7 @@ No temperature in Home Assistant. With the tub running, the log repeats this
 roughly every 19 ms and never shows `Frame received`:
 
 ```
-[W][esp32-spa:286]: Dropped 3 partial/incomplete frames (gaps before 21 bits)
+[W][esp32-spa:283]: Dropped 3 partial/incomplete frames (gaps before 21 bits)
 ```
 
 The ISR counts rising edges on GPIO35 as clock bits. A gap longer than
@@ -79,7 +79,7 @@ next to what the panel is showing.
 
 ## Afterwards
 
-- Once you know which pin is the clock, update the schematic labels and the
-  wiring table in the root README to match.
+- On this tub, RJ45 pin 6 is the clock and pin 5 the data, as in the root
+  README's wiring table. If yours differ, change the wiring to match.
 - To chase the "30" the panel shows after repeated COOL presses, capture
   while pressing COOL until it appears, then decode those frames.
