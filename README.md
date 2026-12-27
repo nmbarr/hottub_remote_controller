@@ -45,6 +45,17 @@ parts by their LCSC numbers.
   has sockets for a 38-pin version with its pin rows 25.4mm apart.
 - **Mounting.** Use a nylon screw in the top-right hole, about 8mm from the
   ESP32's antenna, and keep metal enclosure parts away from that end.
+- **Enclosure.** `hardware/enclosure` has a 3D-printable box for rev A, not
+  printed or test-fitted yet. `spa-bridge-enclosure.f3d` is the Fusion source
+  (sizes are under Modify > Change Parameters); re-export the STLs after
+  editing it. Print in PETG or ASA, the base floor-down and the lid with its
+  top on the bed. It takes seven M3 self-tapping screws: three 6mm long for
+  the board, four about 10mm for the lid. For the nylon screw by the
+  antenna, tap that standoff to M3 first. The box isn't sealed: mount it
+  inside the cabinet with the ears up, which puts the USB cable at the
+  bottom and the RJ45 jacks on the left.
+
+<img src="docs/enclosure.png" width="500" alt="3D model of the enclosure with the lid off, showing the rev A board and the ESP32-DevKitC inside">
 
 ### Hardware diagram
 
@@ -90,6 +101,7 @@ the Mach-7 pack, and the ESP32's API link to Home Assistant.
 
 ```
 hardware/esp32-spa/    KiCad schematic and project for the v1 board
+hardware/enclosure/    Fusion design and STLs for the rev A enclosure
 firmware/esphome-spa/  ESPHome firmware (fork of kgstorm's), Home Assistant-controlled
 docs/                  Hardware and IoT architecture diagrams and design notes
 ```
