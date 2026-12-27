@@ -55,6 +55,8 @@ parts by their LCSC numbers.
   inside the cabinet with the ears up, which puts the USB cable at the
   bottom and the RJ45 jacks on the left.
 
+<img src="docs/enclosure.png" width="500" alt="3D model of the enclosure with the lid off, showing the rev A board and the ESP32-DevKitC inside">
+
 ### Hardware diagram
 
 ![Hardware architecture](docs/Hardware_Architecture.drawio.png)
