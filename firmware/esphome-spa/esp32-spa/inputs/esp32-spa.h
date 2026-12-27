@@ -69,7 +69,7 @@ class HotTubDisplaySensor : public esphome::Component, public esphome::sensor::S
   // Stability tracking (counters and candidates)
   int16_t candidate_temp = -2; uint8_t stable_temp = 0;
   bool candidate_is_zero = false; uint8_t stable_zero = 0;
-  // Pump & light stability (derived from p4 bits)
+  // Pump & light stability (pump from p1 bit2, light from p4 bit0)
   int8_t candidate_pump = -1; uint8_t stable_pump = 0;
   int8_t candidate_light = -1; uint8_t stable_light = 0;
 

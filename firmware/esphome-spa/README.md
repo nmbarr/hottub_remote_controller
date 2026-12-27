@@ -1,17 +1,18 @@
 # ESPHome fork (experimental)
 
-Replaces `firmware/v1`'s custom `esp-mqtt` firmware (now deleted): instead of
-writing the Balboa display decode from scratch, this vendors
+Instead of writing the Balboa display decode from scratch, this vendors
 [kgstorm/Balboa-GS100-with-VL260-topside][kg] and runs it as upstream
-intended: talking to Home Assistant, controlled from the HA phone app, rather
-than through this project's Mosquitto/Node-RED stack.
+intended: talking to Home Assistant and controlled from the HA phone app.
 
 **Status: working on the tub**, a Mach 7 (RS-81) pack with a VL240 panel.
 Water and set temperature, jets and light are read from the display, and
-all four buttons work from Home Assistant. The heater status stays unknown.
+all four buttons work from Home Assistant. The jets status comes from a
+recording of the display and hasn't been checked live yet. The heater status
+stays unknown. The set temperature is unknown after a restart until a Warm or
+Cool press makes the panel show it.
+
 This tub also starts its jets by itself after power-up, with or without the
-board, and Jets presses did nothing while they ran. The set temperature is unknown after a restart until a
-Warm or Cool press makes the panel show it.
+board, and Jets presses did nothing while they ran.
 
 About 8% of frames arrive damaged and are dropped, and now and then a wrong
 reading gets through for a second. So don't automate heating on these values
@@ -34,8 +35,7 @@ base.
 ## What was changed vs. upstream
 
 - **`api:` left as-is.** Entities are controlled through Home Assistant and
-  the `spa-control-card.js` Lovelace card (see Frontend, below) — not
-  MQTT.
+  the `spa-control-card.js` Lovelace card (see Frontend, below).
 - **Removed the `update:`/second `ota:` platform** that polled kgstorm's
   hosted `manifest.json` for firmware updates — meaningless once this fork
   diverges from upstream, and undesirable to leave pointed at someone else's
@@ -43,9 +43,9 @@ base.
 - **Removed the automatic button presses.** Upstream pressed WARM/LIGHT and
   COOL/JETS after every boot to read the heating mode and filter cycle, and
   COOL/LIGHT at boot in Sleep mode and whenever 6 hours passed without a set
-  temperature. Those are real presses on the tub. Buttons are now pressed only on
-  a command from HA; mode, filter cycle and set temperature stay unknown or
-  go stale there until the panel shows them.
+  temperature. Those are real presses on the tub. Buttons are now pressed
+  only on a command from HA; mode, filter cycle and set temperature stay
+  unknown or go stale there until the panel shows them.
 - **Read the light from the last status bit.** The VL240 sends it there.
   Upstream reads the bit before it, and rejects any frame whose last bit is 1,
   which froze every reading while the light was on.
@@ -74,7 +74,11 @@ esphome compile esp32-spa.yaml
 
 A build reports itself to Home Assistant as version 0.1 unless you say
 otherwise. To build a released version, check out its tag and pass the
-number: `esphome -s version 0.3 run esp32-spa.yaml`.
+number: `esphome -s version 0.4 run esp32-spa.yaml`.
+
+The binaries on the releases page are built with the placeholder secrets from
+`secrets.yaml.example`. Don't put them on a board that's already set up: Home
+Assistant would lose its connection. Build your own instead.
 
 ## Home Assistant setup
 
@@ -110,8 +114,9 @@ integration doesn't build firmware. Run
 `spa-control-card.js` (based on upstream's) is a custom Lovelace card
 purpose-built for this firmware's entities. The scene shows the tub's state:
 flames while heating, bubbles with the jets on, pink water with the light on.
-Its sky follows HA's `sun.sun` entity and its scenery follows the season. To
-preview one, set `season: autumn` or `time_of_day: dusk`.
+The flames don't appear for now, because the heater status is unknown. The sky
+follows HA's `sun.sun` entity and the scenery follows the season. To preview
+one, set `season: autumn` or `time_of_day: dusk`.
 
 1. Copy `spa-control-card.js` into HA's `config/www/` folder.
 2. In the dashboard you want it on: **⋮ menu → Manage resources → Add
@@ -161,5 +166,8 @@ widgets for those.
    the iPhone's keychain.
 4. Add a Scriptable widget to the Home Screen and choose the script under
    **Edit Widget**. The script draws small, medium and large sizes.
+
+If it says "Not connected yet", `DEVICE` doesn't match your entity IDs. To check
+a fix without waiting for iOS, run the script and choose a preview.
 
 [kg]: https://github.com/kgstorm/Balboa-GS100-with-VL260-topside

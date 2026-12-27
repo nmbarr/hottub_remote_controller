@@ -10,8 +10,9 @@ the tub's built-in panel.
 
 A hand-wired prototype is on the tub. Home Assistant shows the water and set
 temperatures, jets and light, and can press the buttons. The heater status
-stays unknown: how this panel shows it hasn't been found. The rev A board is
-released but not ordered.
+stays unknown: how this panel shows it hasn't been found. Rev A boards were
+ordered in December 2026, bare, to be soldered by hand. Until they're built
+and tested, the prototype stays in use.
 
 The rev A board sits inline on the topside harness: the tub plugs into J1, the
 panel into J2, and all eight lines pass straight through. The tap itself is
@@ -26,10 +27,7 @@ so they don't isolate the ESP32 (or a PC on its USB port) from the tub.
 [kgstorm/Balboa-GS100-with-VL260-topside](https://github.com/kgstorm/Balboa-GS100-with-VL260-topside)
 (see [`firmware/esphome-spa/README.md`](firmware/esphome-spa/README.md)),
 which implements the display-tap decode this tub's interface needs. It
-talks to Home Assistant (in Docker on a home server) rather than
-MQTT/Node-RED — see its own README — though Mosquitto/Node-RED may still get
-used for anything without an HA integration, like the planned pH/ORP
-sensors.
+talks directly to Home Assistant, which runs in Docker on a home server.
 
 ## Hardware
 
@@ -38,7 +36,10 @@ sensors.
 `hardware/esp32-spa/make-fab.py` builds the JLCPCB package into the
 gitignored `fab/` folder: Gerber zip, BOM and placement file. The BOM is
 generated from each symbol's `LCSC` and `MPN` fields, so part numbers are
-changed in the schematic, never in the CSV.
+changed in the schematic, never in the CSV. For assembly by JLCPCB, check
+every part in its placement preview before paying. To solder a board
+yourself, only the Gerber zip is needed, and LCSC's BOM tool can order the
+parts by their LCSC numbers.
 
 - **ESP32-DevKitC** as the main controller. It isn't in the BOM: the board
   has sockets for a 38-pin version with its pin rows 25.4mm apart.
@@ -76,10 +77,6 @@ changed in the schematic, never in the CSV.
 
 The runtime topology: the tap on the harness between the topside panel and
 the Mach-7 pack, and the ESP32's API link to Home Assistant.
-Mosquitto/Node-RED aren't shown because nothing uses them yet — the
-V1.5 chemistry sensors don't have a Home Assistant-native path the way the
-panel decode does via `firmware/esphome-spa`, so they may end up going
-through MQTT/Node-RED instead once they exist.
 
 ## Docs
 
@@ -108,7 +105,7 @@ pip install esphome
 esphome run firmware/esphome-spa/esp32-spa.yaml   # first flash, over USB
 ```
 
-Target wiring for the topside tap. The panel harness is an 8-pin RJ45.
+Wiring for the topside tap. The panel harness is an 8-pin RJ45.
 
 | RJ45 pin | Signal | ESP32 | Via |
 | ---: | --- | --- | --- |
@@ -125,6 +122,7 @@ Clock and data go on GPIO34/35 because those are input-only. They have no intern
 
 The signals are 5V. Divide them: 6.8k/10k lands at ~2.98V, with headroom
 under the ESP32's 3.6V absolute maximum even if the pack's rail sits high.
+(The prototype has 5.1k in place of 6.8k, which gives ~3.3V.)
 Buttons go through a PC817B each, 220Ω on the LED, collector to +5V and
 emitter to the button line. A 10k pulldown on each button GPIO keeps the
 LED off while the pins float during reset.
@@ -170,7 +168,7 @@ it is frozen, and any board change gets a new revision letter. Firmware
 lists the board revisions it fits in `board_revs` in `esp32-spa.yaml`,
 which goes into its release notes. The notes list only pull requests that
 changed that release's own folder, `firmware/` or `hardware/`. A tag that
-already has a release is refused, so published files are never swapped. The
+already has a release is refused, so CI never swaps published files. The
 old `v0.1` tag is from before the split and covers both; it has no release.
 
 `esphome-build` compiles `firmware/esphome-spa/esp32-spa.yaml`, installing
@@ -194,8 +192,8 @@ That is why `esphome-build` is gated that way rather than with a paths
 filter.
 
 The `hardware` job seeds KiCad's default global library tables before
-running so stock libraries resolve the same as on a normal install; only
-error-severity findings fail the build, and remaining warnings (currently
-just `PCM_Espressif`, a library installed locally via KiCad's Plugin &
-Content Manager rather than vendored into the repo) print to the log for
-visibility but don't block.
+running so stock libraries resolve the same as on a normal install. Apart
+from the parity check, only error-severity findings fail the build, and
+remaining warnings (currently just `PCM_Espressif`, a library installed
+locally via KiCad's Plugin & Content Manager rather than vendored into the
+repo) print to the log for visibility but don't block.
