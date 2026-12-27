@@ -1,6 +1,6 @@
 # Building and flashing from WSL
 
-Development happens in WSL2 (Ubuntu 24.04) on a Windows host. The ESP32
+Development happens in WSL2 (Ubuntu 26.04) on a Windows host. The ESP32
 DevKitC plugs into the Windows machine, so its USB serial port has to be
 forwarded into WSL before `esphome` can see it. This note records that
 forwarding setup and an environment gotcha that cost time the first time

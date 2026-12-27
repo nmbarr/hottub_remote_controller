@@ -193,8 +193,8 @@ That is why `esphome-build` is gated that way rather than with a paths
 filter.
 
 The `hardware` job seeds KiCad's default global library tables before
-running so stock libraries resolve the same as on a normal install; only
-error-severity findings fail the build, and remaining warnings (currently
-just `PCM_Espressif`, a library installed locally via KiCad's Plugin &
-Content Manager rather than vendored into the repo) print to the log for
-visibility but don't block.
+running so stock libraries resolve the same as on a normal install. Apart
+from the parity check, only error-severity findings fail the build, and
+remaining warnings (currently just `PCM_Espressif`, a library installed
+locally via KiCad's Plugin & Content Manager rather than vendored into the
+repo) print to the log for visibility but don't block.
