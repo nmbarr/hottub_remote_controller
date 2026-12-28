@@ -46,15 +46,19 @@ parts by their LCSC numbers.
 - **Mounting.** Use a nylon screw in the top-right hole, about 8mm from the
   ESP32's antenna, and keep metal enclosure parts away from that end.
 - **Enclosure.** `hardware/enclosure` has a 3D-printable box for rev A. A
-  test print in PLA came out complete and the lid and a USB plug both fit;
-  the board and screws haven't been tried in it yet.
-  `spa-bridge-enclosure.f3d` is the Fusion source (sizes are under Modify >
-  Change Parameters); re-export the STLs after editing it. Print in PETG or
-  ASA, the base floor-down and the lid with its top on the bed. It takes
-  seven M3 self-tapping screws: three 6mm long for the board, four about
-  10mm for the lid. For the nylon screw by the antenna, tap that standoff to
-  M3 first. The box isn't sealed: mount it inside the cabinet with the ears
-  up, which puts the USB cable at the bottom and the RJ45 jacks on the left.
+  test print in PLA came out complete and the lid and a USB plug both fit,
+  but it had the mounting ears level with the floor. The version here, with
+  the ears just under the lid, hasn't been printed, and the board and screws
+  haven't been tried. `spa-bridge-enclosure.f3d` is the Fusion source (sizes
+  are under Modify > Change Parameters); re-export the STLs after editing
+  it. Print in PETG or ASA, the base floor-down with supports under the two
+  ears (from the build plate only), and the lid with its top on the bed. It
+  takes seven M3 self-tapping screws: three 6mm long for the board, four
+  about 10mm for the lid. For the nylon screw by the antenna, tap that
+  standoff to M3 first. The box isn't sealed: mount it inside the cabinet,
+  dropped into an opening so the ears rest on the front of the wall and the
+  lid stays reachable. With the ears up, the USB cable is at the bottom and
+  the RJ45 jacks are on the left; leave room in the opening for their plugs.
 
 <img src="docs/enclosure.png" width="500" alt="3D model of the enclosure with the lid off, showing the rev A board and the ESP32-DevKitC inside">
 
